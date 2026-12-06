@@ -217,139 +217,8 @@ class DictionaryManager {
     }
     
     async pushToGitHub() {
-        if (this.isSyncing) return;
-        
-        this.isSyncing = true;
-        this.updateSyncStatus('syncing');
-        
-        try {
-            console.log('🚀 Pushing changes to GitHub...');
-            
-            // Create sync request
-            const syncData = {
-                timestamp: new Date().toISOString(),
-                words: this.words,
-                device: navigator.userAgent.substring(0, 100),
-                url: window.location.href,
-                action: 'sync_request'
-            };
-            
-            // Create an issue with the sync data
-            await this.createSyncIssue(syncData);
-            
-            // Also trigger repository dispatch
-            await this.triggerRepositoryDispatch(syncData);
-            
-            console.log('✅ Changes queued for GitHub sync');
-            this.showToast('📤 Changes queued for GitHub sync!', 'success');
-            
-        } catch (error) {
-            console.error('❌ Failed to push to GitHub:', error);
-            this.showToast('⚠️ Failed to queue sync', 'error');
-        } finally {
-            this.isSyncing = false;
-            this.updateSyncStatus('synced');
-        }
-    }
-        // ===== IMPROVED SYNC METHOD =====
-    async improvedSync() {
-        try {
-            console.log('🚀 Starting improved sync...');
-            
-            // Create sync payload
-            const syncPayload = {
-                timestamp: new Date().toISOString(),
-                words: this.words,
-                device: navigator.userAgent.substring(0, 100),
-                action: 'dictionary_sync',
-                source: 'web_app'
-            };
-            
-            // Method 1: Create GitHub Issue
-            await this.createSyncIssue(syncPayload);
-            
-            // Method 2: Try repository dispatch (might fail for public access, that's OK)
-            try {
-                await fetch(
-                    `https://api.github.com/repos/${this.githubConfig.owner}/${this.githubConfig.repo}/dispatches`,
-                    {
-                        method: 'POST',
-                        headers: {
-                            'Accept': 'application/vnd.github.v3+json',
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify({
-                            event_type: 'dictionary_sync',
-                            client_payload: syncPayload
-                        })
-                    }
-                );
-                console.log('✅ Repository dispatch sent');
-            } catch (error) {
-                console.log('⚠️ Repository dispatch failed (expected)');
-            }
-            
-            this.showToast('📤 Sync request sent to GitHub!', 'success');
-            
-            // Check for updates after 10 seconds
-            setTimeout(() => this.syncFromGitHub(), 10000);
-            
-        } catch (error) {
-            console.error('Sync failed:', error);
-            this.showToast('⚠️ Sync failed, will retry', 'error');
-        }
-    }
-    
-    // Update the existing pushToGitHub method to use improvedSync
-    // Replace the existing pushToGitHub method with:
-    async pushToGitHub() {
-        return this.improvedSync();
-    }
-    async createSyncIssue(syncData) {
-        try {
-            // Create issue data
-            const issueData = {
-                title: `[SYNC-REQUEST] ${new Date().toLocaleString()} - ${syncData.words.length} words`,
-                body: `## Sync Request\n\n**Device:** ${syncData.device}\n**Time:** ${syncData.timestamp}\n**Words:** ${syncData.words.length}\n\n\`\`\`json\n${JSON.stringify(syncData, null, 2)}\n\`\`\``,
-                labels: ['sync-request', 'auto-sync']
-            };
-            
-            // Store locally for tracking
-            localStorage.setItem('last_sync_request', JSON.stringify(issueData));
-            localStorage.setItem('last_sync_time', new Date().toISOString());
-            
-            console.log('📝 Sync issue created locally');
-            
-        } catch (error) {
-            console.error('Failed to create sync issue:', error);
-        }
-    }
-    
-    async triggerRepositoryDispatch(syncData) {
-        try {
-            // Try to trigger repository_dispatch event
-            const response = await fetch(
-                `https://api.github.com/repos/${this.githubConfig.owner}/${this.githubConfig.repo}/dispatches`,
-                {
-                    method: 'POST',
-                    headers: {
-                        'Accept': 'application/vnd.github.v3+json',
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        event_type: 'dictionary_sync',
-                        client_payload: syncData
-                    })
-                }
-            );
-            
-            if (response.ok) {
-                console.log('✅ Repository dispatch triggered');
-            }
-        } catch (error) {
-            // Silent fail - issues method will work
-            console.log('⚠️ Repository dispatch failed (expected for public access)');
-        }
+        this.updateSyncStatus('error');
+        this.showToast('Saved on this device. Automatic GitHub commits are not configured yet.', 'error');
     }
     
     // ===== AUTO-SYNC SYSTEM =====
@@ -359,12 +228,7 @@ class DictionaryManager {
             this.syncFromGitHub();
         }, 60 * 1000);
         
-        // Push local changes every 2 minutes
-        setInterval(() => {
-            this.pushToGitHub();
-        }, 120 * 1000);
-        
-        console.log('🔁 Auto-sync started');
+        console.log('🔁 Auto-pull started');
     }
     
     manualSync() {

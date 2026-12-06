@@ -18,6 +18,9 @@ on:
 
 jobs:
   sync-dictionary:
+    # Issue submissions are processed only by repository admins/collaborators.
+    # Scheduled and manual runs continue to use the repository snapshot.
+    if: github.event_name != 'issues' || contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -54,50 +57,49 @@ jobs:
       
       - name: Process sync requests
         id: process_sync
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          DISPATCH_PAYLOAD: ${{ toJson(github.event.client_payload) }}
         run: |
           echo "🔄 Processing sync requests..."
-          
+
           # Load current dictionary words
           CURRENT_WORDS=$(jq -c '.words' dictionary.json 2>/dev/null || echo '[]')
           echo "$CURRENT_WORDS" > sync-data/current-words.json
-          
+
           # Initialize merged words with current words
           MERGED_WORDS="$CURRENT_WORDS"
-          
+
           # Check if triggered by issue
-          if [ "${{ github.event_name }}" = "issues" ]; then
-            echo "📥 Processing issue #${{ github.event.issue.number }}"
-            
-            # Try to extract JSON from issue body
-            ISSUE_BODY="${{ github.event.issue.body }}"
-            
-            if echo "$ISSUE_BODY" | grep -q '```json'; then
-              JSON_DATA=$(echo "$ISSUE_BODY" | sed -n '/```json/,/```/p' | sed '1d;$d')
-              
-              if [ -n "$JSON_DATA" ]; then
-                echo "$JSON_DATA" > sync-data/issue-data.json
-                ISSUE_WORDS=$(echo "$JSON_DATA" | jq -c '.words // []' 2>/dev/null || echo '[]')
-                
-                if [ "$ISSUE_WORDS" != "[]" ]; then
-                  MERGED_WORDS=$(echo "$MERGED_WORDS" | jq ". + $ISSUE_WORDS")
-                  echo "✅ Added words from issue"
-                fi
+          if [ "$EVENT_NAME" = "issues" ]; then
+            echo "📥 Processing issue #${ISSUE_NUMBER}"
+
+            JSON_DATA=$(printf '%s' "$ISSUE_BODY" | awk '/```json/{capture=1;next} /```/{if(capture)exit} capture')
+
+            if [ -n "$JSON_DATA" ]; then
+              echo "$JSON_DATA" > sync-data/issue-data.json
+              ISSUE_WORDS=$(echo "$JSON_DATA" | jq -c '.words // []' 2>/dev/null || echo '[]')
+
+              if [ "$ISSUE_WORDS" != "" ] && echo "$ISSUE_WORDS" | jq -e 'type == "array"' >/dev/null; then
+                MERGED_WORDS="$ISSUE_WORDS"
+                echo "✅ Replaced dictionary snapshot from issue"
               fi
             fi
           fi
-          
+
           # Check if triggered by repository dispatch
-          if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
+          if [ "$EVENT_NAME" = "repository_dispatch" ]; then
             echo "📥 Processing repository dispatch..."
-            
-            # Create payload file
-            echo '${{ toJson(github.event.client_payload) }}' > sync-data/dispatch-data.json
-            
+
+            printf '%s' "$DISPATCH_PAYLOAD" > sync-data/dispatch-data.json
+
             DISPATCH_WORDS=$(jq -c '.words // []' sync-data/dispatch-data.json 2>/dev/null || echo '[]')
-            
-            if [ "$DISPATCH_WORDS" != "[]" ]; then
-              MERGED_WORDS=$(echo "$MERGED_WORDS" | jq ". + $DISPATCH_WORDS")
-              echo "✅ Added words from dispatch"
+
+            if [ "$DISPATCH_WORDS" != "" ] && echo "$DISPATCH_WORDS" | jq -e 'type == "array"' >/dev/null; then
+              MERGED_WORDS="$DISPATCH_WORDS"
+              echo "✅ Replaced dictionary snapshot from dispatch"
             fi
           fi
           
