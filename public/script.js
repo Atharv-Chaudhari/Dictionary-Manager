@@ -7,7 +7,6 @@ class DictionaryManager {
         this.syncInterval = null;
         this.isSyncing = false;
         this.lastSyncTime = null;
-        this.adminKey = '';
         
         // GitHub Configuration
         this.githubConfig = {
@@ -132,21 +131,14 @@ class DictionaryManager {
     async pushToGitHub(operation) {
         if (!this.githubConfig.apiUrl) throw new Error('Remote save endpoint is not configured');
 
-        if (!this.adminKey) {
-            this.adminKey = window.prompt('Enter the dictionary admin key for this page session:') || '';
-        }
-        if (!this.adminKey) throw new Error('Admin key is required for remote saves');
-
         const response = await fetch(`${this.githubConfig.apiUrl.replace(/\/$/, '')}/sync`, {
             method: 'POST',
             headers: {
-                'Authorization': `Bearer ${this.adminKey}`,
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify(operation)
         });
 
-        if (response.status === 401) this.adminKey = '';
         if (!response.ok) {
             const result = await response.json().catch(() => ({}));
             throw new Error(result.error || `Remote save failed (${response.status})`);

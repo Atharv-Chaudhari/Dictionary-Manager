@@ -9,15 +9,6 @@ function jsonResponse(body, status) {
     });
 }
 
-function secureEquals(left, right) {
-    if (left.length !== right.length) return false;
-    let difference = 0;
-    for (let index = 0; index < left.length; index += 1) {
-        difference |= left.charCodeAt(index) ^ right.charCodeAt(index);
-    }
-    return difference === 0;
-}
-
 function isValidOperation(value) {
     if (!value || typeof value !== 'object') return false;
     if (value.operation === 'delete') {
@@ -40,16 +31,8 @@ export async function onRequestPost({ request, env }) {
     if (!origin || origin !== new URL(request.url).origin) {
         return jsonResponse({ error: 'Request origin is not allowed' }, 403);
     }
-    if (!env.GITHUB_TOKEN || !env.ADMIN_KEY) {
-        return jsonResponse({ error: 'Cloudflare Pages secrets are not configured' }, 503);
-    }
-
-    const authorization = request.headers.get('Authorization') || '';
-    const suppliedKey = authorization.startsWith('Bearer ')
-        ? authorization.slice('Bearer '.length)
-        : '';
-    if (!secureEquals(suppliedKey, env.ADMIN_KEY)) {
-        return jsonResponse({ error: 'Unauthorized' }, 401);
+    if (!env.GITHUB_TOKEN) {
+        return jsonResponse({ error: 'Cloudflare Pages GITHUB_TOKEN secret is not configured' }, 503);
     }
 
     const text = await request.text();
