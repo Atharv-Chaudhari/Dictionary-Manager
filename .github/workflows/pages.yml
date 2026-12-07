@@ -3,7 +3,6 @@ name: Deploy GitHub Pages
 on:
   push:
     branches: [main]
-  workflow_dispatch:
   workflow_run:
     workflows: ["🤖 Dictionary Auto-Sync"]
     types: [completed]

@@ -34,13 +34,14 @@ Before remote writes work:
    cd worker
    npx wrangler login
    npx wrangler secret put GITHUB_TOKEN
+   npx wrangler secret put ADMIN_KEY
    npx wrangler deploy
    ```
 
 3. Set `window.DICTIONARY_API_URL` in `config.js` to the Worker URL printed by Wrangler.
 4. Commit and push that configuration. Ensure Pages uses **GitHub Actions** as its source.
 
-`GITHUB_TOKEN` is a Cloudflare Worker secret. The browser sends no secrets or credentials. Do not enter the GitHub token into the website. GitHub Actions uses its built-in `${{ secrets.GITHUB_TOKEN }}` to commit files. The app does not persist words or theme in browser storage.
+`GITHUB_TOKEN` and `ADMIN_KEY` are Cloudflare Worker secrets. The app prompts for the separate admin key on the first save in each page session and holds it in memory only; it is not the GitHub token. Never enter the GitHub token into the website. GitHub Actions uses its built-in `${{ secrets.GITHUB_TOKEN }}` to commit files. The app does not persist words or theme in browser storage.
 
 Until the Worker has been deployed and its URL configured, remote writes are unavailable and the app reports the error instead of claiming a save succeeded.
 

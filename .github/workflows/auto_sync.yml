@@ -1,10 +1,6 @@
 name: 🤖 Dictionary Auto-Sync
 
 on:
-  # Manual trigger
-  workflow_dispatch:
-  
-  # Trigger on repository dispatch
   repository_dispatch:
     types: [dictionary_sync]
 

@@ -25,6 +25,15 @@ function jsonResponse(body, status, origin) {
     });
 }
 
+function secureEquals(left, right) {
+    if (left.length !== right.length) return false;
+    let difference = 0;
+    for (let index = 0; index < left.length; index += 1) {
+        difference |= left.charCodeAt(index) ^ right.charCodeAt(index);
+    }
+    return difference === 0;
+}
+
 function isValidOperation(value) {
     if (!value || typeof value !== 'object') return false;
     if (value.operation === 'delete') {
@@ -57,8 +66,16 @@ export default {
         if (url.pathname !== '/sync' || request.method !== 'POST') {
             return jsonResponse({ error: 'Not found' }, 404, origin);
         }
-        if (!env.GITHUB_TOKEN) {
-            return jsonResponse({ error: 'Worker GitHub secret is not configured' }, 503, origin);
+        if (!env.GITHUB_TOKEN || !env.ADMIN_KEY) {
+            return jsonResponse({ error: 'Worker secrets are not configured' }, 503, origin);
+        }
+
+        const authorization = request.headers.get('Authorization') || '';
+        const suppliedKey = authorization.startsWith('Bearer ')
+            ? authorization.slice('Bearer '.length)
+            : '';
+        if (!secureEquals(suppliedKey, env.ADMIN_KEY)) {
+            return jsonResponse({ error: 'Unauthorized' }, 401, origin);
         }
 
         const text = await request.text();
