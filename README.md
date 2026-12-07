@@ -16,7 +16,7 @@ A shared dictionary manager hosted with Cloudflare Pages and backed by GitHub Ac
 
 Cloudflare Pages hosts the website and its same-origin API at `/api/sync`. GitHub remains the source of truth: the API function triggers GitHub Actions, Actions applies each word operation to `dictionary.json` and commits to `main`, then the Pages deployment updates the site.
 
-Connect this repository to Cloudflare Pages with the repository root as the build output directory and no build command. Pages automatically deploys the `functions/api/sync.js` function alongside the static site.
+Connect this repository to Cloudflare Pages with no build command and set the build output directory to `public`. Pages automatically deploys `functions/api/sync.js` alongside the static files in `public`. Do not deploy the repository root as a Worker project.
 
 In the Cloudflare Pages project, open **Settings → Variables and Secrets** and add these as secrets for both Production and Preview as needed:
 
@@ -24,6 +24,16 @@ In the Cloudflare Pages project, open **Settings → Variables and Secrets** and
 - `ADMIN_KEY`: a separate strong key. The app prompts for it once per page session and keeps it in memory only.
 
 Redeploy the Pages project after adding secrets. The frontend calls the same-origin `/api/sync`; no Worker URL or `.env` file is needed. GitHub Actions uses its built-in `${{ secrets.GITHUB_TOKEN }}` to commit files. The app does not persist words or theme in browser storage.
+
+## Cloudflare Pages CLI
+
+If deploying manually instead of through Git integration:
+
+```bash
+npx wrangler pages deploy public --project-name=<your-pages-project-name>
+```
+
+The `public/` directory contains static files and must remain separate from `functions/`.
 
 ## Development
 
