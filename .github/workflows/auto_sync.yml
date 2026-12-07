@@ -4,6 +4,10 @@ on:
   repository_dispatch:
     types: [dictionary_sync]
 
+concurrency:
+  group: dictionary-sync-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   sync-dictionary:
     runs-on: ubuntu-latest

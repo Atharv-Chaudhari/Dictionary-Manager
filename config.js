@@ -1,1 +1,1 @@
-window.DICTIONARY_API_URL = '';
+window.DICTIONARY_API_URL = '/api';

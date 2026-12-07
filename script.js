@@ -15,7 +15,7 @@ class DictionaryManager {
             repo: 'Dictionary-Manager',
             branch: 'main',
             rawUrl: 'https://raw.githubusercontent.com',
-            apiUrl: window.DICTIONARY_API_URL || ''
+            apiUrl: window.DICTIONARY_API_URL || '/api'
         };
         
         // Initialize the app
