@@ -1,30 +1,18 @@
 name: 🤖 Dictionary Auto-Sync
 
 on:
-  # Run every 2 minutes
-  schedule:
-    - cron: '*/2 * * * *'
-  
   # Manual trigger
   workflow_dispatch:
   
   # Trigger on repository dispatch
   repository_dispatch:
     types: [dictionary_sync]
-  
-  # Also run when issues are created
-  issues:
-    types: [opened]
 
 jobs:
   sync-dictionary:
-    # Issue submissions are processed only by repository admins/collaborators.
-    # Scheduled and manual runs continue to use the repository snapshot.
-    if: github.event_name != 'issues' || contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      issues: write
     
     steps:
       - name: Checkout repository
@@ -59,8 +47,6 @@ jobs:
         id: process_sync
         env:
           EVENT_NAME: ${{ github.event_name }}
-          ISSUE_BODY: ${{ github.event.issue.body }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
           DISPATCH_PAYLOAD: ${{ toJson(github.event.client_payload) }}
         run: |
           echo "🔄 Processing sync requests..."
@@ -72,35 +58,25 @@ jobs:
           # Initialize merged words with current words
           MERGED_WORDS="$CURRENT_WORDS"
 
-          # Check if triggered by issue
-          if [ "$EVENT_NAME" = "issues" ]; then
-            echo "📥 Processing issue #${ISSUE_NUMBER}"
-
-            JSON_DATA=$(printf '%s' "$ISSUE_BODY" | awk '/```json/{capture=1;next} /```/{if(capture)exit} capture')
-
-            if [ -n "$JSON_DATA" ]; then
-              echo "$JSON_DATA" > sync-data/issue-data.json
-              ISSUE_WORDS=$(echo "$JSON_DATA" | jq -c '.words // []' 2>/dev/null || echo '[]')
-
-              if [ "$ISSUE_WORDS" != "" ] && echo "$ISSUE_WORDS" | jq -e 'type == "array"' >/dev/null; then
-                MERGED_WORDS="$ISSUE_WORDS"
-                echo "✅ Replaced dictionary snapshot from issue"
-              fi
-            fi
-          fi
-
-          # Check if triggered by repository dispatch
           if [ "$EVENT_NAME" = "repository_dispatch" ]; then
-            echo "📥 Processing repository dispatch..."
-
             printf '%s' "$DISPATCH_PAYLOAD" > sync-data/dispatch-data.json
+            OPERATION=$(jq -r '.operation // ""' sync-data/dispatch-data.json)
 
-            DISPATCH_WORDS=$(jq -c '.words // []' sync-data/dispatch-data.json 2>/dev/null || echo '[]')
-
-            if [ "$DISPATCH_WORDS" != "" ] && echo "$DISPATCH_WORDS" | jq -e 'type == "array"' >/dev/null; then
-              MERGED_WORDS="$DISPATCH_WORDS"
-              echo "✅ Replaced dictionary snapshot from dispatch"
-            fi
+            case "$OPERATION" in
+              upsert)
+                WORD=$(jq -c '.word // empty' sync-data/dispatch-data.json)
+                echo "$WORD" | jq -e 'type == "object" and has("id") and (.word | type == "string") and (.definition | type == "string")' >/dev/null
+                MERGED_WORDS=$(echo "$MERGED_WORDS" | jq --argjson word "$WORD" 'map(select((.id | tostring) != ($word.id | tostring))) + [$word]')
+                ;;
+              delete)
+                WORD_ID=$(jq -r '.wordId | tostring' sync-data/dispatch-data.json)
+                MERGED_WORDS=$(echo "$MERGED_WORDS" | jq --arg id "$WORD_ID" 'map(select((.id | tostring) != $id))')
+                ;;
+              *)
+                echo "Unsupported dictionary operation"
+                exit 1
+                ;;
+            esac
           fi
           
           # Save merged words
@@ -284,65 +260,12 @@ EOF
             echo "changes_made=true" >> $GITHUB_OUTPUT
           fi
       
-      - name: Close issue if processed
-        if: github.event_name == 'issues' && steps.commit.outputs.changes_made == 'true'
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const fs = require('fs');
-            const dictionary = JSON.parse(fs.readFileSync('dictionary.json', 'utf8'));
-            
-            await github.rest.issues.createComment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-              body: `## ✅ Dictionary Sync Completed!\n\n` +
-                    `**Total Words:** ${dictionary.words.length}\n` +
-                    `**Last Sync:** ${dictionary.metadata.lastSync}\n` +
-                    `**Sync ID:** ${context.runId}\n\n` +
-                    `✅ Your changes have been successfully synced to all devices.\n\n` +
-                    `🔗 **View Live Data:** https://raw.githubusercontent.com/${context.repo.owner}/${context.repo.repo}/main/dictionary.json\n` +
-                    `🔗 **Web App:** https://${context.repo.owner}.github.io/${context.repo.repo}/\n\n` +
-                    `*This issue was automatically closed by the sync workflow.*`
-            });
-            
-            await github.rest.issues.update({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-              state: 'closed'
-            });
-      
-      - name: Create sync report
-        run: |
-          echo "📊 Creating sync report..."
-          
-          WORD_COUNT=$(jq '.words | length' dictionary.json)
-          TIMESTAMP=$(date)
-          
-          cat >> sync-log.txt << EOF
-================================
-Sync Report: ${{ github.run_id }}
-Time: $TIMESTAMP
-Event: ${{ github.event_name }}
-Words: $WORD_COUNT
-Status: ✅ Success
-================================
-
-EOF
-          
-          # Add to git
-          git add sync-log.txt 2>/dev/null || true
-          git commit -m "📝 Update sync log" 2>/dev/null || true
-          git push 2>/dev/null || true
-      
       - name: Final status
         run: |
           echo "🎉 Sync completed successfully!"
           echo "================================="
           echo "📊 Final word count: $(jq '.words | length' dictionary.json)"
           echo "🕒 Completion time: $(date)"
-          echo "🔄 Next sync in 2 minutes"
           echo "🔗 Live data: https://raw.githubusercontent.com/${{ github.repository }}/main/dictionary.json"
           echo "🔗 Web app: https://${{ github.repository_owner }}.github.io/$(echo ${{ github.repository }} | cut -d'/' -f2)/"
           echo "================================="

@@ -1,11 +1,11 @@
 # 📚 Dictionary Manager
 
-A beautiful, auto-syncing dictionary manager that works with GitHub Pages.
+A shared dictionary manager hosted with GitHub Pages and backed by GitHub Actions.
 
 ## Features
 
 - ✅ Add, edit, delete words
-- ✅ Auto-sync to GitHub
+- ✅ Remote dictionary loading and automatic GitHub commits
 - ✅ Load from GitHub on startup
 - ✅ Dark/Light theme
 - ✅ Search and filter
@@ -19,35 +19,30 @@ A beautiful, auto-syncing dictionary manager that works with GitHub Pages.
    - Source: "GitHub Actions"
    - Save
 
-2. **The workflows will automatically**:
-   - Deploy to GitHub Pages on push
-   - Auto-sync dictionary every hour
-   - Process new words from issues
+2. Deploy the API Worker using the steps below.
 
-## Usage
+## Remote Setup
 
-1. Visit your GitHub Pages URL: `https://atharv-chaudhari.github.io/Dictionary-Manager/`
-2. Add or edit words using the interface
-3. Changes currently save to this browser only
+The app loads words from `dictionary.json`. Add, mastered-state, and delete operations are sent to the Cloudflare Worker in `worker/`. The Worker authenticates the request and dispatches GitHub Actions. Actions applies the operation to the latest dictionary, commits it to `main`, and Pages deploys after the workflow finishes.
 
-Automatic commits from the website are not configured. A static GitHub Pages site cannot read repository Actions secrets. To commit without creating an issue or signing in for every save, the app needs a small authenticated backend (for example, a Cloudflare Worker) that holds a GitHub token as a server-side secret and writes validated word updates to the repository.
+Before remote writes work:
 
-## GitHub Integration
+1. Create a GitHub fine-grained token for this repository with **Contents: Read and write** permission.
+2. Deploy the Worker:
 
-- GitHub Actions can commit and deploy repository changes using its built-in `GITHUB_TOKEN`
-- The static website cannot trigger those writes anonymously or access the Actions token
-- The previous issue-draft submission flow has been removed
-- Configure a server-side backend before expecting saves to sync to GitHub from the website
+   ```sh
+   cd worker
+   npx wrangler login
+   npx wrangler secret put GITHUB_TOKEN
+   npx wrangler deploy
+   ```
 
-## Secrets and Administration
+3. Set `window.DICTIONARY_API_URL` in `config.js` to the Worker URL printed by Wrangler.
+4. Commit and push that configuration. Ensure Pages uses **GitHub Actions** as its source.
 
-Do not put a personal access token in the browser or website. GitHub Actions uses its built-in `${{ secrets.GITHUB_TOKEN }}` when a workflow is triggered, but a separate backend is needed to securely receive website saves and trigger the workflow.
+`GITHUB_TOKEN` is a Cloudflare Worker secret. The browser sends no secrets or credentials. Do not enter the GitHub token into the website. GitHub Actions uses its built-in `${{ secrets.GITHUB_TOKEN }}` to commit files. The app does not persist words or theme in browser storage.
 
-For optional repository secrets, use the **Admin** link in the app header or open:
-
-`https://github.com/Atharv-Chaudhari/Dictionary-Manager/settings/secrets/actions`
-
-GitHub itself restricts that settings page to users with repository administration access. Never enter a token into the website or browser local storage.
+Until the Worker has been deployed and its URL configured, remote writes are unavailable and the app reports the error instead of claiming a save succeeded.
 
 ## Development
 

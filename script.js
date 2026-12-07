@@ -13,7 +13,8 @@ class DictionaryManager {
             owner: 'Atharv-Chaudhari',
             repo: 'Dictionary-Manager',
             branch: 'main',
-            rawUrl: 'https://raw.githubusercontent.com'
+            rawUrl: 'https://raw.githubusercontent.com',
+            apiUrl: window.DICTIONARY_API_URL || ''
         };
         
         // Initialize the app
@@ -23,38 +24,21 @@ class DictionaryManager {
     async init() {
         console.log('🚀 Initializing Dictionary Manager...');
         
-        // Load from localStorage first
-        this.loadFromLocalStorage();
-        
         // Setup event listeners
         this.setupEventListeners();
         
         // Setup theme
         this.setupTheme();
         
-        // Update UI
-        this.updateStats();
-        this.renderWordList();
-        
         // Start auto-sync
         this.startAutoSync();
-        
-        // Setup sync indicator
-        this.updateSyncStatus('synced');
-        
-        this.showToast('📚 Dictionary Manager Ready!', 'success');
-        
-        // Load from GitHub in background
-        setTimeout(() => this.syncFromGitHub(), 1000);
+        await this.syncFromGitHub();
     }
     
     // ===== EVENT LISTENERS =====
     setupEventListeners() {
         // Theme toggle
         document.getElementById('themeToggle').addEventListener('click', () => this.toggleTheme());
-        
-        // Manual sync button
-        document.getElementById('manualSyncBtn').addEventListener('click', () => this.manualSync());
         
         // AI Analysis
         document.getElementById('aiAnalyzeBtn').addEventListener('click', () => this.analyzeWord());
@@ -100,52 +84,6 @@ class DictionaryManager {
         });
     }
     
-    // ===== LOCAL STORAGE =====
-    loadFromLocalStorage() {
-        try {
-            const saved = localStorage.getItem('dictionary_words');
-            this.words = saved ? JSON.parse(saved) : [];
-            
-            // Add sample data if empty
-            if (this.words.length === 0) {
-                this.words = [{
-                    id: 1,
-                    word: 'Serendipity',
-                    definition: 'The occurrence and development of events by chance in a happy or beneficial way.',
-                    partOfSpeech: 'noun',
-                    pronunciation: '/ˌsɛrənˈdɪpɪti/',
-                    examples: [
-                        'Finding that old photo was pure serendipity.',
-                        'Their meeting was a happy serendipity.'
-                    ],
-                    synonyms: ['fortunate discovery', 'happy accident', 'luck'],
-                    antonyms: ['misfortune', 'bad luck'],
-                    difficulty: 'medium',
-                    mastered: false,
-                    createdAt: new Date().toISOString(),
-                    updatedAt: new Date().toISOString(),
-                    source: 'Sample'
-                }];
-                this.saveToLocalStorage();
-            }
-            
-            console.log(`📚 Loaded ${this.words.length} words from localStorage`);
-            
-        } catch (error) {
-            console.error('Error loading words:', error);
-            this.words = [];
-        }
-    }
-    
-    saveToLocalStorage() {
-        try {
-            localStorage.setItem('dictionary_words', JSON.stringify(this.words));
-            console.log(`💾 Saved ${this.words.length} words to localStorage`);
-        } catch (error) {
-            console.error('Error saving words:', error);
-        }
-    }
-    
     // ===== GITHUB SYNC =====
     async syncFromGitHub() {
         if (this.isSyncing) return;
@@ -164,61 +102,72 @@ class DictionaryManager {
                 }
             });
             
-            if (response.ok) {
-                const data = await response.json();
-                
-                if (data.words && Array.isArray(data.words)) {
-                    // Merge GitHub data with local data
-                    this.mergeWithGitHubData(data.words);
-                    
-                    console.log(`✅ Synced ${data.words.length} words from GitHub`);
-                    this.showToast('🔄 Synced latest changes from GitHub', 'success');
-                }
-            }
+            if (!response.ok) throw new Error(`Dictionary load failed (${response.status})`);
+
+            const data = await response.json();
+            if (!Array.isArray(data.words)) throw new Error('Remote dictionary has an invalid format');
+
+            this.words = data.words;
+            this.updateStats();
+            this.renderWordList();
+            this.updateSyncStatus('synced');
+            console.log(`✅ Loaded ${data.words.length} remote words`);
             
         } catch (error) {
             console.error('❌ Failed to sync from GitHub:', error);
+            this.updateSyncStatus('error');
         } finally {
             this.isSyncing = false;
-            this.updateSyncStatus('synced');
             this.lastSyncTime = new Date();
         }
     }
     
     mergeWithGitHubData(githubWords) {
-        const localWordIds = new Set(this.words.map(w => w.id));
-        const githubWordIds = new Set(githubWords.map(w => w.id));
-        
-        // Add new words from GitHub
-        githubWords.forEach(githubWord => {
-            if (!localWordIds.has(githubWord.id)) {
-                this.words.push(githubWord);
-            }
-        });
-        
-        // Update existing words if GitHub version is newer
-        this.words = this.words.map(localWord => {
-            const githubWord = githubWords.find(w => w.id === localWord.id);
-            if (githubWord) {
-                const localDate = new Date(localWord.updatedAt || localWord.createdAt || 0);
-                const githubDate = new Date(githubWord.updatedAt || githubWord.createdAt || 0);
-                
-                if (githubDate > localDate) {
-                    return githubWord; // Use GitHub version if newer
-                }
-            }
-            return localWord;
-        });
-        
-        // Save merged data
-        this.saveToLocalStorage();
+        this.words = githubWords;
         this.updateStats();
         this.renderWordList();
     }
     
-    async pushToGitHub() {
-        this.updateSyncStatus('error');
-        this.showToast('Saved on this device. Automatic GitHub commits are not configured yet.', 'error');
+    async pushToGitHub(operation) {
+        if (!this.githubConfig.apiUrl) throw new Error('Remote save endpoint is not configured');
+
+        const response = await fetch(`${this.githubConfig.apiUrl.replace(/\/$/, '')}/sync`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(operation)
+        });
+
+        if (!response.ok) {
+            const result = await response.json().catch(() => ({}));
+            throw new Error(result.error || `Remote save failed (${response.status})`);
+        }
+
+        return response.json();
+    }
+
+    async saveRemoteOperation(operation, nextWords, successMessage) {
+        if (this.isSyncing) return false;
+
+        this.isSyncing = true;
+        this.updateSyncStatus('syncing');
+        try {
+            await this.pushToGitHub(operation);
+            this.words = nextWords;
+            this.updateStats();
+            this.renderWordList();
+            this.updateSyncStatus('queued');
+            this.showToast(successMessage, 'success');
+            return true;
+        } catch (error) {
+            console.error('Remote save failed:', error);
+            this.updateSyncStatus('error');
+            this.showToast(error.message, 'error');
+            return false;
+        } finally {
+            this.isSyncing = false;
+        }
     }
     
     // ===== AUTO-SYNC SYSTEM =====
@@ -231,11 +180,6 @@ class DictionaryManager {
         console.log('🔁 Auto-pull started');
     }
     
-    manualSync() {
-        this.pushToGitHub();
-        setTimeout(() => this.syncFromGitHub(), 5000);
-    }
-    
     // ===== SYNC INDICATOR =====
     updateSyncStatus(status) {
         const indicator = document.getElementById('syncStatus');
@@ -243,7 +187,8 @@ class DictionaryManager {
         
         const statusConfig = {
             syncing: { icon: 'fa-sync-alt fa-spin', text: 'Syncing...', color: 'var(--warning)' },
-            synced: { icon: 'fa-circle', text: 'Auto-Sync', color: 'var(--success)' },
+            synced: { icon: 'fa-circle', text: 'Remote dictionary', color: 'var(--success)' },
+            queued: { icon: 'fa-clock', text: 'Commit queued', color: 'var(--warning)' },
             error: { icon: 'fa-exclamation-circle', text: 'Sync Error', color: 'var(--danger)' }
         };
         
@@ -277,21 +222,23 @@ class DictionaryManager {
             
         } catch (error) {
             console.error('Analysis failed:', error);
-            resultDiv.innerHTML = `
-                <div style="color: var(--danger);">
-                    <i class="fas fa-exclamation-triangle"></i> Analysis failed
-                    <p style="margin-top: 10px; font-size: 14px;">${error.message}</p>
-                    <button class="btn btn-primary" style="margin-top: 15px;" onclick="dictionary.showAddWordModal('${word}')">
-                        <i class="fas fa-plus"></i> Add Manually
-                    </button>
-                </div>
-            `;
+            resultDiv.replaceChildren();
+            const message = document.createElement('p');
+            message.textContent = `No definition found for "${word}" in the available dictionaries.`;
+            resultDiv.appendChild(message);
+
+            const addButton = document.createElement('button');
+            addButton.className = 'btn btn-primary';
+            addButton.style.marginTop = '15px';
+            addButton.innerHTML = '<i class="fas fa-plus"></i> Add Manually';
+            addButton.addEventListener('click', () => this.showAddWordModal(word));
+            resultDiv.appendChild(addButton);
         }
     }
     
     async analyzeWithDictionaryAPI(word) {
         try {
-            const response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word}`);
+            const response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`);
             
             if (response.ok) {
                 const data = await response.json();
@@ -310,10 +257,33 @@ class DictionaryManager {
                 };
             }
             
-            return null;
-            
         } catch (error) {
             console.log('Dictionary API failed:', error);
+        }
+
+        try {
+            const response = await fetch(`https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(word)}`);
+            if (!response.ok) return null;
+
+            const data = await response.json();
+            const entry = Object.entries(data).find(([, definitions]) => Array.isArray(definitions) && definitions.length);
+            if (!entry) return null;
+
+            const [partOfSpeech, definitions] = entry;
+            const definition = definitions[0];
+            return {
+                word,
+                definition: definition.definition || 'No definition available',
+                partOfSpeech,
+                pronunciation: definition.sound?.[0]?.ipa || '',
+                examples: definition.examples?.slice(0, 3).map(example => typeof example === 'string' ? example : example.text).filter(Boolean) || [],
+                synonyms: [],
+                antonyms: [],
+                difficulty: 'medium',
+                source: 'Wiktionary'
+            };
+        } catch (error) {
+            console.log('Wiktionary lookup failed:', error);
             return null;
         }
     }
@@ -479,7 +449,7 @@ class DictionaryManager {
         document.getElementById('formWord').focus();
     }
     
-    saveWordFromForm() {
+    async saveWordFromForm() {
         const wordData = {
             word: document.getElementById('formWord').value.trim(),
             definition: document.getElementById('formDefinition').value.trim(),
@@ -492,11 +462,11 @@ class DictionaryManager {
             source: 'Manual Entry'
         };
         
-        this.addWord(wordData);
-        document.getElementById('wordModal').classList.remove('active');
+        const savedWord = await this.addWord(wordData);
+        if (savedWord) document.getElementById('wordModal').classList.remove('active');
     }
     
-    addWord(wordData) {
+    async addWord(wordData) {
         const newWord = {
             id: Date.now() + Math.random(),
             ...wordData,
@@ -505,54 +475,44 @@ class DictionaryManager {
             updatedAt: new Date().toISOString()
         };
         
-        this.words.push(newWord);
-        this.saveToLocalStorage();
-        this.updateStats();
-        this.renderWordList();
-        
-        // Trigger sync to GitHub
-        this.pushToGitHub();
-        
-        this.showToast(`"${newWord.word}" added!`, 'success');
+        const saved = await this.saveRemoteOperation(
+            { operation: 'upsert', word: newWord },
+            [...this.words, newWord],
+            `"${newWord.word}" sent to GitHub Actions`
+        );
+        if (!saved) return null;
         return newWord;
     }
     
-    toggleMastered(wordId) {
+    async toggleMastered(wordId) {
         const word = this.words.find(w => w.id === wordId);
         if (word) {
-            word.mastered = !word.mastered;
-            word.updatedAt = new Date().toISOString();
-            
-            this.saveToLocalStorage();
-            this.updateStats();
-            this.renderWordList();
-            
-            // Trigger sync
-            this.pushToGitHub();
-            
-            this.showToast(
-                `"${word.word}" ${word.mastered ? 'marked as mastered!' : 'unmarked'}`,
-                'success'
+            const updatedWord = {
+                ...word,
+                mastered: !word.mastered,
+                updatedAt: new Date().toISOString()
+            };
+            const nextWords = this.words.map(item => item.id === wordId ? updatedWord : item);
+            await this.saveRemoteOperation(
+                { operation: 'upsert', word: updatedWord },
+                nextWords,
+                `"${word.word}" update sent to GitHub Actions`
             );
         }
     }
     
-    deleteWord(wordId) {
+    async deleteWord(wordId) {
         const word = this.words.find(w => w.id === wordId);
         if (!word) return;
         
         if (confirm(`Delete "${word.word}" from your dictionary?`)) {
-            this.words = this.words.filter(w => w.id !== wordId);
-            
-            this.saveToLocalStorage();
-            this.updateStats();
-            this.renderWordList();
-            
-            // Trigger sync
-            this.pushToGitHub();
-            
-            document.getElementById('wordModal').classList.remove('active');
-            this.showToast(`"${word.word}" deleted`, 'success');
+            const nextWords = this.words.filter(w => w.id !== wordId);
+            const saved = await this.saveRemoteOperation(
+                { operation: 'delete', wordId },
+                nextWords,
+                `Delete of "${word.word}" sent to GitHub Actions`
+            );
+            if (saved) document.getElementById('wordModal').classList.remove('active');
         }
     }
     
@@ -791,17 +751,11 @@ class DictionaryManager {
     
     // ===== THEME =====
     setupTheme() {
-        const savedTheme = localStorage.getItem('dictionary_theme') || 'light';
-        if (savedTheme === 'dark') {
-            document.body.classList.add('dark-theme');
-            const icon = document.querySelector('#themeToggle i');
-            if (icon) icon.className = 'fas fa-sun';
-        }
+        document.body.classList.remove('dark-theme');
     }
     
     toggleTheme() {
         const isDark = document.body.classList.toggle('dark-theme');
-        localStorage.setItem('dictionary_theme', isDark ? 'dark' : 'light');
         
         const icon = document.querySelector('#themeToggle i');
         if (icon) {
