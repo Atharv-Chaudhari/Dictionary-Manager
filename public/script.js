@@ -6,9 +6,6 @@ class DictionaryManager {
         this.autoSync = true;
         this.syncInterval = null;
         this.isSyncing = false;
-        this.authMode = 'checking';
-        this.isGitHubAuthenticated = false;
-        this.isGitHubSyncConfigured = false;
         this.lastSyncTime = null;
         
         // GitHub Configuration
@@ -33,24 +30,16 @@ class DictionaryManager {
         // Setup theme
         this.setupTheme();
         
-        await this.checkGitHubSession();
-
         // Start auto-sync
         this.startAutoSync();
         await this.syncFromGitHub();
-
-        if (new URLSearchParams(window.location.search).get('github') === 'connected') {
-            this.showToast('GitHub connected. Remote saves are enabled.', 'success');
-            window.history.replaceState({}, document.title, window.location.pathname);
-        }
     }
     
     // ===== EVENT LISTENERS =====
     setupEventListeners() {
         // Theme toggle
         document.getElementById('themeToggle').addEventListener('click', () => this.toggleTheme());
-        document.getElementById('githubConnectBtn').addEventListener('click', () => this.manualSync());
-        document.getElementById('githubLogoutBtn').addEventListener('click', () => this.logoutFromGitHub());
+        document.getElementById('manualSyncBtn').addEventListener('click', () => this.syncFromGitHub());
         
         // AI Analysis
         document.getElementById('aiAnalyzeBtn').addEventListener('click', () => this.analyzeWord());
@@ -97,50 +86,10 @@ class DictionaryManager {
     }
     
     // ===== GITHUB SYNC =====
-    async checkGitHubSession() {
-        const connectButton = document.getElementById('githubConnectBtn');
-        const logoutButton = document.getElementById('githubLogoutBtn');
-        try {
-            const response = await fetch('/api/auth-session', { cache: 'no-store' });
-            if (response.status === 404) {
-                this.authMode = 'legacy';
-                this.isGitHubAuthenticated = true;
-                this.isGitHubSyncConfigured = true;
-                connectButton.hidden = true;
-                logoutButton.hidden = true;
-                this.updateSyncStatus('synced');
-                return;
-            }
-            if (!response.ok) throw new Error(`Session check failed (${response.status})`);
-            const session = await response.json();
-            this.authMode = 'oauth';
-            this.isGitHubAuthenticated = session.authenticated === true;
-            this.isGitHubSyncConfigured = session.configured === true;
-        } catch (error) {
-            console.error('Could not check GitHub sign-in:', error);
-            this.authMode = 'oauth';
-            this.isGitHubAuthenticated = false;
-            this.isGitHubSyncConfigured = false;
-        }
-
-        connectButton.hidden = false;
-        connectButton.disabled = !this.isGitHubSyncConfigured;
-        connectButton.innerHTML = !this.isGitHubSyncConfigured
-            ? '<i class="fas fa-exclamation-triangle"></i> Sync Setup Needed'
-            : this.isGitHubAuthenticated
-                ? '<i class="fas fa-sync-alt"></i> Sync Now'
-                : '<i class="fab fa-github"></i> Connect GitHub';
-        logoutButton.hidden = !this.isGitHubAuthenticated;
-        this.updateSyncStatus(!this.isGitHubSyncConfigured
-            ? 'setup'
-            : this.isGitHubAuthenticated ? 'synced' : 'disconnected');
-    }
-
     async syncFromGitHub() {
         if (this.isSyncing) return;
         
         this.isSyncing = true;
-        await this.checkGitHubSession();
         this.updateSyncStatus('syncing');
         
         try {
@@ -201,14 +150,6 @@ class DictionaryManager {
 
     async saveRemoteOperation(operation, nextWords, successMessage) {
         if (this.isSyncing) return false;
-        if (this.authMode === 'oauth' && !this.isGitHubAuthenticated) {
-            const message = this.isGitHubSyncConfigured
-                ? 'Connect GitHub before saving changes.'
-                : 'GitHub sync is not configured on this Vercel deployment.';
-            this.updateSyncStatus(this.isGitHubSyncConfigured ? 'disconnected' : 'setup');
-            this.showToast(message, 'error');
-            return false;
-        }
 
         this.isSyncing = true;
         this.updateSyncStatus('syncing');
@@ -249,8 +190,6 @@ class DictionaryManager {
             syncing: { icon: 'fa-sync-alt fa-spin', text: 'Syncing...', color: 'var(--warning)' },
             synced: { icon: 'fa-circle', text: 'Remote dictionary', color: 'var(--success)' },
             queued: { icon: 'fa-clock', text: 'Commit queued', color: 'var(--warning)' },
-            disconnected: { icon: 'fa-circle', text: 'Connect GitHub to save', color: 'var(--warning)' },
-            setup: { icon: 'fa-exclamation-triangle', text: 'Vercel sync setup required', color: 'var(--danger)' },
             error: { icon: 'fa-exclamation-circle', text: 'Sync Error', color: 'var(--danger)' }
         };
         
@@ -259,27 +198,6 @@ class DictionaryManager {
         indicator.style.color = config.color;
     }
 
-    async manualSync() {
-        await this.checkGitHubSession();
-        if (this.authMode === 'oauth' && !this.isGitHubAuthenticated) {
-            if (this.isGitHubSyncConfigured) window.location.assign('/api/auth-login');
-            return;
-        }
-        await this.syncFromGitHub();
-    }
-
-    async logoutFromGitHub() {
-        try {
-            const response = await fetch('/api/auth-logout', { method: 'POST' });
-            const result = await response.json();
-            if (!response.ok) throw new Error(result.error || 'Could not sign out');
-            await this.checkGitHubSession();
-        } catch (error) {
-            console.error('GitHub sign-out failed:', error);
-            this.showToast(error.message, 'error');
-        }
-    }
-    
     // ===== WORD ANALYSIS =====
     async analyzeWord() {
         const wordInput = document.getElementById('aiWordInput');
@@ -373,14 +291,21 @@ class DictionaryManager {
     
     showAIResult(wordData) {
         const resultDiv = document.getElementById('aiResult');
+        const escape = (value) => this.escapeHtml(value);
+        const difficulty = ['easy', 'medium', 'hard'].includes(wordData.difficulty)
+            ? wordData.difficulty
+            : 'medium';
+        const examples = Array.isArray(wordData.examples) ? wordData.examples : [];
+        const synonyms = Array.isArray(wordData.synonyms) ? wordData.synonyms : [];
+        const antonyms = Array.isArray(wordData.antonyms) ? wordData.antonyms : [];
         
         const html = `
             <div class="ai-word-header">
                 <div>
-                    <div class="ai-word-title">${wordData.word}</div>
+                    <div class="ai-word-title">${escape(wordData.word)}</div>
                     <div class="ai-word-meta">
-                        <span class="ai-tag">${wordData.partOfSpeech}</span>
-                        <span class="ai-tag ${wordData.difficulty}">${wordData.difficulty}</span>
+                        <span class="ai-tag">${escape(wordData.partOfSpeech)}</span>
+                        <span class="ai-tag ${difficulty}">${difficulty}</span>
                     </div>
                 </div>
                 <button class="btn btn-sm" onclick="document.getElementById('aiResult').classList.remove('active')">
@@ -388,35 +313,38 @@ class DictionaryManager {
                 </button>
             </div>
             
-            <div class="ai-definition">${wordData.definition}</div>
+            <div class="ai-definition">${escape(wordData.definition)}</div>
             
-            ${wordData.pronunciation ? `<p><strong>Pronunciation:</strong> ${wordData.pronunciation}</p>` : ''}
+            ${wordData.pronunciation ? `<p><strong>Pronunciation:</strong> ${escape(wordData.pronunciation)}</p>` : ''}
             
-            ${wordData.examples.length > 0 ? `
+            ${examples.length > 0 ? `
             <div class="ai-examples">
                 <h4><i class="fas fa-comment"></i> Examples</h4>
                 <ul>
-                    ${wordData.examples.map(ex => `<li>${ex}</li>`).join('')}
+                    ${examples.map(ex => `<li>${escape(ex)}</li>`).join('')}
                 </ul>
             </div>` : ''}
             
-            ${wordData.synonyms.length > 0 || wordData.antonyms.length > 0 ? `
+            ${synonyms.length > 0 || antonyms.length > 0 ? `
             <div class="ai-tags">
-                ${wordData.synonyms.map(syn => `<span class="ai-tag synonym">${syn}</span>`).join('')}
-                ${wordData.antonyms.map(ant => `<span class="ai-tag antonym">${ant}</span>`).join('')}
+                ${synonyms.map(syn => `<span class="ai-tag synonym">${escape(syn)}</span>`).join('')}
+                ${antonyms.map(ant => `<span class="ai-tag antonym">${escape(ant)}</span>`).join('')}
             </div>` : ''}
             
             <div style="display: flex; gap: 12px; margin-top: 24px;">
                 <button class="btn btn-success" id="saveAIWord">
                     <i class="fas fa-save"></i> Save to Dictionary
                 </button>
-                <button class="btn btn-outline" onclick="dictionary.showAddWordModal('${wordData.word}', ${JSON.stringify(wordData).replace(/'/g, "\\'")})">
+                <button class="btn btn-outline" id="editAIWord">
                     <i class="fas fa-edit"></i> Edit First
                 </button>
             </div>
         `;
         
         resultDiv.innerHTML = html;
+        document.getElementById('editAIWord').addEventListener('click', () => {
+            this.showAddWordModal(wordData.word, wordData);
+        });
         
         document.getElementById('saveAIWord').addEventListener('click', () => {
             this.addWord(wordData);
@@ -429,6 +357,7 @@ class DictionaryManager {
     showAddWordModal(word = '', data = null) {
         const modal = document.getElementById('wordModal');
         const modalBody = document.getElementById('wordModalBody');
+        const escape = (value) => this.escapeHtml(value);
         
         modalBody.innerHTML = `
             <form id="wordForm" style="display: grid; gap: 24px;">
@@ -438,7 +367,7 @@ class DictionaryManager {
                             <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-2);">
                                 <i class="fas fa-font"></i> Word *
                             </label>
-                            <input type="text" id="formWord" value="${word}" required 
+                            <input type="text" id="formWord" value="${escape(word)}" required
                                    style="width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-2); color: var(--text-1);">
                         </div>
                         
@@ -447,7 +376,7 @@ class DictionaryManager {
                                 <i class="fas fa-book"></i> Definition *
                             </label>
                             <textarea id="formDefinition" rows="4" required 
-                                      style="width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-2); color: var(--text-1);">${data?.definition || ''}</textarea>
+                                      style="width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-2); color: var(--text-1);">${escape(data?.definition || '')}</textarea>
                         </div>
                         
                         <div style="margin-bottom: 20px;">
@@ -455,7 +384,7 @@ class DictionaryManager {
                                 <i class="fas fa-comment"></i> Examples (one per line)
                             </label>
                             <textarea id="formExamples" rows="3"
-                                      style="width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-2); color: var(--text-1);">${data?.examples?.join('\n') || ''}</textarea>
+                                      style="width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-2); color: var(--text-1);">${escape(data?.examples?.join('\n') || '')}</textarea>
                         </div>
                     </div>
                     
@@ -489,7 +418,7 @@ class DictionaryManager {
                             <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-2);">
                                 <i class="fas fa-sync-alt"></i> Synonyms (comma separated)
                             </label>
-                            <input type="text" id="formSynonyms" value="${data?.synonyms?.join(', ') || ''}"
+                            <input type="text" id="formSynonyms" value="${escape(data?.synonyms?.join(', ') || '')}"
                                    style="width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-2); color: var(--text-1);">
                         </div>
                         
@@ -497,7 +426,7 @@ class DictionaryManager {
                             <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-2);">
                                 <i class="fas fa-random"></i> Antonyms (comma separated)
                             </label>
-                            <input type="text" id="formAntonyms" value="${data?.antonyms?.join(', ') || ''}"
+                            <input type="text" id="formAntonyms" value="${escape(data?.antonyms?.join(', ') || '')}"
                                    style="width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-2); color: var(--text-1);">
                         </div>
                         
@@ -505,7 +434,7 @@ class DictionaryManager {
                             <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-2);">
                                 <i class="fas fa-volume-up"></i> Pronunciation
                             </label>
-                            <input type="text" id="formPronunciation" value="${data?.pronunciation || ''}"
+                            <input type="text" id="formPronunciation" value="${escape(data?.pronunciation || '')}"
                                    style="width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-2); color: var(--text-1);">
                         </div>
                     </div>
@@ -602,6 +531,11 @@ class DictionaryManager {
     viewWord(wordId) {
         const word = this.words.find(w => w.id === wordId);
         if (!word) return;
+        const escape = (value) => this.escapeHtml(value);
+        const difficulty = ['easy', 'medium', 'hard'].includes(word.difficulty) ? word.difficulty : 'medium';
+        const examples = Array.isArray(word.examples) ? word.examples : [];
+        const synonyms = Array.isArray(word.synonyms) ? word.synonyms : [];
+        const antonyms = Array.isArray(word.antonyms) ? word.antonyms : [];
         
         const modal = document.getElementById('wordModal');
         const modalBody = document.getElementById('wordModalBody');
@@ -609,7 +543,7 @@ class DictionaryManager {
         modalBody.innerHTML = `
             <div class="word-detail">
                 <div class="word-main">
-                    <h1 class="word-title-large">${word.word}</h1>
+                    <h1 class="word-title-large">${escape(word.word)}</h1>
                     
                     <div class="word-meta-grid">
                         <div class="meta-item">
@@ -618,7 +552,7 @@ class DictionaryManager {
                             </div>
                             <div class="meta-content">
                                 <h4>Part of Speech</h4>
-                                <p>${word.partOfSpeech}</p>
+                                <p>${escape(word.partOfSpeech)}</p>
                             </div>
                         </div>
                         
@@ -628,7 +562,7 @@ class DictionaryManager {
                             </div>
                             <div class="meta-content">
                                 <h4>Difficulty</h4>
-                                <p><span class="word-badge ${word.difficulty}">${word.difficulty}</span></p>
+                                <p><span class="word-badge ${difficulty}">${difficulty}</span></p>
                             </div>
                         </div>
                         
@@ -648,14 +582,14 @@ class DictionaryManager {
                             </div>
                             <div class="meta-content">
                                 <h4>Added</h4>
-                                <p>${new Date(word.createdAt).toLocaleDateString()}</p>
+                                <p>${escape(new Date(word.createdAt).toLocaleDateString())}</p>
                             </div>
                         </div>
                     </div>
                     
                     <div class="definition-box">
                         <h3>Definition</h3>
-                        <div class="definition-content">${word.definition}</div>
+                        <div class="definition-content">${escape(word.definition)}</div>
                     </div>
                 </div>
                 
@@ -665,41 +599,41 @@ class DictionaryManager {
                         <h3 style="font-size: 16px; margin-bottom: 12px; color: var(--text-2);">
                             <i class="fas fa-volume-up"></i> Pronunciation
                         </h3>
-                        <p style="font-size: 18px; font-family: monospace;">${word.pronunciation}</p>
+                        <p style="font-size: 18px; font-family: monospace;">${escape(word.pronunciation)}</p>
                     </div>
                     ` : ''}
                     
-                    ${word.examples.length > 0 ? `
+                    ${examples.length > 0 ? `
                     <div>
                         <h3 style="font-size: 16px; margin-bottom: 12px; color: var(--text-2);">
                             <i class="fas fa-comment"></i> Examples
                         </h3>
                         <div class="examples-list">
-                            ${word.examples.map(ex => `<div class="example-item">${ex}</div>`).join('')}
+                            ${examples.map(ex => `<div class="example-item">${escape(ex)}</div>`).join('')}
                         </div>
                     </div>
                     ` : ''}
                     
-                    ${word.synonyms.length > 0 || word.antonyms.length > 0 ? `
+                    ${synonyms.length > 0 || antonyms.length > 0 ? `
                     <div class="synonyms-antonyms">
-                        ${word.synonyms.length > 0 ? `
+                        ${synonyms.length > 0 ? `
                         <div>
                             <h3 style="font-size: 16px; margin-bottom: 12px; color: var(--text-2);">
                                 <i class="fas fa-sync-alt"></i> Synonyms
                             </h3>
                             <div class="tags-container">
-                                ${word.synonyms.map(syn => `<span class="ai-tag synonym">${syn}</span>`).join('')}
+                                ${synonyms.map(syn => `<span class="ai-tag synonym">${escape(syn)}</span>`).join('')}
                             </div>
                         </div>
                         ` : ''}
                         
-                        ${word.antonyms.length > 0 ? `
+                        ${antonyms.length > 0 ? `
                         <div>
                             <h3 style="font-size: 16px; margin-bottom: 12px; color: var(--text-2);">
                                 <i class="fas fa-random"></i> Antonyms
                             </h3>
                             <div class="tags-container">
-                                ${word.antonyms.map(ant => `<span class="ai-tag antonym">${ant}</span>`).join('')}
+                                ${antonyms.map(ant => `<span class="ai-tag antonym">${escape(ant)}</span>`).join('')}
                             </div>
                         </div>
                         ` : ''}
@@ -708,10 +642,10 @@ class DictionaryManager {
                     
                     <div style="margin-top: auto;">
                         <div style="display: flex; gap: 12px;">
-                            <button class="btn ${word.mastered ? 'btn-warning' : 'btn-success'}" onclick="dictionary.toggleMastered(${word.id})" style="flex: 1;">
+                            <button class="btn ${word.mastered ? 'btn-warning' : 'btn-success'}" id="toggleWordMastered" style="flex: 1;">
                                 <i class="fas fa-star"></i> ${word.mastered ? 'Unmark Mastered' : 'Mark as Mastered'}
                             </button>
-                            <button class="btn btn-danger" onclick="dictionary.deleteWord(${word.id})" style="flex: 1;">
+                            <button class="btn btn-danger" id="deleteViewedWord" style="flex: 1;">
                                 <i class="fas fa-trash"></i> Delete
                             </button>
                         </div>
@@ -720,6 +654,8 @@ class DictionaryManager {
             </div>
         `;
         
+        document.getElementById('toggleWordMastered').addEventListener('click', () => this.toggleMastered(word.id));
+        document.getElementById('deleteViewedWord').addEventListener('click', () => this.deleteWord(word.id));
         modal.classList.add('active');
     }
     
@@ -760,28 +696,43 @@ class DictionaryManager {
         emptyState.classList.remove('active');
         
         grid.innerHTML = filteredWords.map(word => `
-            <div class="word-card" onclick="dictionary.viewWord(${word.id})">
+            <div class="word-card" data-word-id="${this.escapeHtml(word.id)}">
                 <div class="word-header">
-                    <h3 class="word-title">${word.word}</h3>
-                    <span class="word-badge ${word.difficulty}">${word.difficulty}</span>
+                    <h3 class="word-title">${this.escapeHtml(word.word)}</h3>
+                    <span class="word-badge ${['easy', 'medium', 'hard'].includes(word.difficulty) ? word.difficulty : 'medium'}">${['easy', 'medium', 'hard'].includes(word.difficulty) ? word.difficulty : 'medium'}</span>
                 </div>
-                <p class="word-definition">${word.definition}</p>
+                <p class="word-definition">${this.escapeHtml(word.definition)}</p>
                 <div class="word-footer">
                     <div class="word-meta">
-                        <span class="word-tag">${word.partOfSpeech}</span>
+                        <span class="word-tag">${this.escapeHtml(word.partOfSpeech)}</span>
                         ${word.mastered ? '<span class="word-tag" style="background: rgba(59,130,246,0.1); color: var(--info);">Mastered</span>' : ''}
                     </div>
                     <div class="word-actions">
-                        <button class="btn-icon" onclick="event.stopPropagation(); dictionary.toggleMastered(${word.id})" title="${word.mastered ? 'Unmark mastered' : 'Mark as mastered'}">
+                        <button class="btn-icon" data-word-action="toggle" title="${word.mastered ? 'Unmark mastered' : 'Mark as mastered'}">
                             <i class="fas fa-star" style="${word.mastered ? 'color: var(--info);' : 'color: var(--text-3);'}"></i>
                         </button>
-                        <button class="btn-icon" onclick="event.stopPropagation(); dictionary.deleteWord(${word.id})" title="Delete">
+                        <button class="btn-icon" data-word-action="delete" title="Delete">
                             <i class="fas fa-trash" style="color: var(--danger);"></i>
                         </button>
                     </div>
                 </div>
             </div>
         `).join('');
+        grid.querySelectorAll('.word-card').forEach(card => {
+            const word = this.words.find(item => String(item.id) === card.dataset.wordId);
+            if (!word) return;
+
+            card.addEventListener('click', (event) => {
+                if (!event.target.closest('[data-word-action]')) this.viewWord(word.id);
+            });
+            card.querySelectorAll('[data-word-action]').forEach(button => {
+                button.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    if (button.dataset.wordAction === 'toggle') this.toggleMastered(word.id);
+                    if (button.dataset.wordAction === 'delete') this.deleteWord(word.id);
+                });
+            });
+        });
     }
     
     setFilter(filter) {
@@ -865,15 +816,28 @@ class DictionaryManager {
     }
     
     // ===== UTILITIES =====
+    escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, (character) => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        })[character]);
+    }
+
     showToast(message, type = 'info') {
         const container = document.getElementById('toastContainer') || this.createToastContainer();
+        const safeType = ['success', 'error', 'info'].includes(type) ? type : 'info';
+        const icon = safeType === 'success' ? 'check-circle' : safeType === 'error' ? 'exclamation-circle' : 'info-circle';
         
         const toast = document.createElement('div');
-        toast.className = `toast ${type}`;
+        toast.className = `toast ${safeType}`;
         toast.innerHTML = `
-            <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
-            <div>${message}</div>
+            <i class="fas fa-${icon}"></i>
+            <div></div>
         `;
+        toast.lastElementChild.textContent = message;
         
         container.appendChild(toast);
         
