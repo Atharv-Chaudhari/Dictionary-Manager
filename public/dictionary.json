@@ -2,6 +2,23 @@
   "words": [
   {
     "antonyms": [],
+    "createdAt": "2026-12-09T16:48:55.823Z",
+    "definition": "A large bowl-shaped pot used for boiling over an open flame.",
+    "difficulty": "medium",
+    "examples": [],
+    "id": 1796834935823.72,
+    "mastered": false,
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈkɔːl.dɹən/",
+    "source": "Dictionary API",
+    "synonyms": [
+      "kettle"
+    ],
+    "updatedAt": "2026-12-09T16:48:55.823Z",
+    "word": "cauldron"
+  },
+  {
+    "antonyms": [],
     "createdAt": "2026-12-09T16:40:29.797Z",
     "definition": "An instance of actions and/or schemes fabricated to mislead someone into believing a lie or inaccuracy.",
     "difficulty": "medium",
@@ -194,11 +211,11 @@
   }
 ],
   "metadata": {
-    "lastSync": "2026-12-09T16:48:58+00:00",
-    "totalWords": 12,
+    "lastSync": "2026-12-09T16:49:28+00:00",
+    "totalWords": 13,
     "version": "2.0",
     "source": "GitHub Actions Auto-Sync",
-    "syncId": "48353738827",
+    "syncId": "48353814079",
     "trigger": "repository_dispatch"
   }
 }
