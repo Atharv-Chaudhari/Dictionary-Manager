@@ -39,7 +39,6 @@ class DictionaryManager {
     setupEventListeners() {
         // Theme toggle
         document.getElementById('themeToggle').addEventListener('click', () => this.toggleTheme());
-        document.getElementById('manualSyncBtn').addEventListener('click', () => this.syncFromGitHub());
         
         // AI Analysis
         document.getElementById('aiAnalyzeBtn').addEventListener('click', () => this.analyzeWord());
@@ -95,7 +94,7 @@ class DictionaryManager {
         try {
             console.log('🔄 Syncing from GitHub...');
             
-            const url = `${this.githubConfig.rawUrl}/${this.githubConfig.owner}/${this.githubConfig.repo}/${this.githubConfig.branch}/dictionary.json`;
+            const url = `${this.githubConfig.rawUrl}/${this.githubConfig.owner}/${this.githubConfig.repo}/${this.githubConfig.branch}/public/dictionary.json`;
             const response = await fetch(url, {
                 cache: 'no-cache',
                 headers: {
@@ -177,6 +176,10 @@ class DictionaryManager {
         this.syncInterval = setInterval(() => {
             this.syncFromGitHub();
         }, 60 * 1000);
+        window.addEventListener('focus', () => this.syncFromGitHub());
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) this.syncFromGitHub();
+        });
         
         console.log('🔁 Auto-pull started');
     }
@@ -346,10 +349,12 @@ class DictionaryManager {
             this.showAddWordModal(wordData.word, wordData);
         });
         
-        document.getElementById('saveAIWord').addEventListener('click', () => {
-            this.addWord(wordData);
-            resultDiv.classList.remove('active');
-            document.getElementById('aiWordInput').value = '';
+        document.getElementById('saveAIWord').addEventListener('click', async () => {
+            const savedWord = await this.addWord(wordData);
+            if (savedWord) {
+                resultDiv.classList.remove('active');
+                document.getElementById('aiWordInput').value = '';
+            }
         });
     }
     

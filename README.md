@@ -6,6 +6,7 @@ A shared dictionary manager hosted with Cloudflare Pages or Vercel and backed by
 
 - ✅ Add, edit, delete words
 - ✅ Remote dictionary loading and automatic GitHub commits
+- ✅ Automatic cross-device refresh every 60 seconds and when returning to the app
 - ✅ Load from GitHub on startup
 - ✅ Dark/Light theme
 - ✅ Search and filter
@@ -14,7 +15,7 @@ A shared dictionary manager hosted with Cloudflare Pages or Vercel and backed by
 
 ## Vercel Setup
 
-The Vercel deployment uses the Node.js function in `api/sync.js` to dispatch dictionary changes to GitHub Actions. Deploy from the repository root so Vercel includes both `public/` static assets and `api/` functions.
+The Vercel deployment uses the Node.js function in `api/sync.js` to dispatch dictionary changes to GitHub Actions. Deploy from the repository root so Vercel includes both `public/` static assets and `api/` functions. `public/dictionary.json` is the canonical shared dictionary.
 
 Set `GITHUB_TOKEN` in Vercel for the deployments you use. It must be a fine-grained GitHub token for this repository with **Contents: Read and write** permission. The token stays server-side; the browser never receives it. No OAuth app or sign-in is required.
 
@@ -22,7 +23,7 @@ The app is intentionally writable by anyone who can access it. Submitted writes 
 
 ## Cloudflare Pages Setup
 
-Cloudflare Pages hosts the website and its same-origin API at `/api/sync`. GitHub remains the source of truth: the API function triggers GitHub Actions, Actions applies each word operation to `dictionary.json` and commits to `main`, then the Pages deployment updates the site.
+Cloudflare Pages hosts the website and its same-origin API at `/api/sync`. GitHub remains the source of truth: the API function triggers GitHub Actions, Actions applies each word operation to `public/dictionary.json` and commits to `main`, then the Pages deployment updates the site.
 
 Connect this repository to Cloudflare Pages with no build command and set the build output directory to `public`. Pages automatically deploys `functions/api/sync.js` alongside the static files in `public`. Do not deploy the repository root as a Worker project.
 

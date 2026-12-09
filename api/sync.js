@@ -149,8 +149,16 @@ module.exports = async function handler(req, res) {
 
         if (!dispatch.ok) {
             const details = await dispatch.text();
+            let reason = '';
+            try {
+                const responseBody = JSON.parse(details);
+                if (typeof responseBody.message === 'string') reason = responseBody.message.slice(0, 200);
+            } catch {
+                reason = '';
+            }
             console.error('GitHub rejected repository dispatch:', dispatch.status, details);
-            return jsonResponse(res, { error: `GitHub rejected the dispatch (${dispatch.status})` }, 502);
+            const error = `GitHub rejected the dispatch (${dispatch.status})${reason ? `: ${reason}` : ''}`;
+            return jsonResponse(res, { error }, 502);
         }
 
         return jsonResponse(res, { accepted: true }, 202);

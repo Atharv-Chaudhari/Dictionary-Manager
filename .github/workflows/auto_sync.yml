@@ -34,13 +34,13 @@ jobs:
         run: |
           echo "📚 Loading existing dictionary..."
           
-          if [ -f "dictionary.json" ]; then
-            echo "✅ Found existing dictionary.json"
+          if [ -f "public/dictionary.json" ]; then
+            echo "✅ Found existing public/dictionary.json"
             # Create backup before any changes
-            cp dictionary.json "dictionary_backup_$(date +%s).json"
+            cp public/dictionary.json "dictionary_backup_$(date +%s).json"
           else
-            echo "📝 Creating initial dictionary.json"
-            echo '{"words": [], "metadata": {"created": "'$(date -Iseconds)'", "version": "1.0", "totalWords": 0}}' > dictionary.json
+            echo "📝 Creating initial public/dictionary.json"
+            echo '{"words": [], "metadata": {"created": "'$(date -Iseconds)'", "version": "1.0", "totalWords": 0}}' > public/dictionary.json
           fi
       
       - name: Process sync requests
@@ -52,7 +52,7 @@ jobs:
           echo "🔄 Processing sync requests..."
 
           # Load current dictionary words
-          CURRENT_WORDS=$(jq -c '.words' dictionary.json 2>/dev/null || echo '[]')
+          CURRENT_WORDS=$(jq -c '.words' public/dictionary.json 2>/dev/null || echo '[]')
           echo "$CURRENT_WORDS" > sync-data/current-words.json
 
           # Initialize merged words with current words
@@ -117,16 +117,16 @@ jobs:
           echo "📊 Unique words after deduplication: $DEDUPLICATED_COUNT"
           echo "deduplicated_count=$DEDUPLICATED_COUNT" >> $GITHUB_OUTPUT
       
-      - name: Update dictionary.json
+      - name: Update public/dictionary.json
         run: |
-          echo "📝 Updating dictionary.json..."
+          echo "📝 Updating public/dictionary.json..."
           
           DEDUPLICATED_WORDS=$(cat sync-data/deduplicated-words.json)
           TIMESTAMP=$(date -Iseconds)
           WORD_COUNT=$(echo "$DEDUPLICATED_WORDS" | jq 'length')
           
           # Create the updated dictionary
-          cat > dictionary.json << EOF
+          cat > public/dictionary.json << EOF
 {
   "words": $DEDUPLICATED_WORDS,
   "metadata": {
@@ -140,7 +140,7 @@ jobs:
 }
 EOF
           
-          echo "✅ dictionary.json updated"
+          echo "✅ public/dictionary.json updated"
           echo "📊 Total words: $WORD_COUNT"
       
       - name: Create individual word files
@@ -155,7 +155,7 @@ EOF
           echo "Creating individual word files..."
           
           # Create individual word files
-          jq -c '.words[]' dictionary.json | while read -r word; do
+          jq -c '.words[]' public/dictionary.json | while read -r word; do
             # Extract word name safely
             WORD_NAME=$(echo "$word" | jq -r '.word // "unknown"' | tr ' ' '_' | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9_]//g')
             
@@ -172,7 +172,7 @@ EOF
         run: |
           echo "🌐 Creating JavaScript data file..."
           
-          DICT_DATA=$(cat dictionary.json)
+          DICT_DATA=$(cat public/dictionary.json)
           TIMESTAMP=$(date)
           WORD_COUNT=$(echo "$DICT_DATA" | jq '.words | length')
           
@@ -218,10 +218,10 @@ EOF
           mkdir -p "$BACKUP_DIR"
           
           # Create backup
-          cp dictionary.json "$BACKUP_FILE"
+          cp public/dictionary.json "$BACKUP_FILE"
           
           # Also create a latest copy
-          cp dictionary.json "backups/dictionary_latest.json"
+          cp public/dictionary.json "backups/dictionary_latest.json"
           
           # Keep only last 50 backups total
           ls -1 backups/*/*/*.json 2>/dev/null | head -n -50 | xargs -r rm -f
@@ -238,7 +238,7 @@ EOF
           git config user.email "github-actions[bot]@users.noreply.github.com"
           
           # Add all files
-          git add dictionary.json dictionary-data.js data/ backups/
+          git add public/dictionary.json dictionary-data.js data/ backups/
           
           # Check if there are changes
           if git diff --staged --quiet; then
@@ -247,7 +247,7 @@ EOF
           else
             # Create commit
             TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
-            WORD_COUNT=$(jq '.words | length' dictionary.json)
+            WORD_COUNT=$(jq '.words | length' public/dictionary.json)
             
             git commit -m "🤖 Auto-sync: ${TIMESTAMP} (${WORD_COUNT} words)"
             
@@ -264,8 +264,8 @@ EOF
         run: |
           echo "🎉 Sync completed successfully!"
           echo "================================="
-          echo "📊 Final word count: $(jq '.words | length' dictionary.json)"
+          echo "📊 Final word count: $(jq '.words | length' public/dictionary.json)"
           echo "🕒 Completion time: $(date)"
-          echo "🔗 Live data: https://raw.githubusercontent.com/${{ github.repository }}/main/dictionary.json"
+          echo "🔗 Live data: https://raw.githubusercontent.com/${{ github.repository }}/main/public/dictionary.json"
           echo "🔗 Web app: https://${{ github.repository_owner }}.github.io/$(echo ${{ github.repository }} | cut -d'/' -f2)/"
           echo "================================="
