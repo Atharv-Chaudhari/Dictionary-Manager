@@ -1,0 +1,1502 @@
+{
+  "words": [
+    {
+      "antonyms": [],
+      "createdAt": "2026-12-09T16:48:55.823Z",
+      "definition": "A large bowl-shaped pot used for boiling over an open flame.",
+      "difficulty": "medium",
+      "examples": [],
+      "id": 1796834935823.72,
+      "mastered": false,
+      "partOfSpeech": "noun",
+      "pronunciation": "/ˈkɔːl.dɹən/",
+      "source": "Dictionary API",
+      "synonyms": [
+        "kettle"
+      ],
+      "updatedAt": "2026-12-09T16:48:55.823Z",
+      "word": "cauldron",
+      "senses": [
+        {
+          "definition": "A large bowl-shaped pot used for boiling over an open flame.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [
+            "kettle"
+          ],
+          "antonyms": [],
+          "sources": [
+            "Dictionary API"
+          ],
+          "sourceUrl": ""
+        }
+      ],
+      "sources": [
+        "Dictionary API"
+      ]
+    },
+    {
+      "antonyms": [],
+      "createdAt": "2026-12-09T16:40:29.797Z",
+      "definition": "An instance of actions and/or schemes fabricated to mislead someone into believing a lie or inaccuracy.",
+      "difficulty": "medium",
+      "examples": [],
+      "id": 1796834429797.61,
+      "mastered": false,
+      "partOfSpeech": "noun",
+      "pronunciation": "/dɪˈsɛpʃən/",
+      "source": "Dictionary API",
+      "synonyms": [],
+      "updatedAt": "2026-12-09T16:40:29.797Z",
+      "word": "deception",
+      "senses": [
+        {
+          "definition": "An instance of actions and/or schemes fabricated to mislead someone into believing a lie or inaccuracy.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Dictionary API"
+          ],
+          "sourceUrl": ""
+        }
+      ],
+      "sources": [
+        "Dictionary API"
+      ]
+    },
+    {
+      "antonyms": [],
+      "createdAt": "2026-12-09T16:42:11.380Z",
+      "definition": "To tax the patience of, irk, frustrate, vex, provoke, annoy; to make angry.",
+      "difficulty": "medium",
+      "examples": [],
+      "id": 1796834531380.34,
+      "mastered": false,
+      "partOfSpeech": "verb",
+      "pronunciation": "/ɪɡˈzæspəɹeɪtɪd/",
+      "source": "Dictionary API",
+      "synonyms": [],
+      "updatedAt": "2026-12-09T16:42:11.380Z",
+      "word": "exasperated",
+      "senses": [
+        {
+          "definition": "To tax the patience of, irk, frustrate, vex, provoke, annoy; to make angry.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Dictionary API"
+          ],
+          "sourceUrl": ""
+        }
+      ],
+      "sources": [
+        "Dictionary API"
+      ]
+    },
+    {
+      "antonyms": [],
+      "createdAt": "2026-12-09T16:41:11.624Z",
+      "definition": "To edit out (incorrect, offensive, or otherwise undesirable information) from a book or other publication; to cleanse; to purge.",
+      "difficulty": "medium",
+      "examples": [
+        "The publisher decided to expurgate the love scene from the book, to make it more child-friendly.",
+        "The publisher decided to expurgate the book, which meant removing the love scene."
+      ],
+      "id": 1796834471624.5,
+      "mastered": false,
+      "partOfSpeech": "verb",
+      "pronunciation": "/.../",
+      "source": "Dictionary API",
+      "synonyms": [],
+      "updatedAt": "2026-12-09T16:41:11.624Z",
+      "word": "expurgated",
+      "senses": [
+        {
+          "definition": "To edit out (incorrect, offensive, or otherwise undesirable information) from a book or other publication; to cleanse; to purge.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "The publisher decided to expurgate the love scene from the book, to make it more child-friendly.",
+            "The publisher decided to expurgate the book, which meant removing the love scene."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Dictionary API"
+          ],
+          "sourceUrl": ""
+        }
+      ],
+      "sources": [
+        "Dictionary API"
+      ]
+    },
+    {
+      "antonyms": [],
+      "createdAt": "2026-12-09T16:32:03.674Z",
+      "definition": "To carry on a feud.",
+      "difficulty": "medium",
+      "examples": [
+        "The two men began to feud after one of them got a job promotion and the other thought he was more qualified."
+      ],
+      "id": 1796833923674.72,
+      "mastered": false,
+      "partOfSpeech": "verb",
+      "pronunciation": "/.../",
+      "source": "Dictionary API",
+      "synonyms": [],
+      "updatedAt": "2026-12-09T16:32:03.674Z",
+      "word": "feuding",
+      "senses": [
+        {
+          "definition": "To carry on a feud.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "The two men began to feud after one of them got a job promotion and the other thought he was more qualified."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Dictionary API"
+          ],
+          "sourceUrl": ""
+        }
+      ],
+      "sources": [
+        "Dictionary API"
+      ]
+    },
+    {
+      "antonyms": [],
+      "createdAt": "2026-12-09T16:47:59.907Z",
+      "definition": "A basket made of rushes, used chiefly to hold figs and raisins.",
+      "difficulty": "medium",
+      "examples": [],
+      "id": 1796834879907.66,
+      "mastered": false,
+      "partOfSpeech": "noun",
+      "pronunciation": "/fɹeɪl/",
+      "source": "Dictionary API",
+      "synonyms": [],
+      "updatedAt": "2026-12-09T16:47:59.907Z",
+      "word": "frail",
+      "senses": [
+        {
+          "definition": "A basket made of rushes, used chiefly to hold figs and raisins.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Dictionary API"
+          ],
+          "sourceUrl": ""
+        }
+      ],
+      "sources": [
+        "Dictionary API"
+      ]
+    },
+    {
+      "antonyms": [],
+      "createdAt": "2026-12-09T16:38:11.304Z",
+      "definition": "An open passage through a wood; a grassy open or cleared space in a forest.",
+      "difficulty": "medium",
+      "examples": [],
+      "id": 1796834291303.97,
+      "mastered": false,
+      "partOfSpeech": "noun",
+      "pronunciation": "/ɡleɪd/",
+      "source": "Dictionary API",
+      "synonyms": [],
+      "updatedAt": "2026-12-09T16:38:11.304Z",
+      "word": "glade",
+      "senses": [
+        {
+          "definition": "An open passage through a wood; a grassy open or cleared space in a forest.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Dictionary API"
+          ],
+          "sourceUrl": ""
+        }
+      ],
+      "sources": [
+        "Dictionary API"
+      ]
+    },
+    {
+      "antonyms": [],
+      "createdAt": "2026-12-09T16:49:39.108Z",
+      "definition": "An expression of grief, suffering, sadness or regret.",
+      "difficulty": "medium",
+      "examples": [],
+      "id": 1796834979108.82,
+      "mastered": false,
+      "partOfSpeech": "noun",
+      "pronunciation": "/.../",
+      "source": "Dictionary API",
+      "synonyms": [],
+      "updatedAt": "2026-12-09T16:49:39.108Z",
+      "word": "lament",
+      "senses": [
+        {
+          "definition": "An expression of grief, suffering, sadness or regret.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Dictionary API"
+          ],
+          "sourceUrl": ""
+        }
+      ],
+      "sources": [
+        "Dictionary API"
+      ]
+    },
+    {
+      "antonyms": [],
+      "createdAt": "2026-12-09T16:47:27.852Z",
+      "definition": "Demonstration of an obedient attitude, especially by bowing deeply; a deep bow which demonstrates such an attitude.",
+      "difficulty": "medium",
+      "examples": [],
+      "id": 1796834847852.36,
+      "mastered": false,
+      "partOfSpeech": "noun",
+      "pronunciation": "/oʊˈbeɪsəns/",
+      "source": "Dictionary API",
+      "synonyms": [],
+      "updatedAt": "2026-12-09T16:47:27.852Z",
+      "word": "obeisance",
+      "senses": [
+        {
+          "definition": "Demonstration of an obedient attitude, especially by bowing deeply; a deep bow which demonstrates such an attitude.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Dictionary API"
+          ],
+          "sourceUrl": ""
+        }
+      ],
+      "sources": [
+        "Dictionary API"
+      ]
+    },
+    {
+      "antonyms": [],
+      "createdAt": "2026-12-09T16:35:50.550Z",
+      "definition": "The state of forgetting completely, of being oblivious, unconscious, unaware, as when sleeping, drunk, or dead.",
+      "difficulty": "medium",
+      "examples": [
+        "He regularly drank himself into oblivion.",
+        "Due to modern technology, many more people and much more information will not slip into oblivion, contrary to what happened throughout history until now."
+      ],
+      "id": 1796834150550.92,
+      "mastered": false,
+      "partOfSpeech": "noun",
+      "pronunciation": "/əˈblɪvɪən/",
+      "source": "Dictionary API",
+      "synonyms": [],
+      "updatedAt": "2026-12-09T16:35:50.550Z",
+      "word": "oblivion",
+      "senses": [
+        {
+          "definition": "The state of forgetting completely, of being oblivious, unconscious, unaware, as when sleeping, drunk, or dead.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "He regularly drank himself into oblivion.",
+            "Due to modern technology, many more people and much more information will not slip into oblivion, contrary to what happened throughout history until now."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Dictionary API"
+          ],
+          "sourceUrl": ""
+        }
+      ],
+      "sources": [
+        "Dictionary API"
+      ]
+    },
+    {
+      "antonyms": [],
+      "createdAt": "2026-12-09T16:40:50.370Z",
+      "definition": "A situation of serious and immediate danger.",
+      "difficulty": "medium",
+      "examples": [
+        "The perils of the jungle (animals and insects, weather, etc)"
+      ],
+      "id": 1796834450370.39,
+      "mastered": false,
+      "partOfSpeech": "noun",
+      "pronunciation": "/ˈpɛɹəl/",
+      "source": "Dictionary API",
+      "synonyms": [],
+      "updatedAt": "2026-12-09T16:40:50.370Z",
+      "word": "peril",
+      "senses": [
+        {
+          "definition": "A situation of serious and immediate danger.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "The perils of the jungle (animals and insects, weather, etc)"
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Dictionary API"
+          ],
+          "sourceUrl": ""
+        }
+      ],
+      "sources": [
+        "Dictionary API"
+      ]
+    },
+    {
+      "antonyms": [],
+      "createdAt": "2026-12-09T16:38:31.869Z",
+      "definition": "A very steep cliff.",
+      "difficulty": "medium",
+      "examples": [
+        "to stand on a precipice"
+      ],
+      "id": 1796834311869.47,
+      "mastered": false,
+      "partOfSpeech": "noun",
+      "pronunciation": "/ˈpɹɛs.ə.pɪs/",
+      "source": "Dictionary API",
+      "synonyms": [],
+      "updatedAt": "2026-12-09T16:38:31.869Z",
+      "word": "precipice",
+      "senses": [
+        {
+          "definition": "A very steep cliff.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "to stand on a precipice"
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Dictionary API"
+          ],
+          "sourceUrl": ""
+        }
+      ],
+      "sources": [
+        "Dictionary API"
+      ]
+    },
+    {
+      "antonyms": [],
+      "createdAt": "2026-12-09T16:49:26.187Z",
+      "definition": "To follow urgently, originally with intent to capture or harm; to chase.",
+      "difficulty": "medium",
+      "examples": [
+        "Her rival pursued a quite different course."
+      ],
+      "id": 1796834966187.51,
+      "mastered": false,
+      "partOfSpeech": "verb",
+      "pronunciation": "/.../",
+      "source": "Dictionary API",
+      "synonyms": [],
+      "updatedAt": "2026-12-09T16:49:26.187Z",
+      "word": "pursues",
+      "senses": [
+        {
+          "definition": "To follow urgently, originally with intent to capture or harm; to chase.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "Her rival pursued a quite different course."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Dictionary API"
+          ],
+          "sourceUrl": ""
+        }
+      ],
+      "sources": [
+        "Dictionary API"
+      ]
+    },
+    {
+      "antonyms": [],
+      "createdAt": "2026-12-09T16:29:33.184Z",
+      "definition": "To regard someone or something with great awe or devotion.",
+      "difficulty": "medium",
+      "examples": [],
+      "id": 1796833773184.52,
+      "mastered": false,
+      "partOfSpeech": "verb",
+      "pronunciation": "/ɹɪˈvɪəd/",
+      "source": "Dictionary API",
+      "synonyms": [],
+      "updatedAt": "2026-12-09T16:29:33.184Z",
+      "word": "revered",
+      "senses": [
+        {
+          "definition": "To regard someone or something with great awe or devotion.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Dictionary API"
+          ],
+          "sourceUrl": ""
+        }
+      ],
+      "sources": [
+        "Dictionary API"
+      ]
+    },
+    {
+      "antonyms": [],
+      "createdAt": "2026-12-09T16:48:32.723Z",
+      "definition": "Having great power of leaping or running; nimble; active.",
+      "difficulty": "medium",
+      "examples": [],
+      "id": 1796834912723.96,
+      "mastered": false,
+      "partOfSpeech": "adjective",
+      "pronunciation": "/spɹaɪ/",
+      "source": "Dictionary API",
+      "synonyms": [],
+      "updatedAt": "2026-12-09T16:48:32.723Z",
+      "word": "spry",
+      "senses": [
+        {
+          "definition": "Having great power of leaping or running; nimble; active.",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Dictionary API"
+          ],
+          "sourceUrl": ""
+        }
+      ],
+      "sources": [
+        "Dictionary API"
+      ]
+    },
+    {
+      "id": 1796838075012.882,
+      "word": "fable",
+      "definition": "A fictitious narrative intended to enforce some useful truth or precept, usually with animals, etc. as characters; an apologue. Prototypically, Aesop's Fables.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/ˈfeɪbəl/",
+      "examples": [],
+      "synonyms": [
+        "morality play",
+        "legend",
+        "devise",
+        "feign",
+        "invent",
+        "make up"
+      ],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-09T17:41:15.012Z",
+      "updatedAt": "2026-12-09T17:41:15.013Z",
+      "senses": [
+        {
+          "definition": "A fictitious narrative intended to enforce some useful truth or precept, usually with animals, etc. as characters; an apologue. Prototypically, Aesop's Fables.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [
+            "morality play"
+          ],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Any story told to excite wonder; common talk; the theme of talk.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [
+            "legend"
+          ],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Fiction; untruth; falsehood.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "The plot, story, or connected series of events forming the subject of an epic or dramatic poem.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To compose fables; hence, to write or speak fiction; to write or utter what is not true.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To make up; to devise, and speak of, as true or real; to tell of falsely; to recount in the form of a fable.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [
+            "devise",
+            "feign",
+            "invent",
+            "make up"
+          ],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
+    },
+    {
+      "id": 1796838097580.4028,
+      "word": "parley",
+      "definition": "A conference, especially one between enemies.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/ˈpɑɹli/",
+      "examples": [],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-09T17:41:37.580Z",
+      "updatedAt": "2026-12-09T17:41:37.580Z",
+      "senses": [
+        {
+          "definition": "A conference, especially one between enemies.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To have a discussion, especially one between enemies.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
+    },
+    {
+      "id": 1796838152713.332,
+      "word": "fetter",
+      "definition": "A chain or similar object used to bind a person or animal – often by its legs (usually in plural).",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/ˈfet.ə/",
+      "examples": [],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-09T17:42:32.713Z",
+      "updatedAt": "2026-12-09T17:42:32.713Z",
+      "senses": [
+        {
+          "definition": "A chain or similar object used to bind a person or animal – often by its legs (usually in plural).",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Anything that restricts or restrains.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To shackle or bind up with fetters.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To restrain or impede; to hamper.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
+    },
+    {
+      "id": 1796838168196.6953,
+      "word": "torment",
+      "definition": "A catapult or other kind of war-engine.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "",
+      "examples": [
+        "He was bitter from the torments of the divorce system.",
+        "The child tormented the flies by pulling their wings off."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-09T17:42:48.196Z",
+      "updatedAt": "2026-12-09T17:42:48.196Z",
+      "senses": [
+        {
+          "definition": "A catapult or other kind of war-engine.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Torture, originally as inflicted by an instrument of torture.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Any extreme pain, anguish or misery, either physical or mental.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "He was bitter from the torments of the divorce system."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To cause severe suffering to (stronger than to vex but weaker than to torture.)",
+          "partOfSpeech": "verb",
+          "examples": [
+            "The child tormented the flies by pulling their wings off."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
+    },
+    {
+      "id": 1796838180940.7454,
+      "word": "disdain",
+      "definition": "A feeling of contempt or scorn.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/dɪsˈdeɪn/",
+      "examples": [
+        "The cat viewed the cheap supermarket catfood with disdain and stalked away."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-09T17:43:00.940Z",
+      "updatedAt": "2026-12-09T17:43:00.940Z",
+      "senses": [
+        {
+          "definition": "A feeling of contempt or scorn.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "The cat viewed the cheap supermarket catfood with disdain and stalked away."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "That which is worthy to be disdained or regarded with contempt and aversion.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "The state of being despised; shame.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To regard (someone or something) with strong contempt.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To be indignant or offended.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
+    },
+    {
+      "id": 1796838193045.2104,
+      "word": "scullery",
+      "definition": "A small room, next to a kitchen, where washing up and other domestic chores are done.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/ˈskʌləɹi/",
+      "examples": [],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-09T17:43:13.045Z",
+      "updatedAt": "2026-12-09T17:43:13.045Z",
+      "senses": [
+        {
+          "definition": "A small room, next to a kitchen, where washing up and other domestic chores are done.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
+    },
+    {
+      "id": 1796838209917.0798,
+      "word": "dread",
+      "definition": "Great fear in view of impending evil; fearful apprehension of danger; anticipatory terror.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/dɹɛd/",
+      "examples": [
+        "my visit to the doctor is filling me with dread",
+        "I'm dreading getting the results of the test, as it could decide my whole life."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-09T17:43:29.917Z",
+      "updatedAt": "2026-12-09T17:43:44.221Z",
+      "senses": [
+        {
+          "definition": "Great fear in view of impending evil; fearful apprehension of danger; anticipatory terror.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "my visit to the doctor is filling me with dread"
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Reverential or respectful fear; awe.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Somebody or something dreaded.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A person highly revered.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Fury; dreadfulness.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A Rastafarian.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "(chiefly in the plural) dreadlock",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To fear greatly.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To anticipate with fear.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "I'm dreading getting the results of the test, as it could decide my whole life."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To be in dread, or great fear.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To style (the hair) into dreadlocks.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Terrible; greatly feared.",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
+    },
+    {
+      "id": 1796838253670.9202,
+      "word": "meself",
+      "definition": "(reflexive pronoun) Me, as direct or indirect object the speaker as the object of a verb or preposition, when the speaker is also the subject.",
+      "partOfSpeech": "pronoun",
+      "difficulty": "medium",
+      "pronunciation": "",
+      "examples": [
+        "I taught myself.",
+        "I feel like myself.",
+        "Myself John."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-09T17:44:13.670Z",
+      "updatedAt": "2026-12-09T17:44:13.670Z",
+      "senses": [
+        {
+          "definition": "(reflexive pronoun) Me, as direct or indirect object the speaker as the object of a verb or preposition, when the speaker is also the subject.",
+          "partOfSpeech": "pronoun",
+          "examples": [
+            "I taught myself."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Personally, for my part; used in apposition to I, sometimes for simple emphasis and sometimes with implicit exclusion of any others performing the activity described.",
+          "partOfSpeech": "pronoun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "In my normal state of body or mind.",
+          "partOfSpeech": "pronoun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Me (as the object of a verb or preposition).",
+          "partOfSpeech": "pronoun",
+          "examples": [
+            "I feel like myself."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "I (as the subject of a verb).",
+          "partOfSpeech": "pronoun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "My name is...",
+          "partOfSpeech": "pronoun",
+          "examples": [
+            "Myself John."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
+    },
+    {
+      "id": 1796838273844.2288,
+      "word": "bung",
+      "definition": "A stopper, alternative to a cork, often made of rubber used to prevent fluid passing through the neck of a bottle, vat, a hole in a vessel etc.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/ˈbʌŋ/",
+      "examples": [],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-09T17:44:33.844Z",
+      "updatedAt": "2026-12-09T17:44:33.844Z",
+      "senses": [
+        {
+          "definition": "A stopper, alternative to a cork, often made of rubber used to prevent fluid passing through the neck of a bottle, vat, a hole in a vessel etc.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A cecum or anus, especially of a slaughter animal.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A bribe.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "The orifice in the bilge of a cask through which it is filled; bunghole.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A sharper or pickpocket.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To plug, as with a bung.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To put or throw somewhere without care; to chuck.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To batter, bruise; to cause to bulge or swell.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To pass a bribe.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Broken, not in working order.",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "(thieves' cant) A purse.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
+    },
+    {
+      "id": 1796838286549.9714,
+      "word": "wager",
+      "definition": "Something deposited, laid, or hazarded on the event of a contest or an unsettled question; a bet; a stake; a pledge.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/ˈweɪdʒɚ/",
+      "examples": [
+        "I'd wager my boots on it.",
+        "I'll wager that Johnson knows something about all this."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-09T17:44:46.549Z",
+      "updatedAt": "2026-12-09T17:44:46.549Z",
+      "senses": [
+        {
+          "definition": "Something deposited, laid, or hazarded on the event of a contest or an unsettled question; a bet; a stake; a pledge.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "That on which bets are laid; the subject of a bet.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A contract by which two parties or more agree that a certain sum of money, or other thing, shall be paid or delivered to one of them, on the happening or not happening of an uncertain event.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "An offer to make oath.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To bet something; to put it up as collateral",
+          "partOfSpeech": "verb",
+          "examples": [
+            "I'd wager my boots on it."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To suppose; to dare say.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "I'll wager that Johnson knows something about all this."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Agent noun of wage; one who wages.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
+    },
+    {
+      "id": 1796838349491.3945,
+      "word": "filth",
+      "definition": "Dirt; foul matter; that which soils or defiles.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/fɪlθ/",
+      "examples": [
+        "Before we start cooking we need to clean up the filth in this kitchen.",
+        "He spends all his time watching filth on pornographic websites.",
+        "We were in the middle of stashing the money when the filth arrived.",
+        "Grampa remembers when he had to cut filth with a scythe."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-09T17:45:49.491Z",
+      "updatedAt": "2026-12-09T17:45:49.491Z",
+      "senses": [
+        {
+          "definition": "Dirt; foul matter; that which soils or defiles.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "Before we start cooking we need to clean up the filth in this kitchen."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Smut; that which sullies or defiles the moral character; corruption; pollution.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "He spends all his time watching filth on pornographic websites."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "(with definite article) The police.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "We were in the middle of stashing the money when the filth arrived."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A vile or disgusting person.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Weeds growing on pasture land.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "Grampa remembers when he had to cut filth with a scythe."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
+    }
+  ],
+  "metadata": {
+    "lastSync": "2026-12-09T17:46:00.401Z",
+    "totalWords": 26,
+    "version": "3.0",
+    "source": "GitHub Actions Durable Queue",
+    "syncId": "48353967154",
+    "trigger": "repository_dispatch",
+    "processedRequests": 1,
+    "processedRequestIds": [
+      "7899fce3-4181-4de8-8529-88e6f050df7a",
+      "b5205d54-a05a-43c3-91eb-f39146c1c180",
+      "a94be292-2bee-4133-83fe-e803ae8749f0",
+      "1b50c622-dd10-46da-9a0d-c28405946ee2",
+      "dc2889e9-4f51-45b9-b7b6-4dfebfe70211",
+      "0a0e2a44-cf40-448b-b930-23c3326ad864",
+      "2d4b65d3-3589-48fb-97f5-6e0a13bef741",
+      "4539bef0-ad50-418f-a429-a0f4d6007a35",
+      "4b37b80f-8c8c-406a-b40c-3548d870f454",
+      "3dd885d9-62e2-40c9-a1f0-ddbed7094ebc",
+      "53f8cbca-902c-43a2-b414-1ebc3359ce1e",
+      "4d62e309-c13b-4189-bb9c-cb49429c42a2",
+      "f1bb6a52-2c6f-4e58-9806-bf46e3574d7e"
+    ]
+  }
+}

@@ -1385,11 +1385,99 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796838349491.3945,
+      "word": "filth",
+      "definition": "Dirt; foul matter; that which soils or defiles.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/fɪlθ/",
+      "examples": [
+        "Before we start cooking we need to clean up the filth in this kitchen.",
+        "He spends all his time watching filth on pornographic websites.",
+        "We were in the middle of stashing the money when the filth arrived.",
+        "Grampa remembers when he had to cut filth with a scythe."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-09T17:45:49.491Z",
+      "updatedAt": "2026-12-09T17:45:49.491Z",
+      "senses": [
+        {
+          "definition": "Dirt; foul matter; that which soils or defiles.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "Before we start cooking we need to clean up the filth in this kitchen."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Smut; that which sullies or defiles the moral character; corruption; pollution.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "He spends all his time watching filth on pornographic websites."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "(with definite article) The police.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "We were in the middle of stashing the money when the filth arrived."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A vile or disgusting person.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Weeds growing on pasture land.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "Grampa remembers when he had to cut filth with a scythe."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-09T17:45:34.691Z",
-    "totalWords": 25,
+    "lastSync": "2026-12-09T17:46:00.401Z",
+    "totalWords": 26,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -1407,7 +1495,8 @@
       "4b37b80f-8c8c-406a-b40c-3548d870f454",
       "3dd885d9-62e2-40c9-a1f0-ddbed7094ebc",
       "53f8cbca-902c-43a2-b414-1ebc3359ce1e",
-      "4d62e309-c13b-4189-bb9c-cb49429c42a2"
+      "4d62e309-c13b-4189-bb9c-cb49429c42a2",
+      "f1bb6a52-2c6f-4e58-9806-bf46e3574d7e"
     ]
   }
 }
