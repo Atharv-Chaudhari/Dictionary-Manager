@@ -17,6 +17,21 @@
   },
   {
     "antonyms": [],
+    "createdAt": "2026-12-09T16:42:11.380Z",
+    "definition": "To tax the patience of, irk, frustrate, vex, provoke, annoy; to make angry.",
+    "difficulty": "medium",
+    "examples": [],
+    "id": 1796834531380.34,
+    "mastered": false,
+    "partOfSpeech": "verb",
+    "pronunciation": "/ɪɡˈzæspəɹeɪtɪd/",
+    "source": "Dictionary API",
+    "synonyms": [],
+    "updatedAt": "2026-12-09T16:42:11.380Z",
+    "word": "exasperated"
+  },
+  {
+    "antonyms": [],
     "createdAt": "2026-12-09T16:41:11.624Z",
     "definition": "To edit out (incorrect, offensive, or otherwise undesirable information) from a book or other publication; to cleanse; to purge.",
     "difficulty": "medium",
@@ -134,11 +149,11 @@
   }
 ],
   "metadata": {
-    "lastSync": "2026-12-09T16:41:56+00:00",
-    "totalWords": 8,
+    "lastSync": "2026-12-09T16:42:31+00:00",
+    "totalWords": 9,
     "version": "2.0",
     "source": "GitHub Actions Auto-Sync",
-    "syncId": "48352190028",
+    "syncId": "48352400849",
     "trigger": "repository_dispatch"
   }
 }
