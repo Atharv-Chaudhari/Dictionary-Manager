@@ -640,11 +640,75 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796838152713.332,
+      "word": "fetter",
+      "definition": "A chain or similar object used to bind a person or animal – often by its legs (usually in plural).",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/ˈfet.ə/",
+      "examples": [],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-09T17:42:32.713Z",
+      "updatedAt": "2026-12-09T17:42:32.713Z",
+      "senses": [
+        {
+          "definition": "A chain or similar object used to bind a person or animal – often by its legs (usually in plural).",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Anything that restricts or restrains.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To shackle or bind up with fetters.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To restrain or impede; to hamper.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-09T17:41:51.170Z",
-    "totalWords": 17,
+    "lastSync": "2026-12-09T17:42:46.395Z",
+    "totalWords": 18,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -652,7 +716,8 @@
     "processedRequests": 1,
     "processedRequestIds": [
       "7899fce3-4181-4de8-8529-88e6f050df7a",
-      "b5205d54-a05a-43c3-91eb-f39146c1c180"
+      "b5205d54-a05a-43c3-91eb-f39146c1c180",
+      "a94be292-2bee-4133-83fe-e803ae8749f0"
     ]
   }
 }
