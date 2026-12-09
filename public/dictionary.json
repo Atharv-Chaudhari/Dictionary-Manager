@@ -1281,11 +1281,115 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796838286549.9714,
+      "word": "wager",
+      "definition": "Something deposited, laid, or hazarded on the event of a contest or an unsettled question; a bet; a stake; a pledge.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/ˈweɪdʒɚ/",
+      "examples": [
+        "I'd wager my boots on it.",
+        "I'll wager that Johnson knows something about all this."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-09T17:44:46.549Z",
+      "updatedAt": "2026-12-09T17:44:46.549Z",
+      "senses": [
+        {
+          "definition": "Something deposited, laid, or hazarded on the event of a contest or an unsettled question; a bet; a stake; a pledge.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "That on which bets are laid; the subject of a bet.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A contract by which two parties or more agree that a certain sum of money, or other thing, shall be paid or delivered to one of them, on the happening or not happening of an uncertain event.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "An offer to make oath.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To bet something; to put it up as collateral",
+          "partOfSpeech": "verb",
+          "examples": [
+            "I'd wager my boots on it."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To suppose; to dare say.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "I'll wager that Johnson knows something about all this."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Agent noun of wage; one who wages.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-09T17:44:38.059Z",
-    "totalWords": 24,
+    "lastSync": "2026-12-09T17:45:34.691Z",
+    "totalWords": 25,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -1302,7 +1406,8 @@
       "4539bef0-ad50-418f-a429-a0f4d6007a35",
       "4b37b80f-8c8c-406a-b40c-3548d870f454",
       "3dd885d9-62e2-40c9-a1f0-ddbed7094ebc",
-      "53f8cbca-902c-43a2-b414-1ebc3359ce1e"
+      "53f8cbca-902c-43a2-b414-1ebc3359ce1e",
+      "4d62e309-c13b-4189-bb9c-cb49429c42a2"
     ]
   }
 }
