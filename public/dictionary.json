@@ -1,31 +1,11 @@
 {
-  "words": [
-  {
-    "antonyms": [],
-    "createdAt": "2026-12-09T16:03:17.846Z",
-    "definition": "A male monarch; a man who heads a monarchy. If it's an absolute monarchy, then he is the supreme ruler of his nation.",
-    "difficulty": "medium",
-    "examples": [
-      "Henry VIII was the king of England from 1509 to 1547.",
-      "Howard Stern styled himself as the \"king of all media\".",
-      "In times of financial panic, cash is king."
-    ],
-    "id": 1796832197846.26,
-    "mastered": false,
-    "partOfSpeech": "noun",
-    "pronunciation": "/kɪŋ/",
-    "source": "Dictionary API",
-    "synonyms": [],
-    "updatedAt": "2026-12-09T16:03:17.846Z",
-    "word": "king"
-  }
-],
+  "words": [],
   "metadata": {
-    "lastSync": "2026-12-09T16:03:59+00:00",
-    "totalWords": 1,
+    "lastSync": "2026-12-09T16:19:25+00:00",
+    "totalWords": 0,
     "version": "2.0",
     "source": "GitHub Actions Auto-Sync",
-    "syncId": "48344129239",
+    "syncId": "48347435111",
     "trigger": "repository_dispatch"
   }
 }
