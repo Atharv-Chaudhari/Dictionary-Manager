@@ -1915,11 +1915,75 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796838445006.0508,
+      "word": "usurp",
+      "definition": "To seize power from another, usually by illegitimate means.",
+      "partOfSpeech": "verb",
+      "difficulty": "medium",
+      "pronunciation": "/juːˈzɜːp/",
+      "examples": [],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-09T17:47:25.006Z",
+      "updatedAt": "2026-12-09T17:47:25.006Z",
+      "senses": [
+        {
+          "definition": "To seize power from another, usually by illegitimate means.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To use and assume the coat of arms of another person.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To take the place rightfully belonging to someone or something else.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To make use of.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-09T17:47:18.016Z",
-    "totalWords": 31,
+    "lastSync": "2026-12-09T17:47:29.269Z",
+    "totalWords": 32,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -1943,7 +2007,8 @@
       "0202184c-1ef7-475d-9c35-5c04fd82d6a5",
       "6b790221-52e7-4833-b387-ea9756bc852e",
       "fad67574-7f94-458a-845f-b7a76e6c6998",
-      "f7d6dcf2-c803-49a3-b28d-75eb9bda5e12"
+      "f7d6dcf2-c803-49a3-b28d-75eb9bda5e12",
+      "2484c155-17a8-4448-ab35-7abe1f7b6493"
     ]
   }
 }
