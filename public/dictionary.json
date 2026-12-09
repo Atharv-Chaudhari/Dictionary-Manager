@@ -1044,16 +1044,112 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796838253670.9202,
+      "word": "meself",
+      "definition": "(reflexive pronoun) Me, as direct or indirect object the speaker as the object of a verb or preposition, when the speaker is also the subject.",
+      "partOfSpeech": "pronoun",
+      "difficulty": "medium",
+      "pronunciation": "",
+      "examples": [
+        "I taught myself.",
+        "I feel like myself.",
+        "Myself John."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-09T17:44:13.670Z",
+      "updatedAt": "2026-12-09T17:44:13.670Z",
+      "senses": [
+        {
+          "definition": "(reflexive pronoun) Me, as direct or indirect object the speaker as the object of a verb or preposition, when the speaker is also the subject.",
+          "partOfSpeech": "pronoun",
+          "examples": [
+            "I taught myself."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Personally, for my part; used in apposition to I, sometimes for simple emphasis and sometimes with implicit exclusion of any others performing the activity described.",
+          "partOfSpeech": "pronoun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "In my normal state of body or mind.",
+          "partOfSpeech": "pronoun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Me (as the object of a verb or preposition).",
+          "partOfSpeech": "pronoun",
+          "examples": [
+            "I feel like myself."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "I (as the subject of a verb).",
+          "partOfSpeech": "pronoun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "My name is...",
+          "partOfSpeech": "pronoun",
+          "examples": [
+            "Myself John."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-09T17:44:08.048Z",
-    "totalWords": 22,
+    "lastSync": "2026-12-09T17:44:19.297Z",
+    "totalWords": 23,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
     "trigger": "repository_dispatch",
-    "processedRequests": 3,
+    "processedRequests": 1,
     "processedRequestIds": [
       "7899fce3-4181-4de8-8529-88e6f050df7a",
       "b5205d54-a05a-43c3-91eb-f39146c1c180",
@@ -1063,7 +1159,8 @@
       "0a0e2a44-cf40-448b-b930-23c3326ad864",
       "2d4b65d3-3589-48fb-97f5-6e0a13bef741",
       "4539bef0-ad50-418f-a429-a0f4d6007a35",
-      "4b37b80f-8c8c-406a-b40c-3548d870f454"
+      "4b37b80f-8c8c-406a-b40c-3548d870f454",
+      "3dd885d9-62e2-40c9-a1f0-ddbed7094ebc"
     ]
   }
 }
