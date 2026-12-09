@@ -1862,16 +1862,69 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796838414903.1558,
+      "word": "emissary",
+      "definition": "An agent sent on a mission to represent the interests of someone else.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/ˈɛmɪˌsɛɹi/",
+      "examples": [],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-09T17:46:54.903Z",
+      "updatedAt": "2026-12-09T17:46:54.903Z",
+      "senses": [
+        {
+          "definition": "An agent sent on a mission to represent the interests of someone else.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A venous channel in the skull.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "An underground channel by which the water of a lake escapes.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-09T17:46:45.351Z",
-    "totalWords": 30,
+    "lastSync": "2026-12-09T17:47:18.016Z",
+    "totalWords": 31,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
     "trigger": "repository_dispatch",
-    "processedRequests": 2,
+    "processedRequests": 1,
     "processedRequestIds": [
       "7899fce3-4181-4de8-8529-88e6f050df7a",
       "b5205d54-a05a-43c3-91eb-f39146c1c180",
@@ -1889,7 +1942,8 @@
       "07771d97-9776-4287-b0df-0fdf0e57eddc",
       "0202184c-1ef7-475d-9c35-5c04fd82d6a5",
       "6b790221-52e7-4833-b387-ea9756bc852e",
-      "fad67574-7f94-458a-845f-b7a76e6c6998"
+      "fad67574-7f94-458a-845f-b7a76e6c6998",
+      "f7d6dcf2-c803-49a3-b28d-75eb9bda5e12"
     ]
   }
 }
