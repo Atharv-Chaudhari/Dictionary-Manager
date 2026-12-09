@@ -2,6 +2,23 @@
   "words": [
   {
     "antonyms": [],
+    "createdAt": "2026-12-09T16:32:03.674Z",
+    "definition": "To carry on a feud.",
+    "difficulty": "medium",
+    "examples": [
+      "The two men began to feud after one of them got a job promotion and the other thought he was more qualified."
+    ],
+    "id": 1796833923674.72,
+    "mastered": false,
+    "partOfSpeech": "verb",
+    "pronunciation": "/.../",
+    "source": "Dictionary API",
+    "synonyms": [],
+    "updatedAt": "2026-12-09T16:32:03.674Z",
+    "word": "feuding"
+  },
+  {
+    "antonyms": [],
     "createdAt": "2026-12-09T16:29:33.184Z",
     "definition": "To regard someone or something with great awe or devotion.",
     "difficulty": "medium",
@@ -17,11 +34,11 @@
   }
 ],
   "metadata": {
-    "lastSync": "2026-12-09T16:29:51+00:00",
-    "totalWords": 1,
+    "lastSync": "2026-12-09T16:32:24+00:00",
+    "totalWords": 2,
     "version": "2.0",
     "source": "GitHub Actions Auto-Sync",
-    "syncId": "48349714066",
+    "syncId": "48350265299",
     "trigger": "repository_dispatch"
   }
 }
