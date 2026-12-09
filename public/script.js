@@ -524,17 +524,18 @@ class DictionaryManager {
                 positions.set(key, merged.length);
                 merged.push({
                     ...sense,
-                    examples: [...sense.examples],
-                    synonyms: [...sense.synonyms],
-                    antonyms: [...sense.antonyms],
-                    sources: [...sense.sources]
+                    examples: this.uniqueValues(sense.examples).slice(0, 20),
+                    synonyms: this.uniqueValues(sense.synonyms).slice(0, 20),
+                    antonyms: this.uniqueValues(sense.antonyms).slice(0, 20),
+                    sources: this.uniqueValues(sense.sources).slice(0, 8)
                 });
                 continue;
             }
 
             const existing = merged[positions.get(key)];
             for (const field of ['examples', 'synonyms', 'antonyms', 'sources']) {
-                existing[field] = this.uniqueValues([...existing[field], ...sense[field]]);
+                const limit = field === 'sources' ? 8 : 20;
+                existing[field] = this.uniqueValues([...existing[field], ...sense[field]]).slice(0, limit);
             }
             if (!existing.sourceUrl && sense.sourceUrl) existing.sourceUrl = sense.sourceUrl;
         }
@@ -870,7 +871,7 @@ class DictionaryManager {
     
     async saveWordFromForm() {
         const definition = document.getElementById('formDefinition').value.trim();
-        const examples = document.getElementById('formExamples').value.split('\n').filter(e => e.trim());
+        const examples = document.getElementById('formExamples').value.split('\n').filter(e => e.trim()).slice(0, 20);
         const partOfSpeech = document.getElementById('formPartOfSpeech').value;
         const inheritedSenses = this.editingWordData?.senses || [];
         const ai = this.editingWordData?.ai;
@@ -881,8 +882,8 @@ class DictionaryManager {
             difficulty: document.getElementById('formDifficulty').value,
             pronunciation: document.getElementById('formPronunciation').value.trim(),
             examples,
-            synonyms: document.getElementById('formSynonyms').value.split(',').map(s => s.trim()).filter(s => s),
-            antonyms: document.getElementById('formAntonyms').value.split(',').map(a => a.trim()).filter(a => a),
+            synonyms: document.getElementById('formSynonyms').value.split(',').map(s => s.trim()).filter(s => s).slice(0, 20),
+            antonyms: document.getElementById('formAntonyms').value.split(',').map(a => a.trim()).filter(a => a).slice(0, 20),
             source: 'Manual Entry',
             senses: this.mergeSenseRecords([
                 ...inheritedSenses,

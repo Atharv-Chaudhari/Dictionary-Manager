@@ -4,6 +4,7 @@ const OWNER = 'Atharv-Chaudhari';
 const REPOSITORY = 'Dictionary-Manager';
 const MAX_ID_LENGTH = 32;
 const MAX_SENSES = 20;
+const MAX_OPERATION_BYTES = 100000;
 
 function isValidId(value) {
     if (!['string', 'number'].includes(typeof value)) return false;
@@ -287,7 +288,7 @@ module.exports = async function handler(req, res) {
 
     let operation = req.body;
     if (typeof operation === 'string') {
-        if (Buffer.byteLength(operation) > 20000) {
+        if (Buffer.byteLength(operation) > MAX_OPERATION_BYTES) {
             return jsonResponse(res, { error: 'Request is too large' }, 413);
         }
         try {
@@ -299,7 +300,7 @@ module.exports = async function handler(req, res) {
     if (!operation || typeof operation !== 'object' || Array.isArray(operation)) {
         return jsonResponse(res, { error: 'Invalid dictionary operation' }, 400);
     }
-    if (Buffer.byteLength(JSON.stringify(operation)) > 20000) {
+    if (Buffer.byteLength(JSON.stringify(operation)) > MAX_OPERATION_BYTES) {
         return jsonResponse(res, { error: 'Request is too large' }, 413);
     }
     if (!isValidOperation(operation)) {
