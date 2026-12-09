@@ -854,11 +854,42 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796838193045.2104,
+      "word": "scullery",
+      "definition": "A small room, next to a kitchen, where washing up and other domestic chores are done.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/ˈskʌləɹi/",
+      "examples": [],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-09T17:43:13.045Z",
+      "updatedAt": "2026-12-09T17:43:13.045Z",
+      "senses": [
+        {
+          "definition": "A small room, next to a kitchen, where washing up and other domestic chores are done.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-09T17:43:13.147Z",
-    "totalWords": 20,
+    "lastSync": "2026-12-09T17:43:29.154Z",
+    "totalWords": 21,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -869,7 +900,8 @@
       "b5205d54-a05a-43c3-91eb-f39146c1c180",
       "a94be292-2bee-4133-83fe-e803ae8749f0",
       "1b50c622-dd10-46da-9a0d-c28405946ee2",
-      "dc2889e9-4f51-45b9-b7b6-4dfebfe70211"
+      "dc2889e9-4f51-45b9-b7b6-4dfebfe70211",
+      "0a0e2a44-cf40-448b-b930-23c3326ad864"
     ]
   }
 }
