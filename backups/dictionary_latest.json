@@ -2347,11 +2347,68 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796838512258.3823,
+      "word": "evade",
+      "definition": "To get away from by cunning; to avoid by dexterity, subterfuge, address, or ingenuity; to elude; to cleverly escape from",
+      "partOfSpeech": "verb",
+      "difficulty": "medium",
+      "pronunciation": "/ɪˈveɪd/",
+      "examples": [
+        "He evaded his opponent's blows."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-09T17:48:32.258Z",
+      "updatedAt": "2026-12-09T17:48:32.258Z",
+      "senses": [
+        {
+          "definition": "To get away from by cunning; to avoid by dexterity, subterfuge, address, or ingenuity; to elude; to cleverly escape from",
+          "partOfSpeech": "verb",
+          "examples": [
+            "He evaded his opponent's blows."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To escape; to slip away; — sometimes with from.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To attempt to escape; to practice artifice or sophistry, for the purpose of eluding.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-09T17:48:31.720Z",
-    "totalWords": 36,
+    "lastSync": "2026-12-09T17:48:45.423Z",
+    "totalWords": 37,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -2380,7 +2437,8 @@
       "a3372bd9-decf-43c3-8f39-73fe048e4b2f",
       "31204d71-3a88-4edf-b67f-a57605323474",
       "812241f5-6a86-4b8e-b526-639fcd1fcdce",
-      "fd0dcd33-a379-4de9-8439-95d3fb24a127"
+      "fd0dcd33-a379-4de9-8439-95d3fb24a127",
+      "d29514cb-8e46-44c1-88d7-86e13e4feeb9"
     ]
   }
 }
