@@ -176,14 +176,29 @@
     "synonyms": [],
     "updatedAt": "2026-12-09T16:29:33.184Z",
     "word": "revered"
+  },
+  {
+    "antonyms": [],
+    "createdAt": "2026-12-09T16:48:32.723Z",
+    "definition": "Having great power of leaping or running; nimble; active.",
+    "difficulty": "medium",
+    "examples": [],
+    "id": 1796834912723.96,
+    "mastered": false,
+    "partOfSpeech": "adjective",
+    "pronunciation": "/spɹaɪ/",
+    "source": "Dictionary API",
+    "synonyms": [],
+    "updatedAt": "2026-12-09T16:48:32.723Z",
+    "word": "spry"
   }
 ],
   "metadata": {
-    "lastSync": "2026-12-09T16:48:32+00:00",
-    "totalWords": 11,
+    "lastSync": "2026-12-09T16:48:58+00:00",
+    "totalWords": 12,
     "version": "2.0",
     "source": "GitHub Actions Auto-Sync",
-    "syncId": "48353620053",
+    "syncId": "48353738827",
     "trigger": "repository_dispatch"
   }
 }
