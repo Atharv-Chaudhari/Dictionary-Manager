@@ -19,6 +19,24 @@
   },
   {
     "antonyms": [],
+    "createdAt": "2026-12-09T16:35:50.550Z",
+    "definition": "The state of forgetting completely, of being oblivious, unconscious, unaware, as when sleeping, drunk, or dead.",
+    "difficulty": "medium",
+    "examples": [
+      "He regularly drank himself into oblivion.",
+      "Due to modern technology, many more people and much more information will not slip into oblivion, contrary to what happened throughout history until now."
+    ],
+    "id": 1796834150550.92,
+    "mastered": false,
+    "partOfSpeech": "noun",
+    "pronunciation": "/əˈblɪvɪən/",
+    "source": "Dictionary API",
+    "synonyms": [],
+    "updatedAt": "2026-12-09T16:35:50.550Z",
+    "word": "oblivion"
+  },
+  {
+    "antonyms": [],
     "createdAt": "2026-12-09T16:29:33.184Z",
     "definition": "To regard someone or something with great awe or devotion.",
     "difficulty": "medium",
@@ -34,11 +52,11 @@
   }
 ],
   "metadata": {
-    "lastSync": "2026-12-09T16:32:24+00:00",
-    "totalWords": 2,
+    "lastSync": "2026-12-09T16:36:15+00:00",
+    "totalWords": 3,
     "version": "2.0",
     "source": "GitHub Actions Auto-Sync",
-    "syncId": "48350265299",
+    "syncId": "48351054498",
     "trigger": "repository_dispatch"
   }
 }
