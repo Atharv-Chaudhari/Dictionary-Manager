@@ -994,22 +994,26 @@
             <aside class="sidebar">
                 <!-- AI Assistant -->
                 <div class="ai-panel">
-                    <h3><i class="fas fa-robot"></i> AI Word Assistant</h3>
+                    <h3><i class="fas fa-robot"></i> Dictionary &amp; AI Word Assistant</h3>
                     <div class="ai-input-container">
                         <i class="fas fa-search ai-input-icon"></i>
                         <input type="text" class="ai-input" id="aiWordInput" placeholder="Enter any word...">
                     </div>
                     <div class="ai-actions">
                         <button class="btn btn-primary" id="aiAnalyzeBtn">
-                            <i class="fas fa-magic"></i> AI Analyze
+                            <i class="fas fa-magic"></i> Analyze &amp; Enrich
                         </button>
                         <button class="btn btn-outline" id="manualAddBtn">
                             <i class="fas fa-plus"></i> Manual Add
                         </button>
                     </div>
+                    <p style="font-size: 12px; color: var(--text-3); margin-top: 12px;">
+                        Dictionary sources work without a key. Gemini enrichment turns on automatically when
+                        <code>GEMINI_API_KEY</code> is configured in Vercel.
+                    </p>
                     
                     <div class="ai-result" id="aiResult">
-                        <!-- AI results will appear here -->
+                        <!-- Lookup results appear here -->
                     </div>
                 </div>
 

@@ -1,6 +1,9 @@
+const { randomUUID } = require('node:crypto');
+
 const OWNER = 'Atharv-Chaudhari';
 const REPOSITORY = 'Dictionary-Manager';
 const MAX_ID_LENGTH = 32;
+const MAX_SENSES = 20;
 
 function isValidId(value) {
     if (!['string', 'number'].includes(typeof value)) return false;
@@ -11,6 +14,11 @@ function isValidId(value) {
         && Number.isFinite(number)
         && number > 0
         && number <= Number.MAX_SAFE_INTEGER;
+}
+
+function isValidDate(value) {
+    return value === undefined
+        || (typeof value === 'string' && value.length <= 64 && Number.isFinite(Date.parse(value)));
 }
 
 function isSameOrigin(req) {
@@ -33,7 +41,16 @@ function jsonResponse(res, body, status) {
 function isValidOperation(value) {
     if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
     if (value.operation === 'delete') {
-        return isValidId(value.wordId);
+        return isValidId(value.wordId)
+            && (value.wordText === undefined
+                || (typeof value.wordText === 'string' && value.wordText.trim().length > 0 && value.wordText.length <= 200));
+    }
+    if (value.operation === 'mastered') {
+        return isValidId(value.wordId)
+            && typeof value.mastered === 'boolean'
+            && isValidDate(value.updatedAt)
+            && (value.wordText === undefined
+                || (typeof value.wordText === 'string' && value.wordText.trim().length > 0 && value.wordText.length <= 200));
     }
     if (value.operation !== 'upsert' || !value.word || typeof value.word !== 'object' || Array.isArray(value.word)) {
         return false;
@@ -44,8 +61,28 @@ function isValidOperation(value) {
         || (Array.isArray(items)
             && items.length <= maxItems
             && items.every((item) => typeof item === 'string' && item.length <= maxLength));
-    const validDate = (date) => date === undefined
-        || (typeof date === 'string' && date.length <= 64 && Number.isFinite(Date.parse(date)));
+    const validHttpsUrl = (url) => {
+        if (url === undefined || url === '') return true;
+        if (typeof url !== 'string' || url.length > 2048) return false;
+        try {
+            return new URL(url).protocol === 'https:';
+        } catch {
+            return false;
+        }
+    };
+    const validSense = (sense) => sense
+        && typeof sense === 'object'
+        && !Array.isArray(sense)
+        && typeof sense.definition === 'string'
+        && sense.definition.trim().length > 0
+        && sense.definition.length <= 10000
+        && (sense.partOfSpeech === undefined || (typeof sense.partOfSpeech === 'string' && sense.partOfSpeech.length <= 80))
+        && validStringArray(sense.examples, 20, 1000)
+        && validStringArray(sense.synonyms, 20, 100)
+        && validStringArray(sense.antonyms, 20, 100)
+        && validStringArray(sense.sources, 8, 200)
+        && (sense.source === undefined || (typeof sense.source === 'string' && sense.source.length <= 200))
+        && validHttpsUrl(sense.sourceUrl);
 
     return isValidId(word.id)
         && typeof value.word.word === 'string'
@@ -61,36 +98,135 @@ function isValidOperation(value) {
         && validStringArray(word.synonyms, 20, 100)
         && validStringArray(word.antonyms, 20, 100)
         && (word.source === undefined || (typeof word.source === 'string' && word.source.length <= 100))
+        && (word.senses === undefined
+            || (Array.isArray(word.senses) && word.senses.length <= MAX_SENSES && word.senses.every(validSense)))
+        && (word.baseForm === undefined || (typeof word.baseForm === 'string' && word.baseForm.length <= 200))
+        && (word.baseDefinition === undefined || (typeof word.baseDefinition === 'string' && word.baseDefinition.length <= 10000))
         && (word.mastered === undefined || typeof word.mastered === 'boolean')
-        && validDate(word.createdAt)
-        && validDate(word.updatedAt);
+        && isValidDate(word.createdAt)
+        && isValidDate(word.updatedAt);
 }
 
 function normalizeOperation(operation) {
     if (operation.operation === 'delete') {
-        return { operation: 'delete', wordId: operation.wordId };
+        return {
+            operation: 'delete',
+            wordId: operation.wordId,
+            ...(operation.wordText ? { wordText: operation.wordText.trim() } : {})
+        };
+    }
+    if (operation.operation === 'mastered') {
+        return {
+            operation: 'mastered',
+            wordId: operation.wordId,
+            wordText: operation.wordText ? operation.wordText.trim() : '',
+            mastered: operation.mastered,
+            updatedAt: operation.updatedAt || new Date().toISOString()
+        };
     }
 
     const word = operation.word;
     const now = new Date().toISOString();
+    const normalizedWord = {
+        id: word.id,
+        word: word.word.trim(),
+        definition: word.definition.trim(),
+        partOfSpeech: word.partOfSpeech || 'unknown',
+        difficulty: word.difficulty || 'medium',
+        pronunciation: word.pronunciation || '',
+        examples: word.examples || [],
+        synonyms: word.synonyms || [],
+        antonyms: word.antonyms || [],
+        source: word.source || 'Dictionary Manager',
+        mastered: word.mastered === true,
+        createdAt: word.createdAt || now,
+        updatedAt: word.updatedAt || now
+    };
+    if (Array.isArray(word.senses)) {
+        normalizedWord.senses = word.senses.map((sense) => ({
+            definition: sense.definition.trim(),
+            partOfSpeech: sense.partOfSpeech || normalizedWord.partOfSpeech,
+            examples: sense.examples || [],
+            synonyms: sense.synonyms || [],
+            antonyms: sense.antonyms || [],
+            sources: sense.sources || (sense.source ? [sense.source] : []),
+            sourceUrl: sense.sourceUrl || ''
+        }));
+    }
+    if (word.baseForm) normalizedWord.baseForm = word.baseForm.trim();
+    if (word.baseDefinition) normalizedWord.baseDefinition = word.baseDefinition.trim();
+
     return {
         operation: 'upsert',
-        word: {
-            id: word.id,
-            word: word.word.trim(),
-            definition: word.definition.trim(),
-            partOfSpeech: word.partOfSpeech || 'unknown',
-            difficulty: word.difficulty || 'medium',
-            pronunciation: word.pronunciation || '',
-            examples: word.examples || [],
-            synonyms: word.synonyms || [],
-            antonyms: word.antonyms || [],
-            source: word.source || 'Dictionary Manager',
-            mastered: word.mastered === true,
-            createdAt: word.createdAt || now,
-            updatedAt: word.updatedAt || now
-        }
+        word: normalizedWord
     };
+}
+
+function githubHeaders() {
+    return {
+        Accept: 'application/vnd.github+json',
+        Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+        'X-GitHub-Api-Version': '2022-11-28',
+        'User-Agent': 'Dictionary-Manager-Vercel-Function'
+    };
+}
+
+async function getQueueEntry(path) {
+    const response = await fetch(
+        `https://api.github.com/repos/${OWNER}/${REPOSITORY}/contents/${path}?ref=main`,
+        { headers: githubHeaders() }
+    );
+    if (response.status === 404) return null;
+    if (!response.ok) return null;
+    const file = await response.json();
+    if (typeof file.content !== 'string') return null;
+    return Buffer.from(file.content, 'base64').toString('utf8');
+}
+
+async function writeQueueEntry(path, body) {
+    const url = `https://api.github.com/repos/${OWNER}/${REPOSITORY}/contents/${path}`;
+    const encodedContent = Buffer.from(body, 'utf8').toString('base64');
+
+    for (let attempt = 0; attempt < 6; attempt++) {
+        let response;
+        try {
+            response = await fetch(url, {
+                method: 'PUT',
+                headers: { ...githubHeaders(), 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    message: `Queue dictionary operation ${path.split('/').pop()}`,
+                    content: encodedContent,
+                    branch: 'main'
+                })
+            });
+        } catch (error) {
+            if (attempt === 5) throw new Error(`Could not persist the dictionary request: ${error.message}`);
+            await new Promise((resolve) => setTimeout(resolve, 200 * (attempt + 1)));
+            continue;
+        }
+
+        if (response.ok) return;
+        const details = await response.text();
+        if (response.status === 409 || response.status === 422) {
+            const existing = await getQueueEntry(path);
+            if (existing === body) return;
+            if (attempt < 5) {
+                await new Promise((resolve) => setTimeout(resolve, 200 * (attempt + 1)));
+                continue;
+            }
+        }
+        console.error('GitHub queue write failed:', response.status, details);
+        let reason = '';
+        try {
+            const responseBody = JSON.parse(details);
+            if (typeof responseBody.message === 'string') reason = responseBody.message.slice(0, 200);
+        } catch {
+            reason = '';
+        }
+        throw new Error(`GitHub could not queue this change (${response.status})${reason ? `: ${reason}` : ''}`);
+    }
+
+    throw new Error('GitHub could not queue this change after several attempts.');
 }
 
 async function getDictionary() {
@@ -171,42 +307,49 @@ module.exports = async function handler(req, res) {
     }
     operation = normalizeOperation(operation);
 
+    const requestId = randomUUID();
+    const enqueuedAt = new Date().toISOString();
+    const queuePath = `sync-queue/${Date.now()}-${requestId}.json`;
+    const queuedRequest = JSON.stringify({ requestId, enqueuedAt, operation });
+
+    try {
+        await writeQueueEntry(queuePath, queuedRequest);
+    } catch (error) {
+        console.error('Could not persist dictionary operation:', error);
+        return jsonResponse(res, { error: error.message || 'Could not queue this change.' }, 502);
+    }
+
+    let workerNotified = false;
     try {
         const dispatch = await fetch(
             `https://api.github.com/repos/${OWNER}/${REPOSITORY}/dispatches`,
             {
                 method: 'POST',
-                headers: {
-                    Accept: 'application/vnd.github+json',
-                    Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
-                    'Content-Type': 'application/json',
-                    'X-GitHub-Api-Version': '2022-11-28',
-                    'User-Agent': 'Dictionary-Manager-Vercel-Function'
-                },
+                headers: { ...githubHeaders(), 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     event_type: 'dictionary_sync',
-                    client_payload: operation
+                    client_payload: { requestId }
                 })
             }
         );
 
         if (!dispatch.ok) {
             const details = await dispatch.text();
-            let reason = '';
-            try {
-                const responseBody = JSON.parse(details);
-                if (typeof responseBody.message === 'string') reason = responseBody.message.slice(0, 200);
-            } catch {
-                reason = '';
-            }
             console.error('GitHub rejected repository dispatch:', dispatch.status, details);
-            const error = `GitHub rejected the dispatch (${dispatch.status})${reason ? `: ${reason}` : ''}`;
-            return jsonResponse(res, { error }, 502);
+        } else {
+            workerNotified = true;
         }
-
-        return jsonResponse(res, { accepted: true }, 202);
     } catch (error) {
         console.error('Could not dispatch dictionary operation:', error);
-        return jsonResponse(res, { error: 'Could not reach GitHub. Try again shortly.' }, 502);
     }
+
+    return jsonResponse(res, {
+        accepted: true,
+        requestId,
+        enqueuedAt,
+        workerNotified,
+        message: workerNotified
+            ? 'Change persisted in the GitHub queue.'
+            : 'Change persisted; the scheduled worker will process it.'
+    }, 202);
 };

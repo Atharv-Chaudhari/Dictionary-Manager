@@ -6,6 +6,9 @@ class DictionaryManager {
         this.autoSync = true;
         this.syncInterval = null;
         this.isSyncing = false;
+        this.activeSaves = 0;
+        this.pendingConfirmationActive = false;
+        this.lastSaveError = '';
         this.lastSyncTime = null;
         this.pendingOperations = new Map();
         
@@ -91,9 +94,11 @@ class DictionaryManager {
             console.log('🔄 Syncing dictionary from Vercel...');
 
             const data = await this.fetchRemoteDictionary();
+            let confirmedCount = 0;
             for (const [id, pending] of this.pendingOperations) {
-                if (this.isOperationApplied(pending.operation, data.words)) {
+                if (this.isOperationApplied(pending, data)) {
                     this.pendingOperations.delete(id);
+                    confirmedCount++;
                 }
             }
 
@@ -102,6 +107,9 @@ class DictionaryManager {
             this.renderWordList();
             this.lastSyncTime = new Date();
             this.updateSyncStatusFromState();
+            if (confirmedCount > 0) {
+                this.showToast(`${confirmedCount} change${confirmedCount === 1 ? '' : 's'} synced with GitHub.`, 'success');
+            }
             console.log(`✅ Loaded ${data.words.length} words from Vercel`);
             
         } catch (error) {
@@ -130,56 +138,164 @@ class DictionaryManager {
         return data;
     }
 
-    isOperationApplied(operation, words) {
+    isOperationApplied(pending, data) {
+        const operation = pending.operation;
+        const processedIds = data.metadata?.processedRequestIds;
+        if (Array.isArray(processedIds) && processedIds.includes(pending.requestId)) return true;
+
+        const words = data.words;
         if (operation.operation === 'delete') {
-            return !words.some(word => String(word.id) === String(operation.wordId));
+            return !words.some(word => String(word.id) === String(operation.wordId)
+                || (operation.wordText
+                    && word.word.trim().toLocaleLowerCase() === operation.wordText.trim().toLocaleLowerCase()));
+        }
+        if (operation.operation === 'mastered') {
+            const target = words.find(word => String(word.id) === String(operation.wordId)
+                || (operation.wordText
+                    && word.word.trim().toLocaleLowerCase() === operation.wordText.trim().toLocaleLowerCase()));
+            return Boolean(target
+                && target.mastered === operation.mastered
+                && (!operation.updatedAt || target.updatedAt >= operation.updatedAt));
         }
 
-        const remoteWord = words.find(word => String(word.id) === String(operation.word.id));
-        return Boolean(remoteWord
-            && remoteWord.word === operation.word.word
-            && remoteWord.definition === operation.word.definition
-            && remoteWord.updatedAt === operation.word.updatedAt);
+        const targetKey = operation.word.word.trim().toLocaleLowerCase();
+        const remoteWord = words.find(word => String(word.id) === String(operation.word.id)
+            || word.word.trim().toLocaleLowerCase() === targetKey);
+        if (!remoteWord) return false;
+
+        const remoteSenseKeys = new Set(this.getWordSenses(remoteWord).map(sense =>
+            `${sense.partOfSpeech.toLocaleLowerCase()}\u0000${sense.definition.trim().toLocaleLowerCase()}`
+        ));
+        const expectedSenses = this.getWordSenses(operation.word);
+        return expectedSenses.every(sense =>
+            remoteSenseKeys.has(`${sense.partOfSpeech.toLocaleLowerCase()}\u0000${sense.definition.trim().toLocaleLowerCase()}`)
+        ) && (
+            String(remoteWord.id) !== String(operation.word.id)
+            || (remoteWord.mastered === operation.word.mastered
+                && (!operation.word.updatedAt || remoteWord.updatedAt >= operation.word.updatedAt))
+        );
     }
 
     applyPendingOperations(words) {
         let mergedWords = [...words];
-        for (const { operation } of this.pendingOperations.values()) {
+        const pending = Array.from(this.pendingOperations.values())
+            .sort((left, right) => left.enqueuedAt.localeCompare(right.enqueuedAt));
+        for (const { operation } of pending) {
             if (operation.operation === 'delete') {
-                mergedWords = mergedWords.filter(word => String(word.id) !== String(operation.wordId));
+                mergedWords = mergedWords.filter(word => String(word.id) !== String(operation.wordId)
+                    && !(operation.wordText
+                        && word.word.trim().toLocaleLowerCase() === operation.wordText.trim().toLocaleLowerCase()));
+            } else if (operation.operation === 'mastered') {
+                mergedWords = mergedWords.map(word => {
+                    if (String(word.id) !== String(operation.wordId)
+                        && !(operation.wordText
+                            && word.word.trim().toLocaleLowerCase() === operation.wordText.trim().toLocaleLowerCase())) {
+                        return word;
+                    }
+                    return { ...word, mastered: operation.mastered, updatedAt: operation.updatedAt };
+                });
             } else {
-                mergedWords = mergedWords.filter(word => String(word.id) !== String(operation.word.id));
-                mergedWords.push(operation.word);
+                mergedWords = this.mergeWordEntries([...mergedWords, operation.word]);
             }
         }
-        return mergedWords;
+        return this.mergeWordEntries(mergedWords);
+    }
+
+    getWordSenses(word) {
+        const senses = Array.isArray(word.senses) && word.senses.length
+            ? word.senses
+            : [{
+                definition: word.definition,
+                partOfSpeech: word.partOfSpeech || 'unknown',
+                examples: word.examples || [],
+                synonyms: word.synonyms || [],
+                antonyms: word.antonyms || [],
+                sources: word.source ? [word.source] : [],
+                sourceUrl: word.sourceUrl || ''
+            }];
+        return senses
+            .filter(sense => sense && typeof sense.definition === 'string' && sense.definition.trim())
+            .map(sense => ({
+                ...sense,
+                partOfSpeech: sense.partOfSpeech || word.partOfSpeech || 'unknown',
+                examples: Array.isArray(sense.examples) ? sense.examples : [],
+                synonyms: Array.isArray(sense.synonyms) ? sense.synonyms : [],
+                antonyms: Array.isArray(sense.antonyms) ? sense.antonyms : [],
+                sources: Array.isArray(sense.sources)
+                    ? sense.sources
+                    : (sense.source ? [sense.source] : [])
+            }));
+    }
+
+    mergeWordEntries(words) {
+        const merged = [];
+        const positions = new Map();
+        for (const word of words) {
+            const key = word.word.trim().toLocaleLowerCase();
+            const incoming = { ...word, senses: this.getWordSenses(word) };
+            if (!positions.has(key)) {
+                positions.set(key, merged.length);
+                merged.push(incoming);
+                continue;
+            }
+
+            const index = positions.get(key);
+            const existing = merged[index];
+            existing.senses = this.mergeSenseRecords([...existing.senses, ...incoming.senses]);
+            existing.definition = existing.senses[0]?.definition || existing.definition;
+            existing.partOfSpeech = existing.senses[0]?.partOfSpeech || existing.partOfSpeech;
+            existing.examples = this.uniqueValues(existing.senses.flatMap(sense => sense.examples || []));
+            existing.synonyms = this.uniqueValues(existing.senses.flatMap(sense => sense.synonyms || []));
+            existing.antonyms = this.uniqueValues(existing.senses.flatMap(sense => sense.antonyms || []));
+            existing.sources = this.uniqueValues(existing.senses.flatMap(sense => sense.sources || []));
+            existing.mastered = String(existing.id) === String(incoming.id)
+                ? incoming.mastered === true
+                : existing.mastered === true || incoming.mastered === true;
+            existing.baseForm = incoming.baseForm || existing.baseForm;
+            existing.baseDefinition = incoming.baseDefinition || existing.baseDefinition;
+            existing.pronunciation = existing.pronunciation || incoming.pronunciation;
+        }
+        return merged;
     }
 
     updateSyncStatusFromState() {
         const timedOutOperation = Array.from(this.pendingOperations.values()).find(pending => pending.errorMessage);
-        if (timedOutOperation) {
+        if (this.activeSaves > 0) {
+            this.updateSyncStatus('syncing');
+        } else if (timedOutOperation) {
             this.updateSyncStatus('error', timedOutOperation.errorMessage);
+        } else if (this.lastSaveError) {
+            this.updateSyncStatus('error', this.lastSaveError);
         } else if (this.pendingOperations.size > 0) {
-            this.updateSyncStatus('queued', 'GitHub Actions is processing the save.');
+            this.updateSyncStatus('queued', 'Changes are saved in the GitHub queue.');
         } else {
             this.updateSyncStatus('synced');
         }
     }
 
-    async confirmPendingOperation(id) {
-        for (let attempt = 0; attempt < 18 && this.pendingOperations.has(id); attempt++) {
-            await new Promise(resolve => setTimeout(resolve, 5000));
-            await this.syncFromRemote();
-        }
+    startPendingConfirmation() {
+        if (this.pendingConfirmationActive) return;
+        this.pendingConfirmationActive = true;
 
-        const pending = this.pendingOperations.get(id);
-        if (pending) {
-            pending.errorMessage = 'GitHub did not confirm this commit. Check the GitHub Actions run and retry if needed.';
-            this.updateSyncStatus('error', pending.errorMessage);
-            this.showToast(pending.errorMessage, 'error');
-        } else {
-            this.showToast('Changes synced with GitHub.', 'success');
-        }
+        const poll = async () => {
+            try {
+                while (this.pendingOperations.size > 0) {
+                    await new Promise(resolve => setTimeout(resolve, 15000));
+                    await this.syncFromRemote();
+                    const now = Date.now();
+                    for (const pending of this.pendingOperations.values()) {
+                        if (!pending.errorMessage && now - pending.acceptedAt >= 7 * 60 * 1000) {
+                            pending.errorMessage = 'This change is still saved in the GitHub queue, but has not been committed yet. The queue will retry automatically.';
+                        }
+                    }
+                    this.updateSyncStatusFromState();
+                }
+            } finally {
+                this.pendingConfirmationActive = false;
+                if (this.pendingOperations.size > 0) this.startPendingConfirmation();
+            }
+        };
+        poll();
     }
     
     mergeWithGitHubData(githubWords) {
@@ -207,29 +323,41 @@ class DictionaryManager {
         return response.json();
     }
 
-    async saveRemoteOperation(operation, nextWords, successMessage) {
-        if (this.isSyncing) return false;
-
-        this.isSyncing = true;
+    async saveRemoteOperation(operation, successMessage) {
+        this.activeSaves++;
+        this.lastSaveError = '';
         this.updateSyncStatus('syncing');
         try {
-            await this.pushToGitHub(operation);
-            const pendingId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-            this.pendingOperations.set(pendingId, { operation, errorMessage: '' });
-            this.words = nextWords;
+            const receipt = await this.pushToGitHub(operation);
+            const pendingId = receipt.requestId || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+            this.pendingOperations.set(pendingId, {
+                requestId: pendingId,
+                operation,
+                enqueuedAt: receipt.enqueuedAt || new Date().toISOString(),
+                acceptedAt: Date.now(),
+                errorMessage: ''
+            });
+            this.words = this.applyPendingOperations(this.words);
             this.updateStats();
             this.renderWordList();
             this.updateSyncStatusFromState();
-            this.showToast(successMessage, 'info');
-            this.confirmPendingOperation(pendingId);
+            this.showToast(
+                receipt.workerNotified === false
+                    ? `${successMessage}. It is saved in the durable queue; the scheduled worker will pick it up.`
+                    : successMessage,
+                'info'
+            );
+            this.startPendingConfirmation();
             return true;
         } catch (error) {
             console.error('Remote save failed:', error);
+            this.lastSaveError = error.message;
             this.updateSyncStatus('error', error.message);
             this.showToast(error.message, 'error');
             return false;
         } finally {
-            this.isSyncing = false;
+            this.activeSaves--;
+            this.updateSyncStatusFromState();
         }
     }
     
@@ -287,19 +415,43 @@ class DictionaryManager {
         resultDiv.classList.add('active');
         
         try {
-            const wordData = await this.analyzeWithDictionaryAPI(word);
-            
-            if (wordData) {
-                this.showAIResult(wordData);
-            } else {
-                throw new Error('Could not analyze word');
+            const wordData = await this.analyzeWithDictionaryAPI(word) || {
+                word,
+                definition: '',
+                partOfSpeech: 'unknown',
+                pronunciation: '',
+                examples: [],
+                synonyms: [],
+                antonyms: [],
+                difficulty: 'medium',
+                source: 'AI-generated',
+                senses: []
+            };
+            try {
+                const enrichment = await this.enrichWithGemini(wordData);
+                if (enrichment.enabled) wordData.ai = enrichment.result;
+                else wordData.aiMessage = enrichment.reason;
+            } catch (error) {
+                console.error('AI enrichment failed:', error);
+                wordData.aiError = error.message;
             }
-            
+
+            if (!wordData.senses.length && !wordData.ai) {
+                const aiStatus = wordData.aiError || wordData.aiMessage;
+                throw new Error(
+                    `No definition was found in the available dictionary sources.${aiStatus ? ` ${aiStatus}` : ''}`
+                );
+            }
+            if (!wordData.definition && wordData.ai) {
+                wordData.definition = wordData.ai.explanation;
+                wordData.partOfSpeech = wordData.ai.partOfSpeech || 'unknown';
+            }
+            this.showAIResult(wordData);
         } catch (error) {
             console.error('Analysis failed:', error);
             resultDiv.replaceChildren();
             const message = document.createElement('p');
-            message.textContent = `No definition found for "${word}" in the available dictionaries.`;
+            message.textContent = error.message;
             resultDiv.appendChild(message);
 
             const addButton = document.createElement('button');
@@ -308,59 +460,200 @@ class DictionaryManager {
             addButton.innerHTML = '<i class="fas fa-plus"></i> Add Manually';
             addButton.addEventListener('click', () => this.showAddWordModal(word));
             resultDiv.appendChild(addButton);
+
+            const searchLink = document.createElement('a');
+            searchLink.className = 'btn btn-outline';
+            searchLink.style.marginTop = '15px';
+            searchLink.href = `https://www.google.com/search?q=${encodeURIComponent(`define ${word}`)}`;
+            searchLink.target = '_blank';
+            searchLink.rel = 'noopener noreferrer';
+            searchLink.textContent = 'Search Google';
+            resultDiv.appendChild(searchLink);
         }
     }
     
     async analyzeWithDictionaryAPI(word) {
+        const [dictionaryData, wiktionarySenses] = await Promise.all([
+            this.fetchDictionaryApiData(word),
+            this.fetchWiktionarySenses(word)
+        ]);
+        const senses = this.mergeSenseRecords([...dictionaryData.senses, ...wiktionarySenses]).slice(0, 15);
+        if (!senses.length) return null;
+
+        const result = {
+            word,
+            definition: senses[0].definition,
+            partOfSpeech: senses[0].partOfSpeech,
+            pronunciation: dictionaryData.pronunciation || '',
+            examples: this.uniqueValues(senses.flatMap(sense => sense.examples)).slice(0, 20),
+            synonyms: this.uniqueValues(senses.flatMap(sense => sense.synonyms)).slice(0, 20),
+            antonyms: this.uniqueValues(senses.flatMap(sense => sense.antonyms)).slice(0, 20),
+            difficulty: 'medium',
+            source: 'Dictionary sources',
+            senses
+        };
+
+        for (const candidate of this.getBaseFormCandidates(word)) {
+            const baseData = await this.fetchDictionaryApiData(candidate);
+            if (baseData.senses.length) {
+                result.baseForm = candidate;
+                result.baseDefinition = baseData.senses[0].definition;
+                break;
+            }
+        }
+        return result;
+    }
+
+    uniqueValues(values) {
+        const seen = new Set();
+        return values.filter(value => {
+            if (typeof value !== 'string' || !value.trim()) return false;
+            const key = value.trim().toLocaleLowerCase();
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
+        });
+    }
+
+    mergeSenseRecords(senses) {
+        const merged = [];
+        const positions = new Map();
+        for (const sense of senses) {
+            const key = `${String(sense.partOfSpeech || 'unknown').toLocaleLowerCase()}\u0000${sense.definition.trim().toLocaleLowerCase()}`;
+            if (!positions.has(key)) {
+                positions.set(key, merged.length);
+                merged.push({
+                    ...sense,
+                    examples: [...sense.examples],
+                    synonyms: [...sense.synonyms],
+                    antonyms: [...sense.antonyms],
+                    sources: [...sense.sources]
+                });
+                continue;
+            }
+
+            const existing = merged[positions.get(key)];
+            for (const field of ['examples', 'synonyms', 'antonyms', 'sources']) {
+                existing[field] = this.uniqueValues([...existing[field], ...sense[field]]);
+            }
+            if (!existing.sourceUrl && sense.sourceUrl) existing.sourceUrl = sense.sourceUrl;
+        }
+        return merged;
+    }
+
+    async fetchDictionaryApiData(word) {
         try {
             const response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`);
-            
-            if (response.ok) {
-                const data = await response.json();
-                const firstResult = data[0];
-                
-                return {
-                    word: word,
-                    definition: firstResult.meanings[0]?.definitions[0]?.definition || 'No definition available',
-                    partOfSpeech: firstResult.meanings[0]?.partOfSpeech || 'unknown',
-                    pronunciation: firstResult.phonetic || '/.../',
-                    examples: firstResult.meanings[0]?.definitions?.slice(0, 3).map(d => d.example).filter(Boolean) || [],
-                    synonyms: firstResult.meanings[0]?.definitions[0]?.synonyms?.slice(0, 3) || [],
-                    antonyms: [],
-                    difficulty: 'medium',
-                    source: 'Dictionary API'
-                };
+            if (!response.ok) return { senses: [], pronunciation: '' };
+            const entries = await response.json();
+            const senses = [];
+            let pronunciation = '';
+            for (const entry of entries) {
+                pronunciation = pronunciation || entry.phonetic
+                    || entry.phonetics?.find(phonetic => phonetic.text)?.text
+                    || '';
+                for (const meaning of entry.meanings || []) {
+                    for (const definition of meaning.definitions || []) {
+                        if (!definition.definition) continue;
+                        senses.push({
+                            definition: definition.definition,
+                            partOfSpeech: meaning.partOfSpeech || 'unknown',
+                            examples: definition.example ? [definition.example] : [],
+                            synonyms: (definition.synonyms || []).slice(0, 20),
+                            antonyms: (definition.antonyms || []).slice(0, 20),
+                            sources: ['Free Dictionary'],
+                            sourceUrl: 'https://dictionaryapi.dev/'
+                        });
+                    }
+                }
             }
-            
+            return { senses: senses.slice(0, 12), pronunciation };
         } catch (error) {
-            console.log('Dictionary API failed:', error);
+            console.error('Free Dictionary lookup failed:', error);
+            return { senses: [], pronunciation: '' };
         }
+    }
 
+    async fetchWiktionarySenses(word) {
         try {
             const response = await fetch(`https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(word)}`);
-            if (!response.ok) return null;
-
+            if (!response.ok) return [];
             const data = await response.json();
-            const entry = Object.entries(data).find(([, definitions]) => Array.isArray(definitions) && definitions.length);
-            if (!entry) return null;
-
-            const [partOfSpeech, definitions] = entry;
-            const definition = definitions[0];
-            return {
-                word,
-                definition: definition.definition || 'No definition available',
-                partOfSpeech,
-                pronunciation: definition.sound?.[0]?.ipa || '',
-                examples: definition.examples?.slice(0, 3).map(example => typeof example === 'string' ? example : example.text).filter(Boolean) || [],
-                synonyms: [],
-                antonyms: [],
-                difficulty: 'medium',
-                source: 'Wiktionary'
-            };
+            const senses = [];
+            for (const [partOfSpeech, definitions] of Object.entries(data)) {
+                if (!Array.isArray(definitions)) continue;
+                for (const definition of definitions) {
+                    if (!definition.definition) continue;
+                    senses.push({
+                        definition: definition.definition,
+                        partOfSpeech,
+                        examples: (definition.examples || [])
+                            .map(example => typeof example === 'string' ? example : example.text)
+                            .filter(Boolean)
+                            .slice(0, 20),
+                        synonyms: [],
+                        antonyms: [],
+                        sources: ['Wiktionary'],
+                        sourceUrl: `https://en.wiktionary.org/wiki/${encodeURIComponent(word.replace(/\s+/g, '_'))}`
+                    });
+                }
+            }
+            return senses.slice(0, 12);
         } catch (error) {
-            console.log('Wiktionary lookup failed:', error);
-            return null;
+            console.error('Wiktionary lookup failed:', error);
+            return [];
         }
+    }
+
+    getBaseFormCandidates(word) {
+        const normalized = word.toLocaleLowerCase();
+        const candidates = [];
+        const add = candidate => {
+            if (candidate && candidate !== normalized && !candidates.includes(candidate)) candidates.push(candidate);
+        };
+
+        if (normalized.endsWith('ying') && normalized.length > 4) {
+            add(normalized.slice(0, -3));
+            add(`${normalized.slice(0, -4)}ie`);
+        }
+        if (normalized.endsWith('ing') && normalized.length > 4) {
+            const stem = normalized.slice(0, -3);
+            if (/([b-df-hj-np-tv-z])\1$/i.test(stem)) add(stem.slice(0, -1));
+            add(`${stem}e`);
+            add(stem);
+        }
+        if (normalized.endsWith('ied') && normalized.length > 4) {
+            add(`${normalized.slice(0, -3)}y`);
+        }
+        if (normalized.endsWith('ed') && normalized.length > 3) {
+            const stem = normalized.slice(0, -2);
+            if (/([b-df-hj-np-tv-z])\1$/i.test(stem)) add(stem.slice(0, -1));
+            add(stem);
+            add(`${stem}e`);
+        }
+        if (normalized.endsWith('ies') && normalized.length > 4) add(`${normalized.slice(0, -3)}y`);
+        if (normalized.endsWith('es') && normalized.length > 3) {
+            add(normalized.slice(0, -2));
+            add(normalized.slice(0, -1));
+        }
+        if (normalized.endsWith('s') && normalized.length > 2) add(normalized.slice(0, -1));
+        return candidates.slice(0, 3);
+    }
+
+    async enrichWithGemini(wordData) {
+        const response = await fetch(`${this.syncConfig.apiUrl.replace(/\/$/, '')}/enrich`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                word: wordData.word,
+                senses: wordData.senses.slice(0, 8)
+            })
+        });
+        if (!response.ok) {
+            const result = await response.json().catch(() => ({}));
+            throw new Error(result.error || `AI enrichment failed (${response.status})`);
+        }
+        return response.json();
     }
     
     showAIResult(wordData) {
@@ -369,9 +662,11 @@ class DictionaryManager {
         const difficulty = ['easy', 'medium', 'hard'].includes(wordData.difficulty)
             ? wordData.difficulty
             : 'medium';
-        const examples = Array.isArray(wordData.examples) ? wordData.examples : [];
-        const synonyms = Array.isArray(wordData.synonyms) ? wordData.synonyms : [];
-        const antonyms = Array.isArray(wordData.antonyms) ? wordData.antonyms : [];
+        const senses = Array.isArray(wordData.senses) ? wordData.senses : [];
+        const ai = wordData.ai || null;
+        const baseForm = ai?.baseForm || wordData.baseForm;
+        const baseDefinition = ai?.baseDefinition || wordData.baseDefinition;
+        const googleUrl = `https://www.google.com/search?q=${encodeURIComponent(`define ${wordData.word}`)}`;
         
         const html = `
             <div class="ai-word-header">
@@ -387,23 +682,39 @@ class DictionaryManager {
                 </button>
             </div>
             
-            <div class="ai-definition">${escape(wordData.definition)}</div>
-            
             ${wordData.pronunciation ? `<p><strong>Pronunciation:</strong> ${escape(wordData.pronunciation)}</p>` : ''}
             
-            ${examples.length > 0 ? `
+            ${baseForm && baseForm.toLocaleLowerCase() !== wordData.word.toLocaleLowerCase() ? `
+            <div class="ai-definition">
+                <strong>${ai ? 'Base form' : 'Possible base form'}: ${escape(baseForm)}</strong>
+                ${baseDefinition ? `<p>${escape(baseDefinition)}</p>` : ''}
+            </div>` : ''}
+
+            ${senses.length ? '<h4>Dictionary definitions</h4>' : '<p>No dictionary entry was found; this explanation is AI-generated.</p>'}
+            ${senses.map((sense, index) => `
+                <div class="ai-definition">
+                    <strong>${escape(sense.partOfSpeech || 'Meaning')} · ${index + 1}</strong>
+                    <p>${escape(sense.definition)}</p>
+                    ${sense.examples?.length ? `<ul>${sense.examples.map(example => `<li>${escape(example)}</li>`).join('')}</ul>` : ''}
+                    <small>Source: ${escape((sense.sources || []).join(', ') || 'Dictionary')}</small>
+                    ${sense.sourceUrl ? `<a href="${escape(sense.sourceUrl)}" target="_blank" rel="noopener noreferrer">Open source</a>` : ''}
+                </div>
+            `).join('')}
+
+            ${ai ? `
             <div class="ai-examples">
-                <h4><i class="fas fa-comment"></i> Examples</h4>
-                <ul>
-                    ${examples.map(ex => `<li>${escape(ex)}</li>`).join('')}
-                </ul>
+                <h4><i class="fas fa-robot"></i> Gemini explanation</h4>
+                <p>${escape(ai.explanation)}</p>
+                ${ai.examples?.length ? `<ul>${ai.examples.map(example => `<li>${escape(example)}</li>`).join('')}</ul>` : ''}
+                <small>AI-generated; verify details against the dictionary sources.</small>
             </div>` : ''}
+
+            ${wordData.aiMessage ? `<p>${escape(wordData.aiMessage)}</p>` : ''}
+            ${wordData.aiError ? `<p role="alert">AI enrichment unavailable: ${escape(wordData.aiError)}</p>` : ''}
             
-            ${synonyms.length > 0 || antonyms.length > 0 ? `
-            <div class="ai-tags">
-                ${synonyms.map(syn => `<span class="ai-tag synonym">${escape(syn)}</span>`).join('')}
-                ${antonyms.map(ant => `<span class="ai-tag antonym">${escape(ant)}</span>`).join('')}
-            </div>` : ''}
+            <a class="btn btn-outline btn-sm" href="${escape(googleUrl)}" target="_blank" rel="noopener noreferrer">
+                <i class="fas fa-search"></i> Search Google
+            </a>
             
             <div style="display: flex; gap: 12px; margin-top: 24px;">
                 <button class="btn btn-success" id="saveAIWord">
@@ -421,7 +732,26 @@ class DictionaryManager {
         });
         
         document.getElementById('saveAIWord').addEventListener('click', async () => {
-            const savedWord = await this.addWord(wordData);
+            const wordToSave = { ...wordData };
+            if (ai) {
+                wordToSave.definition = wordData.definition || ai.explanation;
+                wordToSave.partOfSpeech = wordData.partOfSpeech || ai.partOfSpeech || 'unknown';
+                wordToSave.senses = [
+                    ...senses,
+                    {
+                        definition: ai.explanation,
+                        partOfSpeech: ai.partOfSpeech || wordData.partOfSpeech,
+                        examples: ai.examples || [],
+                        synonyms: [],
+                        antonyms: [],
+                        sources: ['Gemini AI (generated)'],
+                        sourceUrl: ''
+                    }
+                ];
+                wordToSave.baseForm = ai.baseForm || wordData.baseForm || '';
+                wordToSave.baseDefinition = ai.baseDefinition || wordData.baseDefinition || '';
+            }
+            const savedWord = await this.addWord(wordToSave);
             if (savedWord) {
                 resultDiv.classList.remove('active');
                 document.getElementById('aiWordInput').value = '';
@@ -431,6 +761,7 @@ class DictionaryManager {
     
     // ===== WORD MANAGEMENT =====
     showAddWordModal(word = '', data = null) {
+        this.editingWordData = data;
         const modal = document.getElementById('wordModal');
         const modalBody = document.getElementById('wordModalBody');
         const escape = (value) => this.escapeHtml(value);
@@ -538,16 +869,44 @@ class DictionaryManager {
     }
     
     async saveWordFromForm() {
+        const definition = document.getElementById('formDefinition').value.trim();
+        const examples = document.getElementById('formExamples').value.split('\n').filter(e => e.trim());
+        const partOfSpeech = document.getElementById('formPartOfSpeech').value;
+        const inheritedSenses = this.editingWordData?.senses || [];
+        const ai = this.editingWordData?.ai;
         const wordData = {
             word: document.getElementById('formWord').value.trim(),
-            definition: document.getElementById('formDefinition').value.trim(),
-            partOfSpeech: document.getElementById('formPartOfSpeech').value,
+            definition,
+            partOfSpeech,
             difficulty: document.getElementById('formDifficulty').value,
             pronunciation: document.getElementById('formPronunciation').value.trim(),
-            examples: document.getElementById('formExamples').value.split('\n').filter(e => e.trim()),
+            examples,
             synonyms: document.getElementById('formSynonyms').value.split(',').map(s => s.trim()).filter(s => s),
             antonyms: document.getElementById('formAntonyms').value.split(',').map(a => a.trim()).filter(a => a),
-            source: 'Manual Entry'
+            source: 'Manual Entry',
+            senses: this.mergeSenseRecords([
+                ...inheritedSenses,
+                {
+                    definition,
+                    partOfSpeech,
+                    examples,
+                    synonyms: [],
+                    antonyms: [],
+                    sources: ['Manual Entry'],
+                    sourceUrl: ''
+                },
+                ...(ai ? [{
+                    definition: ai.explanation,
+                    partOfSpeech: ai.partOfSpeech || partOfSpeech,
+                    examples: ai.examples || [],
+                    synonyms: [],
+                    antonyms: [],
+                    sources: ['Gemini AI (generated)'],
+                    sourceUrl: ''
+                }] : [])
+            ]),
+            baseForm: ai?.baseForm || this.editingWordData?.baseForm || '',
+            baseDefinition: ai?.baseDefinition || this.editingWordData?.baseDefinition || ''
         };
         
         const savedWord = await this.addWord(wordData);
@@ -565,7 +924,6 @@ class DictionaryManager {
         
         const saved = await this.saveRemoteOperation(
             { operation: 'upsert', word: newWord },
-            [...this.words, newWord],
             `"${newWord.word}" sent to GitHub Actions`
         );
         if (!saved) return null;
@@ -575,15 +933,15 @@ class DictionaryManager {
     async toggleMastered(wordId) {
         const word = this.words.find(w => w.id === wordId);
         if (word) {
-            const updatedWord = {
-                ...word,
+            const operation = {
+                operation: 'mastered',
+                wordId,
+                wordText: word.word,
                 mastered: !word.mastered,
                 updatedAt: new Date().toISOString()
             };
-            const nextWords = this.words.map(item => item.id === wordId ? updatedWord : item);
             await this.saveRemoteOperation(
-                { operation: 'upsert', word: updatedWord },
-                nextWords,
+                operation,
                 `"${word.word}" update sent to GitHub Actions`
             );
         }
@@ -594,10 +952,8 @@ class DictionaryManager {
         if (!word) return;
         
         if (confirm(`Delete "${word.word}" from your dictionary?`)) {
-            const nextWords = this.words.filter(w => w.id !== wordId);
             const saved = await this.saveRemoteOperation(
-                { operation: 'delete', wordId },
-                nextWords,
+                { operation: 'delete', wordId, wordText: word.word },
                 `Delete of "${word.word}" sent to GitHub Actions`
             );
             if (saved) document.getElementById('wordModal').classList.remove('active');
@@ -609,9 +965,10 @@ class DictionaryManager {
         if (!word) return;
         const escape = (value) => this.escapeHtml(value);
         const difficulty = ['easy', 'medium', 'hard'].includes(word.difficulty) ? word.difficulty : 'medium';
-        const examples = Array.isArray(word.examples) ? word.examples : [];
-        const synonyms = Array.isArray(word.synonyms) ? word.synonyms : [];
-        const antonyms = Array.isArray(word.antonyms) ? word.antonyms : [];
+        const senses = this.getWordSenses(word);
+        const examples = this.uniqueValues(senses.flatMap(sense => sense.examples || []));
+        const synonyms = this.uniqueValues(senses.flatMap(sense => sense.synonyms || []));
+        const antonyms = this.uniqueValues(senses.flatMap(sense => sense.antonyms || []));
         
         const modal = document.getElementById('wordModal');
         const modalBody = document.getElementById('wordModalBody');
@@ -664,8 +1021,21 @@ class DictionaryManager {
                     </div>
                     
                     <div class="definition-box">
-                        <h3>Definition</h3>
-                        <div class="definition-content">${escape(word.definition)}</div>
+                        <h3>Definitions &amp; Sources</h3>
+                        ${senses.map((sense, index) => `
+                            <div class="definition-content" style="margin-bottom: 16px;">
+                                <strong>${escape(sense.partOfSpeech || 'Meaning')} · ${index + 1}</strong>
+                                <p>${escape(sense.definition)}</p>
+                                <small>${escape((sense.sources || []).join(', ') || 'Dictionary')}</small>
+                                ${sense.sourceUrl ? `<a href="${escape(sense.sourceUrl)}" target="_blank" rel="noopener noreferrer">Open source</a>` : ''}
+                            </div>
+                        `).join('')}
+                        ${word.baseForm && word.baseForm.toLocaleLowerCase() !== word.word.toLocaleLowerCase() ? `
+                            <div class="ai-definition">
+                                <strong>Possible base form: ${escape(word.baseForm)}</strong>
+                                ${word.baseDefinition ? `<p>${escape(word.baseDefinition)}</p>` : ''}
+                            </div>
+                        ` : ''}
                     </div>
                 </div>
                 
@@ -743,8 +1113,11 @@ class DictionaryManager {
         let filteredWords = this.words.filter(word => {
             if (search) {
                 const searchLower = search.toLowerCase();
-                if (!word.word.toLowerCase().includes(searchLower) && 
-                    !word.definition.toLowerCase().includes(searchLower)) {
+                const searchableText = [
+                    word.word,
+                    ...this.getWordSenses(word).map(sense => sense.definition)
+                ].join(' ').toLowerCase();
+                if (!searchableText.includes(searchLower)) {
                     return false;
                 }
             }
@@ -781,6 +1154,7 @@ class DictionaryManager {
                 <div class="word-footer">
                     <div class="word-meta">
                         <span class="word-tag">${this.escapeHtml(word.partOfSpeech)}</span>
+                        ${this.getWordSenses(word).length > 1 ? `<span class="word-tag">${this.getWordSenses(word).length} meanings</span>` : ''}
                         ${word.mastered ? '<span class="word-tag" style="background: rgba(59,130,246,0.1); color: var(--info);">Mastered</span>' : ''}
                     </div>
                     <div class="word-actions">

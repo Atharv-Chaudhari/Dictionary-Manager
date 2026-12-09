@@ -3,10 +3,13 @@ name: 🤖 Dictionary Auto-Sync
 on:
   repository_dispatch:
     types: [dictionary_sync]
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
 
 concurrency:
   group: dictionary-sync-${{ github.ref }}
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   sync-dictionary:
@@ -23,183 +26,42 @@ jobs:
       
       - name: Setup environment
         run: |
-          echo "🔄 Setting up environment..."
-          sudo apt-get update
-          sudo apt-get install -y jq
-          mkdir -p backups
-          mkdir -p sync-data
-      
-      - name: Load existing dictionary
-        id: load_dict
-        run: |
-          echo "📚 Loading existing dictionary..."
-          
-          if [ -f "public/dictionary.json" ]; then
-            echo "✅ Found existing public/dictionary.json"
-          else
-            echo "📝 Creating initial public/dictionary.json"
-            echo '{"words": [], "metadata": {"created": "'$(date -Iseconds)'", "version": "1.0", "totalWords": 0}}' > public/dictionary.json
-          fi
-      
-      - name: Process sync requests
-        id: process_sync
+          mkdir -p sync-queue backups
+          node --version
+          node --test tests/process-dictionary-queue.test.js
+
+      - name: Process durable queue
+        id: process_queue
         env:
-          EVENT_NAME: ${{ github.event_name }}
-          DISPATCH_PAYLOAD: ${{ toJson(github.event.client_payload) }}
-        run: |
-          echo "🔄 Processing sync requests..."
+          DICTIONARY_DISPATCH_PAYLOAD: ${{ toJson(github.event.client_payload) }}
+        run: node scripts/process-dictionary-queue.js
 
-          # Load current dictionary words
-          CURRENT_WORDS=$(jq -c '.words' public/dictionary.json 2>/dev/null || echo '[]')
-          echo "$CURRENT_WORDS" > sync-data/current-words.json
-
-          # Initialize merged words with current words
-          MERGED_WORDS="$CURRENT_WORDS"
-
-          if [ "$EVENT_NAME" = "repository_dispatch" ]; then
-            printf '%s' "$DISPATCH_PAYLOAD" > sync-data/dispatch-data.json
-            OPERATION=$(jq -r '.operation // ""' sync-data/dispatch-data.json)
-
-            case "$OPERATION" in
-              upsert)
-                WORD=$(jq -c '.word // empty' sync-data/dispatch-data.json)
-                echo "$WORD" | jq -e 'type == "object" and has("id") and (.word | type == "string") and (.definition | type == "string")' >/dev/null
-                MERGED_WORDS=$(echo "$MERGED_WORDS" | jq --argjson word "$WORD" 'map(select((.id | tostring) != ($word.id | tostring))) + [$word]')
-                ;;
-              delete)
-                WORD_ID=$(jq -r '.wordId | tostring' sync-data/dispatch-data.json)
-                MERGED_WORDS=$(echo "$MERGED_WORDS" | jq --arg id "$WORD_ID" 'map(select((.id | tostring) != $id))')
-                ;;
-              *)
-                echo "Unsupported dictionary operation"
-                exit 1
-                ;;
-            esac
-          fi
-          
-          # Save merged words
-          echo "$MERGED_WORDS" > sync-data/merged-words.json
-          
-          MERGED_COUNT=$(echo "$MERGED_WORDS" | jq 'length')
-          echo "📊 Total words before deduplication: $MERGED_COUNT"
-          echo "merged_count=$MERGED_COUNT" >> $GITHUB_OUTPUT
-      
-      - name: Deduplicate words
-        id: deduplicate
-        run: |
-          echo "🎯 Deduplicating words..."
-          
-          MERGED_WORDS=$(cat sync-data/merged-words.json)
-          
-          if [ "$MERGED_WORDS" = "[]" ]; then
-            echo "[]" > sync-data/deduplicated-words.json
-            echo "deduplicated_count=0" >> $GITHUB_OUTPUT
-            echo "✅ No words to deduplicate"
-            exit 0
-          fi
-          
-          # Create a simple deduplication by word text (case-insensitive)
-          # This is a simplified version - in production you'd want more sophisticated merging
-          
-          # Convert to array and process with jq
-          DEDUPLICATED_WORDS=$(echo "$MERGED_WORDS" | jq '
-            # Group by word (case-insensitive)
-            group_by(.word | ascii_downcase) |
-            # For each group, take the first (most recent by updatedAt if available)
-            map(sort_by(.updatedAt // .createdAt // "1970-01-01") | reverse | .[0])
-          ')
-          
-          echo "$DEDUPLICATED_WORDS" > sync-data/deduplicated-words.json
-          
-          DEDUPLICATED_COUNT=$(echo "$DEDUPLICATED_WORDS" | jq 'length')
-          echo "📊 Unique words after deduplication: $DEDUPLICATED_COUNT"
-          echo "deduplicated_count=$DEDUPLICATED_COUNT" >> $GITHUB_OUTPUT
-      
-      - name: Update public/dictionary.json
-        run: |
-          echo "📝 Updating public/dictionary.json..."
-          
-          DEDUPLICATED_WORDS=$(cat sync-data/deduplicated-words.json)
-          TIMESTAMP=$(date -Iseconds)
-          WORD_COUNT=$(echo "$DEDUPLICATED_WORDS" | jq 'length')
-          
-          # Create the updated dictionary
-          cat > public/dictionary.json << EOF
-          {
-            "words": $DEDUPLICATED_WORDS,
-            "metadata": {
-              "lastSync": "$TIMESTAMP",
-              "totalWords": $WORD_COUNT,
-              "version": "2.0",
-              "source": "GitHub Actions Auto-Sync",
-              "syncId": "${{ github.run_id }}",
-              "trigger": "${{ github.event_name }}"
-            }
-          }
-          EOF
-          
-          echo "✅ public/dictionary.json updated"
-          echo "📊 Total words: $WORD_COUNT"
-      
       - name: Create organized backup
+        if: steps.process_queue.outputs.processed != '0'
         run: |
-          echo "💾 Creating backup..."
-          
           TIMESTAMP=$(date +%Y%m%d_%H%M%S)
           BACKUP_DIR="backups/$(date +%Y/%m/%d)"
-          BACKUP_FILE="${BACKUP_DIR}/dictionary_${TIMESTAMP}.json"
-          
-          # Create directory structure
           mkdir -p "$BACKUP_DIR"
-          
-          # Create backup
-          cp public/dictionary.json "$BACKUP_FILE"
-          
-          # Also create a latest copy
-          cp public/dictionary.json "backups/dictionary_latest.json"
-          
-          # Keep only last 50 backups total
-          ls -1 backups/*/*/*.json 2>/dev/null | head -n -50 | xargs -r rm -f
-          
-          echo "✅ Backup created: $BACKUP_FILE"
-      
+          cp public/dictionary.json "${BACKUP_DIR}/dictionary_${TIMESTAMP}.json"
+          cp public/dictionary.json backups/dictionary_latest.json
+          ls -1 backups/*/*/*.json 2>/dev/null | sort | head -n -50 | xargs -r rm -f
+
       - name: Commit and push changes
-        id: commit
+        if: steps.process_queue.outputs.processed != '0'
         run: |
-          echo "🚀 Committing changes..."
-          
-          # Configure git
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          
-          # Add all files
-          git add public/dictionary.json backups/
-          
-          # Check if there are changes
-          if git diff --staged --quiet; then
-            echo "✅ No changes to commit"
-            echo "changes_made=false" >> $GITHUB_OUTPUT
-          else
-            # Create commit
-            TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
-            WORD_COUNT=$(jq '.words | length' public/dictionary.json)
-            
-            git commit -m "🤖 Auto-sync: ${TIMESTAMP} (${WORD_COUNT} words)"
-            
-            # Push changes
-            git push
-            
-            echo "✅ Changes committed and pushed"
-            echo "📊 Word count: ${WORD_COUNT}"
-            echo "⏰ Sync time: ${TIMESTAMP}"
-            echo "changes_made=true" >> $GITHUB_OUTPUT
-          fi
-      
-      - name: Final status
-        run: |
-          echo "🎉 Sync completed successfully!"
-          echo "================================="
-          echo "📊 Final word count: $(jq '.words | length' public/dictionary.json)"
-          echo "🕒 Completion time: $(date)"
-          echo "🔗 Live data: https://raw.githubusercontent.com/${{ github.repository }}/main/public/dictionary.json"
-          echo "================================="
+          git add -A -- public/dictionary.json backups/ sync-queue/
+          git commit -m "🤖 Process ${{ steps.process_queue.outputs.processed }} dictionary changes"
+
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep "$((attempt * 2))"
+          done
+
+          echo "Could not push the processed queue after five attempts."
+          exit 1
