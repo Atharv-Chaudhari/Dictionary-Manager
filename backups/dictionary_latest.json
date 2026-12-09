@@ -2,6 +2,21 @@
   "words": [
   {
     "antonyms": [],
+    "createdAt": "2026-12-09T16:40:29.797Z",
+    "definition": "An instance of actions and/or schemes fabricated to mislead someone into believing a lie or inaccuracy.",
+    "difficulty": "medium",
+    "examples": [],
+    "id": 1796834429797.61,
+    "mastered": false,
+    "partOfSpeech": "noun",
+    "pronunciation": "/dɪˈsɛpʃən/",
+    "source": "Dictionary API",
+    "synonyms": [],
+    "updatedAt": "2026-12-09T16:40:29.797Z",
+    "word": "deception"
+  },
+  {
+    "antonyms": [],
     "createdAt": "2026-12-09T16:32:03.674Z",
     "definition": "To carry on a feud.",
     "difficulty": "medium",
@@ -84,11 +99,11 @@
   }
 ],
   "metadata": {
-    "lastSync": "2026-12-09T16:39:08+00:00",
-    "totalWords": 5,
+    "lastSync": "2026-12-09T16:41:00+00:00",
+    "totalWords": 6,
     "version": "2.0",
     "source": "GitHub Actions Auto-Sync",
-    "syncId": "48351624110",
+    "syncId": "48352044153",
     "trigger": "repository_dispatch"
   }
 }
