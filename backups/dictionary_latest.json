@@ -82,6 +82,21 @@
   },
   {
     "antonyms": [],
+    "createdAt": "2026-12-09T16:47:27.852Z",
+    "definition": "Demonstration of an obedient attitude, especially by bowing deeply; a deep bow which demonstrates such an attitude.",
+    "difficulty": "medium",
+    "examples": [],
+    "id": 1796834847852.36,
+    "mastered": false,
+    "partOfSpeech": "noun",
+    "pronunciation": "/oʊˈbeɪsəns/",
+    "source": "Dictionary API",
+    "synonyms": [],
+    "updatedAt": "2026-12-09T16:47:27.852Z",
+    "word": "obeisance"
+  },
+  {
+    "antonyms": [],
     "createdAt": "2026-12-09T16:35:50.550Z",
     "definition": "The state of forgetting completely, of being oblivious, unconscious, unaware, as when sleeping, drunk, or dead.",
     "difficulty": "medium",
@@ -149,11 +164,11 @@
   }
 ],
   "metadata": {
-    "lastSync": "2026-12-09T16:42:31+00:00",
-    "totalWords": 9,
+    "lastSync": "2026-12-09T16:47:59+00:00",
+    "totalWords": 10,
     "version": "2.0",
     "source": "GitHub Actions Auto-Sync",
-    "syncId": "48352400849",
+    "syncId": "48353507047",
     "trigger": "repository_dispatch"
   }
 }
