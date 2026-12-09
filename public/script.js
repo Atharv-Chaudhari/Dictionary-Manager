@@ -6,6 +6,9 @@ class DictionaryManager {
         this.autoSync = true;
         this.syncInterval = null;
         this.isSyncing = false;
+        this.authMode = 'checking';
+        this.isGitHubAuthenticated = false;
+        this.isGitHubSyncConfigured = false;
         this.lastSyncTime = null;
         
         // GitHub Configuration
@@ -30,15 +33,24 @@ class DictionaryManager {
         // Setup theme
         this.setupTheme();
         
+        await this.checkGitHubSession();
+
         // Start auto-sync
         this.startAutoSync();
         await this.syncFromGitHub();
+
+        if (new URLSearchParams(window.location.search).get('github') === 'connected') {
+            this.showToast('GitHub connected. Remote saves are enabled.', 'success');
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
     }
     
     // ===== EVENT LISTENERS =====
     setupEventListeners() {
         // Theme toggle
         document.getElementById('themeToggle').addEventListener('click', () => this.toggleTheme());
+        document.getElementById('githubConnectBtn').addEventListener('click', () => this.manualSync());
+        document.getElementById('githubLogoutBtn').addEventListener('click', () => this.logoutFromGitHub());
         
         // AI Analysis
         document.getElementById('aiAnalyzeBtn').addEventListener('click', () => this.analyzeWord());
@@ -85,10 +97,50 @@ class DictionaryManager {
     }
     
     // ===== GITHUB SYNC =====
+    async checkGitHubSession() {
+        const connectButton = document.getElementById('githubConnectBtn');
+        const logoutButton = document.getElementById('githubLogoutBtn');
+        try {
+            const response = await fetch('/api/auth-session', { cache: 'no-store' });
+            if (response.status === 404) {
+                this.authMode = 'legacy';
+                this.isGitHubAuthenticated = true;
+                this.isGitHubSyncConfigured = true;
+                connectButton.hidden = true;
+                logoutButton.hidden = true;
+                this.updateSyncStatus('synced');
+                return;
+            }
+            if (!response.ok) throw new Error(`Session check failed (${response.status})`);
+            const session = await response.json();
+            this.authMode = 'oauth';
+            this.isGitHubAuthenticated = session.authenticated === true;
+            this.isGitHubSyncConfigured = session.configured === true;
+        } catch (error) {
+            console.error('Could not check GitHub sign-in:', error);
+            this.authMode = 'oauth';
+            this.isGitHubAuthenticated = false;
+            this.isGitHubSyncConfigured = false;
+        }
+
+        connectButton.hidden = false;
+        connectButton.disabled = !this.isGitHubSyncConfigured;
+        connectButton.innerHTML = !this.isGitHubSyncConfigured
+            ? '<i class="fas fa-exclamation-triangle"></i> Sync Setup Needed'
+            : this.isGitHubAuthenticated
+                ? '<i class="fas fa-sync-alt"></i> Sync Now'
+                : '<i class="fab fa-github"></i> Connect GitHub';
+        logoutButton.hidden = !this.isGitHubAuthenticated;
+        this.updateSyncStatus(!this.isGitHubSyncConfigured
+            ? 'setup'
+            : this.isGitHubAuthenticated ? 'synced' : 'disconnected');
+    }
+
     async syncFromGitHub() {
         if (this.isSyncing) return;
         
         this.isSyncing = true;
+        await this.checkGitHubSession();
         this.updateSyncStatus('syncing');
         
         try {
@@ -149,6 +201,14 @@ class DictionaryManager {
 
     async saveRemoteOperation(operation, nextWords, successMessage) {
         if (this.isSyncing) return false;
+        if (this.authMode === 'oauth' && !this.isGitHubAuthenticated) {
+            const message = this.isGitHubSyncConfigured
+                ? 'Connect GitHub before saving changes.'
+                : 'GitHub sync is not configured on this Vercel deployment.';
+            this.updateSyncStatus(this.isGitHubSyncConfigured ? 'disconnected' : 'setup');
+            this.showToast(message, 'error');
+            return false;
+        }
 
         this.isSyncing = true;
         this.updateSyncStatus('syncing');
@@ -189,12 +249,35 @@ class DictionaryManager {
             syncing: { icon: 'fa-sync-alt fa-spin', text: 'Syncing...', color: 'var(--warning)' },
             synced: { icon: 'fa-circle', text: 'Remote dictionary', color: 'var(--success)' },
             queued: { icon: 'fa-clock', text: 'Commit queued', color: 'var(--warning)' },
+            disconnected: { icon: 'fa-circle', text: 'Connect GitHub to save', color: 'var(--warning)' },
+            setup: { icon: 'fa-exclamation-triangle', text: 'Vercel sync setup required', color: 'var(--danger)' },
             error: { icon: 'fa-exclamation-circle', text: 'Sync Error', color: 'var(--danger)' }
         };
         
         const config = statusConfig[status] || statusConfig.synced;
         indicator.innerHTML = `<i class="fas ${config.icon}"></i> ${config.text}`;
         indicator.style.color = config.color;
+    }
+
+    async manualSync() {
+        await this.checkGitHubSession();
+        if (this.authMode === 'oauth' && !this.isGitHubAuthenticated) {
+            if (this.isGitHubSyncConfigured) window.location.assign('/api/auth-login');
+            return;
+        }
+        await this.syncFromGitHub();
+    }
+
+    async logoutFromGitHub() {
+        try {
+            const response = await fetch('/api/auth-logout', { method: 'POST' });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || 'Could not sign out');
+            await this.checkGitHubSession();
+        } catch (error) {
+            console.error('GitHub sign-out failed:', error);
+            this.showToast(error.message, 'error');
+        }
     }
     
     // ===== WORD ANALYSIS =====
