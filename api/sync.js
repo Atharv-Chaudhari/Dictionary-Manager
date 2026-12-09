@@ -93,17 +93,60 @@ function normalizeOperation(operation) {
     };
 }
 
+async function getDictionary() {
+    const response = await fetch(
+        `https://api.github.com/repos/${OWNER}/${REPOSITORY}/contents/public/dictionary.json?ref=main`,
+        {
+            headers: {
+                Accept: 'application/vnd.github.raw+json',
+                Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+                'Cache-Control': 'no-cache',
+                'X-GitHub-Api-Version': '2022-11-28',
+                'User-Agent': 'Dictionary-Manager-Vercel-Function'
+            }
+        }
+    );
+
+    if (!response.ok) {
+        const details = await response.text();
+        console.error('GitHub dictionary read failed:', response.status, details);
+        let reason = '';
+        try {
+            const responseBody = JSON.parse(details);
+            if (typeof responseBody.message === 'string') reason = responseBody.message.slice(0, 200);
+        } catch {
+            reason = '';
+        }
+        throw new Error(`GitHub dictionary read failed (${response.status})${reason ? `: ${reason}` : ''}`);
+    }
+
+    const dictionary = await response.json();
+    if (!dictionary || !Array.isArray(dictionary.words)) {
+        throw new Error('GitHub returned an invalid dictionary format');
+    }
+
+    return dictionary;
+}
+
 module.exports = async function handler(req, res) {
     res.setHeader('Cache-Control', 'no-store');
+    if (!process.env.GITHUB_TOKEN) {
+        return jsonResponse(res, { error: 'Vercel GITHUB_TOKEN secret is not configured' }, 503);
+    }
+    if (req.method === 'GET') {
+        try {
+            return jsonResponse(res, await getDictionary(), 200);
+        } catch (error) {
+            console.error('Could not load the latest dictionary:', error);
+            return jsonResponse(res, { error: error.message || 'Could not load the latest dictionary.' }, 502);
+        }
+    }
     if (req.method !== 'POST') {
-        res.setHeader('Allow', 'POST');
+        res.setHeader('Allow', 'GET, POST');
         return jsonResponse(res, { error: 'Method not allowed' }, 405);
     }
     if (!isSameOrigin(req)) {
         return jsonResponse(res, { error: 'Request origin is not allowed' }, 403);
-    }
-    if (!process.env.GITHUB_TOKEN) {
-        return jsonResponse(res, { error: 'Vercel GITHUB_TOKEN secret is not configured' }, 503);
     }
 
     let operation = req.body;

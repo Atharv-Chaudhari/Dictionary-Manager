@@ -89,14 +89,17 @@ class DictionaryManager {
         try {
             console.log('🔄 Syncing dictionary from Vercel...');
 
-            const response = await fetch('/dictionary.json', {
+            const response = await fetch(`${this.syncConfig.apiUrl.replace(/\/$/, '')}/sync`, {
                 cache: 'no-store',
                 headers: {
                     'Accept': 'application/json'
                 }
             });
             
-            if (!response.ok) throw new Error(`Dictionary load failed (${response.status})`);
+            if (!response.ok) {
+                const result = await response.json().catch(() => ({}));
+                throw new Error(result.error || `Dictionary load failed (${response.status})`);
+            }
 
             const data = await response.json();
             if (!Array.isArray(data.words)) throw new Error('Remote dictionary has an invalid format');
