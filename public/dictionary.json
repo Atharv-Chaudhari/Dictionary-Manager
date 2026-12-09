@@ -181,6 +181,23 @@
   },
   {
     "antonyms": [],
+    "createdAt": "2026-12-09T16:49:26.187Z",
+    "definition": "To follow urgently, originally with intent to capture or harm; to chase.",
+    "difficulty": "medium",
+    "examples": [
+      "Her rival pursued a quite different course."
+    ],
+    "id": 1796834966187.51,
+    "mastered": false,
+    "partOfSpeech": "verb",
+    "pronunciation": "/.../",
+    "source": "Dictionary API",
+    "synonyms": [],
+    "updatedAt": "2026-12-09T16:49:26.187Z",
+    "word": "pursues"
+  },
+  {
+    "antonyms": [],
     "createdAt": "2026-12-09T16:29:33.184Z",
     "definition": "To regard someone or something with great awe or devotion.",
     "difficulty": "medium",
@@ -211,11 +228,11 @@
   }
 ],
   "metadata": {
-    "lastSync": "2026-12-09T16:49:28+00:00",
-    "totalWords": 13,
+    "lastSync": "2026-12-09T16:49:46+00:00",
+    "totalWords": 14,
     "version": "2.0",
     "source": "GitHub Actions Auto-Sync",
-    "syncId": "48353814079",
+    "syncId": "48353924137",
     "trigger": "repository_dispatch"
   }
 }
