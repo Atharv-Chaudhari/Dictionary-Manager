@@ -107,15 +107,15 @@ class DictionaryManager {
             this.words = data.words;
             this.updateStats();
             this.renderWordList();
+            this.lastSyncTime = new Date();
             this.updateSyncStatus('synced');
             console.log(`✅ Loaded ${data.words.length} words from Vercel`);
             
         } catch (error) {
             console.error('❌ Failed to sync dictionary:', error);
-            this.updateSyncStatus('error');
+            this.updateSyncStatus('error', error.message);
         } finally {
             this.isSyncing = false;
-            this.lastSyncTime = new Date();
         }
     }
     
@@ -154,12 +154,12 @@ class DictionaryManager {
             this.words = nextWords;
             this.updateStats();
             this.renderWordList();
-            this.updateSyncStatus('queued');
+            this.updateSyncStatus('queued', 'GitHub Actions is processing the save.');
             this.showToast(successMessage, 'success');
             return true;
         } catch (error) {
             console.error('Remote save failed:', error);
-            this.updateSyncStatus('error');
+            this.updateSyncStatus('error', error.message);
             this.showToast(error.message, 'error');
             return false;
         } finally {
@@ -182,20 +182,28 @@ class DictionaryManager {
     }
     
     // ===== SYNC INDICATOR =====
-    updateSyncStatus(status) {
+    updateSyncStatus(status, detail = '') {
         const indicator = document.getElementById('syncStatus');
         if (!indicator) return;
-        
+
+        const syncedAt = this.lastSyncTime
+            ? this.lastSyncTime.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+            : '';
         const statusConfig = {
-            syncing: { icon: 'fa-sync-alt fa-spin', text: 'Syncing...', color: 'var(--warning)' },
-            synced: { icon: 'fa-circle', text: 'Remote dictionary', color: 'var(--success)' },
+            syncing: { icon: 'fa-sync-alt fa-spin', text: 'Checking sync...', color: 'var(--warning)' },
+            synced: {
+                icon: 'fa-check-circle',
+                text: syncedAt ? `Synced with GitHub · ${syncedAt}` : 'Synced with GitHub',
+                color: 'var(--success)'
+            },
             queued: { icon: 'fa-clock', text: 'Commit queued', color: 'var(--warning)' },
-            error: { icon: 'fa-exclamation-circle', text: 'Sync Error', color: 'var(--danger)' }
+            error: { icon: 'fa-exclamation-circle', text: 'Sync error', color: 'var(--danger)' }
         };
         
         const config = statusConfig[status] || statusConfig.synced;
         indicator.innerHTML = `<i class="fas ${config.icon}"></i> ${config.text}`;
         indicator.style.color = config.color;
+        indicator.title = detail;
     }
 
     // ===== WORD ANALYSIS =====
