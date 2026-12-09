@@ -704,11 +704,82 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796838168196.6953,
+      "word": "torment",
+      "definition": "A catapult or other kind of war-engine.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "",
+      "examples": [
+        "He was bitter from the torments of the divorce system.",
+        "The child tormented the flies by pulling their wings off."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-09T17:42:48.196Z",
+      "updatedAt": "2026-12-09T17:42:48.196Z",
+      "senses": [
+        {
+          "definition": "A catapult or other kind of war-engine.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Torture, originally as inflicted by an instrument of torture.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Any extreme pain, anguish or misery, either physical or mental.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "He was bitter from the torments of the divorce system."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To cause severe suffering to (stronger than to vex but weaker than to torture.)",
+          "partOfSpeech": "verb",
+          "examples": [
+            "The child tormented the flies by pulling their wings off."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-09T17:42:46.395Z",
-    "totalWords": 18,
+    "lastSync": "2026-12-09T17:42:58.020Z",
+    "totalWords": 19,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -717,7 +788,8 @@
     "processedRequestIds": [
       "7899fce3-4181-4de8-8529-88e6f050df7a",
       "b5205d54-a05a-43c3-91eb-f39146c1c180",
-      "a94be292-2bee-4133-83fe-e803ae8749f0"
+      "a94be292-2bee-4133-83fe-e803ae8749f0",
+      "1b50c622-dd10-46da-9a0d-c28405946ee2"
     ]
   }
 }
