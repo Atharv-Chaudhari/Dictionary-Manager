@@ -1629,11 +1629,125 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796838375573.8867,
+      "word": "jesting",
+      "definition": "To tell a joke; to talk in a playful manner; to make fun of something or someone.",
+      "partOfSpeech": "verb",
+      "difficulty": "medium",
+      "pronunciation": "/ˈdʒɛstɪŋ/",
+      "examples": [
+        "Surely you jest!"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-09T17:46:15.573Z",
+      "updatedAt": "2026-12-09T17:46:15.573Z",
+      "senses": [
+        {
+          "definition": "To tell a joke; to talk in a playful manner; to make fun of something or someone.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "Surely you jest!"
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Joking",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Bantering; ridicule",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Mocking",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Facetious",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Humorous",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Playful; mocking",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Jeering",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "baseForm": "jest",
+      "baseDefinition": "An act performed for amusement; a joke.",
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-09T17:46:14.202Z",
-    "totalWords": 27,
+    "lastSync": "2026-12-09T17:46:26.144Z",
+    "totalWords": 28,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -1653,7 +1767,8 @@
       "53f8cbca-902c-43a2-b414-1ebc3359ce1e",
       "4d62e309-c13b-4189-bb9c-cb49429c42a2",
       "f1bb6a52-2c6f-4e58-9806-bf46e3574d7e",
-      "07771d97-9776-4287-b0df-0fdf0e57eddc"
+      "07771d97-9776-4287-b0df-0fdf0e57eddc",
+      "0202184c-1ef7-475d-9c35-5c04fd82d6a5"
     ]
   }
 }
