@@ -67,6 +67,21 @@
   },
   {
     "antonyms": [],
+    "createdAt": "2026-12-09T16:47:59.907Z",
+    "definition": "A basket made of rushes, used chiefly to hold figs and raisins.",
+    "difficulty": "medium",
+    "examples": [],
+    "id": 1796834879907.66,
+    "mastered": false,
+    "partOfSpeech": "noun",
+    "pronunciation": "/fɹeɪl/",
+    "source": "Dictionary API",
+    "synonyms": [],
+    "updatedAt": "2026-12-09T16:47:59.907Z",
+    "word": "frail"
+  },
+  {
+    "antonyms": [],
     "createdAt": "2026-12-09T16:38:11.304Z",
     "definition": "An open passage through a wood; a grassy open or cleared space in a forest.",
     "difficulty": "medium",
@@ -164,11 +179,11 @@
   }
 ],
   "metadata": {
-    "lastSync": "2026-12-09T16:47:59+00:00",
-    "totalWords": 10,
+    "lastSync": "2026-12-09T16:48:32+00:00",
+    "totalWords": 11,
     "version": "2.0",
     "source": "GitHub Actions Auto-Sync",
-    "syncId": "48353507047",
+    "syncId": "48353620053",
     "trigger": "repository_dispatch"
   }
 }
