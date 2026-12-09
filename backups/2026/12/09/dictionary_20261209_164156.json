@@ -1,0 +1,144 @@
+{
+  "words": [
+  {
+    "antonyms": [],
+    "createdAt": "2026-12-09T16:40:29.797Z",
+    "definition": "An instance of actions and/or schemes fabricated to mislead someone into believing a lie or inaccuracy.",
+    "difficulty": "medium",
+    "examples": [],
+    "id": 1796834429797.61,
+    "mastered": false,
+    "partOfSpeech": "noun",
+    "pronunciation": "/dɪˈsɛpʃən/",
+    "source": "Dictionary API",
+    "synonyms": [],
+    "updatedAt": "2026-12-09T16:40:29.797Z",
+    "word": "deception"
+  },
+  {
+    "antonyms": [],
+    "createdAt": "2026-12-09T16:41:11.624Z",
+    "definition": "To edit out (incorrect, offensive, or otherwise undesirable information) from a book or other publication; to cleanse; to purge.",
+    "difficulty": "medium",
+    "examples": [
+      "The publisher decided to expurgate the love scene from the book, to make it more child-friendly.",
+      "The publisher decided to expurgate the book, which meant removing the love scene."
+    ],
+    "id": 1796834471624.5,
+    "mastered": false,
+    "partOfSpeech": "verb",
+    "pronunciation": "/.../",
+    "source": "Dictionary API",
+    "synonyms": [],
+    "updatedAt": "2026-12-09T16:41:11.624Z",
+    "word": "expurgated"
+  },
+  {
+    "antonyms": [],
+    "createdAt": "2026-12-09T16:32:03.674Z",
+    "definition": "To carry on a feud.",
+    "difficulty": "medium",
+    "examples": [
+      "The two men began to feud after one of them got a job promotion and the other thought he was more qualified."
+    ],
+    "id": 1796833923674.72,
+    "mastered": false,
+    "partOfSpeech": "verb",
+    "pronunciation": "/.../",
+    "source": "Dictionary API",
+    "synonyms": [],
+    "updatedAt": "2026-12-09T16:32:03.674Z",
+    "word": "feuding"
+  },
+  {
+    "antonyms": [],
+    "createdAt": "2026-12-09T16:38:11.304Z",
+    "definition": "An open passage through a wood; a grassy open or cleared space in a forest.",
+    "difficulty": "medium",
+    "examples": [],
+    "id": 1796834291303.97,
+    "mastered": false,
+    "partOfSpeech": "noun",
+    "pronunciation": "/ɡleɪd/",
+    "source": "Dictionary API",
+    "synonyms": [],
+    "updatedAt": "2026-12-09T16:38:11.304Z",
+    "word": "glade"
+  },
+  {
+    "antonyms": [],
+    "createdAt": "2026-12-09T16:35:50.550Z",
+    "definition": "The state of forgetting completely, of being oblivious, unconscious, unaware, as when sleeping, drunk, or dead.",
+    "difficulty": "medium",
+    "examples": [
+      "He regularly drank himself into oblivion.",
+      "Due to modern technology, many more people and much more information will not slip into oblivion, contrary to what happened throughout history until now."
+    ],
+    "id": 1796834150550.92,
+    "mastered": false,
+    "partOfSpeech": "noun",
+    "pronunciation": "/əˈblɪvɪən/",
+    "source": "Dictionary API",
+    "synonyms": [],
+    "updatedAt": "2026-12-09T16:35:50.550Z",
+    "word": "oblivion"
+  },
+  {
+    "antonyms": [],
+    "createdAt": "2026-12-09T16:40:50.370Z",
+    "definition": "A situation of serious and immediate danger.",
+    "difficulty": "medium",
+    "examples": [
+      "The perils of the jungle (animals and insects, weather, etc)"
+    ],
+    "id": 1796834450370.39,
+    "mastered": false,
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈpɛɹəl/",
+    "source": "Dictionary API",
+    "synonyms": [],
+    "updatedAt": "2026-12-09T16:40:50.370Z",
+    "word": "peril"
+  },
+  {
+    "antonyms": [],
+    "createdAt": "2026-12-09T16:38:31.869Z",
+    "definition": "A very steep cliff.",
+    "difficulty": "medium",
+    "examples": [
+      "to stand on a precipice"
+    ],
+    "id": 1796834311869.47,
+    "mastered": false,
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈpɹɛs.ə.pɪs/",
+    "source": "Dictionary API",
+    "synonyms": [],
+    "updatedAt": "2026-12-09T16:38:31.869Z",
+    "word": "precipice"
+  },
+  {
+    "antonyms": [],
+    "createdAt": "2026-12-09T16:29:33.184Z",
+    "definition": "To regard someone or something with great awe or devotion.",
+    "difficulty": "medium",
+    "examples": [],
+    "id": 1796833773184.52,
+    "mastered": false,
+    "partOfSpeech": "verb",
+    "pronunciation": "/ɹɪˈvɪəd/",
+    "source": "Dictionary API",
+    "synonyms": [],
+    "updatedAt": "2026-12-09T16:29:33.184Z",
+    "word": "revered"
+  }
+],
+  "metadata": {
+    "lastSync": "2026-12-09T16:41:56+00:00",
+    "totalWords": 8,
+    "version": "2.0",
+    "source": "GitHub Actions Auto-Sync",
+    "syncId": "48352190028",
+    "trigger": "repository_dispatch"
+  }
+}
