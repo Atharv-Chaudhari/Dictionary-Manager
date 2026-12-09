@@ -25,9 +25,10 @@ The app is intentionally writable by anyone who can access it. Submitted writes 
 
 The browser sends changes to Vercel's `/api/sync` endpoint. That endpoint dispatches
 the operation to GitHub Actions, which updates and commits the canonical
-`public/dictionary.json` file. The browser reloads that JSON on startup, every
-60 seconds, and when returning to the app, so changes appear across devices
-without signing in. The workflow retains rolling JSON backups under `backups/`.
+`public/dictionary.json` file. Vercel then serves it at `/dictionary.json`.
+The browser reloads that JSON on startup, every 60 seconds, and when returning
+to the app, so changes appear across devices without signing in. The workflow
+retains rolling JSON backups under `backups/`.
 
 ## Development
 

@@ -8,12 +8,7 @@ class DictionaryManager {
         this.isSyncing = false;
         this.lastSyncTime = null;
         
-        // GitHub Configuration
-        this.githubConfig = {
-            owner: 'Atharv-Chaudhari',
-            repo: 'Dictionary-Manager',
-            branch: 'main',
-            rawUrl: 'https://raw.githubusercontent.com',
+        this.syncConfig = {
             apiUrl: window.DICTIONARY_API_URL || '/api'
         };
         
@@ -32,7 +27,7 @@ class DictionaryManager {
         
         // Start auto-sync
         this.startAutoSync();
-        await this.syncFromGitHub();
+        await this.syncFromRemote();
     }
     
     // ===== EVENT LISTENERS =====
@@ -84,19 +79,18 @@ class DictionaryManager {
         });
     }
     
-    // ===== GITHUB SYNC =====
-    async syncFromGitHub() {
+    // ===== REMOTE SYNC =====
+    async syncFromRemote() {
         if (this.isSyncing) return;
         
         this.isSyncing = true;
         this.updateSyncStatus('syncing');
         
         try {
-            console.log('🔄 Syncing from GitHub...');
-            
-            const url = `${this.githubConfig.rawUrl}/${this.githubConfig.owner}/${this.githubConfig.repo}/${this.githubConfig.branch}/public/dictionary.json`;
-            const response = await fetch(url, {
-                cache: 'no-cache',
+            console.log('🔄 Syncing dictionary from Vercel...');
+
+            const response = await fetch('/dictionary.json', {
+                cache: 'no-store',
                 headers: {
                     'Accept': 'application/json'
                 }
@@ -111,10 +105,10 @@ class DictionaryManager {
             this.updateStats();
             this.renderWordList();
             this.updateSyncStatus('synced');
-            console.log(`✅ Loaded ${data.words.length} remote words`);
+            console.log(`✅ Loaded ${data.words.length} words from Vercel`);
             
         } catch (error) {
-            console.error('❌ Failed to sync from GitHub:', error);
+            console.error('❌ Failed to sync dictionary:', error);
             this.updateSyncStatus('error');
         } finally {
             this.isSyncing = false;
@@ -129,9 +123,9 @@ class DictionaryManager {
     }
     
     async pushToGitHub(operation) {
-        if (!this.githubConfig.apiUrl) throw new Error('Remote save endpoint is not configured');
+        if (!this.syncConfig.apiUrl) throw new Error('Remote save endpoint is not configured');
 
-        const response = await fetch(`${this.githubConfig.apiUrl.replace(/\/$/, '')}/sync`, {
+        const response = await fetch(`${this.syncConfig.apiUrl.replace(/\/$/, '')}/sync`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -174,11 +168,11 @@ class DictionaryManager {
     startAutoSync() {
         // Pull changes from GitHub every 60 seconds
         this.syncInterval = setInterval(() => {
-            this.syncFromGitHub();
+            this.syncFromRemote();
         }, 60 * 1000);
-        window.addEventListener('focus', () => this.syncFromGitHub());
+        window.addEventListener('focus', () => this.syncFromRemote());
         document.addEventListener('visibilitychange', () => {
-            if (!document.hidden) this.syncFromGitHub();
+            if (!document.hidden) this.syncFromRemote();
         });
         
         console.log('🔁 Auto-pull started');
