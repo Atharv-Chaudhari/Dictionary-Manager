@@ -7,6 +7,7 @@ class DictionaryManager {
         this.syncInterval = null;
         this.isSyncing = false;
         this.lastSyncTime = null;
+        this.pendingOperations = new Map();
         
         this.syncConfig = {
             apiUrl: window.DICTIONARY_API_URL || '/api'
@@ -89,26 +90,18 @@ class DictionaryManager {
         try {
             console.log('🔄 Syncing dictionary from Vercel...');
 
-            const response = await fetch(`${this.syncConfig.apiUrl.replace(/\/$/, '')}/sync`, {
-                cache: 'no-store',
-                headers: {
-                    'Accept': 'application/json'
+            const data = await this.fetchRemoteDictionary();
+            for (const [id, pending] of this.pendingOperations) {
+                if (this.isOperationApplied(pending.operation, data.words)) {
+                    this.pendingOperations.delete(id);
                 }
-            });
-            
-            if (!response.ok) {
-                const result = await response.json().catch(() => ({}));
-                throw new Error(result.error || `Dictionary load failed (${response.status})`);
             }
 
-            const data = await response.json();
-            if (!Array.isArray(data.words)) throw new Error('Remote dictionary has an invalid format');
-
-            this.words = data.words;
+            this.words = this.applyPendingOperations(data.words);
             this.updateStats();
             this.renderWordList();
             this.lastSyncTime = new Date();
-            this.updateSyncStatus('synced');
+            this.updateSyncStatusFromState();
             console.log(`✅ Loaded ${data.words.length} words from Vercel`);
             
         } catch (error) {
@@ -116,6 +109,76 @@ class DictionaryManager {
             this.updateSyncStatus('error', error.message);
         } finally {
             this.isSyncing = false;
+        }
+    }
+
+    async fetchRemoteDictionary() {
+        const response = await fetch(`${this.syncConfig.apiUrl.replace(/\/$/, '')}/sync`, {
+            cache: 'no-store',
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        if (!response.ok) {
+            const result = await response.json().catch(() => ({}));
+            throw new Error(result.error || `Dictionary load failed (${response.status})`);
+        }
+
+        const data = await response.json();
+        if (!Array.isArray(data.words)) throw new Error('Remote dictionary has an invalid format');
+        return data;
+    }
+
+    isOperationApplied(operation, words) {
+        if (operation.operation === 'delete') {
+            return !words.some(word => String(word.id) === String(operation.wordId));
+        }
+
+        const remoteWord = words.find(word => String(word.id) === String(operation.word.id));
+        return Boolean(remoteWord
+            && remoteWord.word === operation.word.word
+            && remoteWord.definition === operation.word.definition
+            && remoteWord.updatedAt === operation.word.updatedAt);
+    }
+
+    applyPendingOperations(words) {
+        let mergedWords = [...words];
+        for (const { operation } of this.pendingOperations.values()) {
+            if (operation.operation === 'delete') {
+                mergedWords = mergedWords.filter(word => String(word.id) !== String(operation.wordId));
+            } else {
+                mergedWords = mergedWords.filter(word => String(word.id) !== String(operation.word.id));
+                mergedWords.push(operation.word);
+            }
+        }
+        return mergedWords;
+    }
+
+    updateSyncStatusFromState() {
+        const timedOutOperation = Array.from(this.pendingOperations.values()).find(pending => pending.errorMessage);
+        if (timedOutOperation) {
+            this.updateSyncStatus('error', timedOutOperation.errorMessage);
+        } else if (this.pendingOperations.size > 0) {
+            this.updateSyncStatus('queued', 'GitHub Actions is processing the save.');
+        } else {
+            this.updateSyncStatus('synced');
+        }
+    }
+
+    async confirmPendingOperation(id) {
+        for (let attempt = 0; attempt < 18 && this.pendingOperations.has(id); attempt++) {
+            await new Promise(resolve => setTimeout(resolve, 5000));
+            await this.syncFromRemote();
+        }
+
+        const pending = this.pendingOperations.get(id);
+        if (pending) {
+            pending.errorMessage = 'GitHub did not confirm this commit. Check the GitHub Actions run and retry if needed.';
+            this.updateSyncStatus('error', pending.errorMessage);
+            this.showToast(pending.errorMessage, 'error');
+        } else {
+            this.showToast('Changes synced with GitHub.', 'success');
         }
     }
     
@@ -151,11 +214,14 @@ class DictionaryManager {
         this.updateSyncStatus('syncing');
         try {
             await this.pushToGitHub(operation);
+            const pendingId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+            this.pendingOperations.set(pendingId, { operation, errorMessage: '' });
             this.words = nextWords;
             this.updateStats();
             this.renderWordList();
-            this.updateSyncStatus('queued', 'GitHub Actions is processing the save.');
-            this.showToast(successMessage, 'success');
+            this.updateSyncStatusFromState();
+            this.showToast(successMessage, 'info');
+            this.confirmPendingOperation(pendingId);
             return true;
         } catch (error) {
             console.error('Remote save failed:', error);

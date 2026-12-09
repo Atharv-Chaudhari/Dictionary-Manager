@@ -31,7 +31,9 @@ the operation to GitHub Actions, which updates and commits the canonical
 from GitHub on each request, so dictionary updates do not rely on a Vercel
 redeploy or the GitHub raw-file cache. The browser reloads it on startup, every
 60 seconds, and when returning to the app, so changes appear across devices
-without signing in. The workflow retains rolling JSON backups under `backups/`.
+without signing in. The status stays queued until the remote JSON reflects the
+change and reports an error if GitHub does not confirm it. The workflow retains
+rolling JSON backups under `backups/`.
 
 ## Development
 
