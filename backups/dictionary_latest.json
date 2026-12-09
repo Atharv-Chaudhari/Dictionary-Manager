@@ -775,11 +775,90 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796838180940.7454,
+      "word": "disdain",
+      "definition": "A feeling of contempt or scorn.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/dɪsˈdeɪn/",
+      "examples": [
+        "The cat viewed the cheap supermarket catfood with disdain and stalked away."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-09T17:43:00.940Z",
+      "updatedAt": "2026-12-09T17:43:00.940Z",
+      "senses": [
+        {
+          "definition": "A feeling of contempt or scorn.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "The cat viewed the cheap supermarket catfood with disdain and stalked away."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "That which is worthy to be disdained or regarded with contempt and aversion.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "The state of being despised; shame.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To regard (someone or something) with strong contempt.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To be indignant or offended.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-09T17:42:58.020Z",
-    "totalWords": 19,
+    "lastSync": "2026-12-09T17:43:13.147Z",
+    "totalWords": 20,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -789,7 +868,8 @@
       "7899fce3-4181-4de8-8529-88e6f050df7a",
       "b5205d54-a05a-43c3-91eb-f39146c1c180",
       "a94be292-2bee-4133-83fe-e803ae8749f0",
-      "1b50c622-dd10-46da-9a0d-c28405946ee2"
+      "1b50c622-dd10-46da-9a0d-c28405946ee2",
+      "dc2889e9-4f51-45b9-b7b6-4dfebfe70211"
     ]
   }
 }
