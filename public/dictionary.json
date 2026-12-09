@@ -2404,11 +2404,64 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796838522812.8906,
+      "word": "elude",
+      "definition": "To evade, or escape from someone or something, especially by using cunning or skill",
+      "partOfSpeech": "verb",
+      "difficulty": "medium",
+      "pronunciation": "/ɪˈluːd/",
+      "examples": [],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-09T17:48:42.812Z",
+      "updatedAt": "2026-12-09T17:48:42.812Z",
+      "senses": [
+        {
+          "definition": "To evade, or escape from someone or something, especially by using cunning or skill",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To shake off a pursuer; to give someone the slip",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To escape understanding of; to be incomprehensible to",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-09T17:48:45.423Z",
-    "totalWords": 37,
+    "lastSync": "2026-12-09T17:49:08.055Z",
+    "totalWords": 38,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -2438,7 +2491,8 @@
       "31204d71-3a88-4edf-b67f-a57605323474",
       "812241f5-6a86-4b8e-b526-639fcd1fcdce",
       "fd0dcd33-a379-4de9-8439-95d3fb24a127",
-      "d29514cb-8e46-44c1-88d7-86e13e4feeb9"
+      "d29514cb-8e46-44c1-88d7-86e13e4feeb9",
+      "be172a03-2141-41b2-a6eb-47b7bd0e9859"
     ]
   }
 }
