@@ -52,6 +52,23 @@
   },
   {
     "antonyms": [],
+    "createdAt": "2026-12-09T16:38:31.869Z",
+    "definition": "A very steep cliff.",
+    "difficulty": "medium",
+    "examples": [
+      "to stand on a precipice"
+    ],
+    "id": 1796834311869.47,
+    "mastered": false,
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈpɹɛs.ə.pɪs/",
+    "source": "Dictionary API",
+    "synonyms": [],
+    "updatedAt": "2026-12-09T16:38:31.869Z",
+    "word": "precipice"
+  },
+  {
+    "antonyms": [],
     "createdAt": "2026-12-09T16:29:33.184Z",
     "definition": "To regard someone or something with great awe or devotion.",
     "difficulty": "medium",
@@ -67,11 +84,11 @@
   }
 ],
   "metadata": {
-    "lastSync": "2026-12-09T16:38:34+00:00",
-    "totalWords": 4,
+    "lastSync": "2026-12-09T16:39:08+00:00",
+    "totalWords": 5,
     "version": "2.0",
     "source": "GitHub Actions Auto-Sync",
-    "syncId": "48351560133",
+    "syncId": "48351624110",
     "trigger": "repository_dispatch"
   }
 }
