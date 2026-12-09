@@ -2032,16 +2032,179 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796838481530.8047,
+      "word": "pish",
+      "definition": "A sibilant noise (e.g. \"psshh\") made by birders and ornithologists to attract small birds.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/pɪʃ/",
+      "examples": [],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-09T17:48:01.530Z",
+      "updatedAt": "2026-12-09T17:48:01.530Z",
+      "senses": [
+        {
+          "definition": "A sibilant noise (e.g. \"psshh\") made by birders and ornithologists to attract small birds.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To try to attract birds by making a sibilant noise (e.g. \"psshh\").",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To express contempt.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Of poor quality; very bad.",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Expressing disdain.",
+          "partOfSpeech": "interjection",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
+    },
+    {
+      "id": 1796838491074.4324,
+      "word": "sparring",
+      "definition": "To bolt, bar.",
+      "partOfSpeech": "verb",
+      "difficulty": "medium",
+      "pronunciation": "",
+      "examples": [],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-09T17:48:11.074Z",
+      "updatedAt": "2026-12-09T17:48:11.074Z",
+      "senses": [
+        {
+          "definition": "To bolt, bar.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To supply or equip (a vessel) with spars.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To fight, especially as practice for martial arts or hand-to-hand combat.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To strike with the feet or spurs, as cocks do.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To contest in words; to wrangle.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "The act of one who spars.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "baseForm": "spar",
+      "baseDefinition": "A rafter of a roof.",
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-09T17:48:00.059Z",
-    "totalWords": 33,
+    "lastSync": "2026-12-09T17:48:13.573Z",
+    "totalWords": 35,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
     "trigger": "repository_dispatch",
-    "processedRequests": 1,
+    "processedRequests": 2,
     "processedRequestIds": [
       "7899fce3-4181-4de8-8529-88e6f050df7a",
       "b5205d54-a05a-43c3-91eb-f39146c1c180",
@@ -2062,7 +2225,9 @@
       "fad67574-7f94-458a-845f-b7a76e6c6998",
       "f7d6dcf2-c803-49a3-b28d-75eb9bda5e12",
       "2484c155-17a8-4448-ab35-7abe1f7b6493",
-      "a3372bd9-decf-43c3-8f39-73fe048e4b2f"
+      "a3372bd9-decf-43c3-8f39-73fe048e4b2f",
+      "31204d71-3a88-4edf-b67f-a57605323474",
+      "812241f5-6a86-4b8e-b526-639fcd1fcdce"
     ]
   }
 }
