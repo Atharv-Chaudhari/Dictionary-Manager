@@ -1,11 +1,27 @@
 {
-  "words": [],
+  "words": [
+  {
+    "antonyms": [],
+    "createdAt": "2026-12-09T16:29:33.184Z",
+    "definition": "To regard someone or something with great awe or devotion.",
+    "difficulty": "medium",
+    "examples": [],
+    "id": 1796833773184.52,
+    "mastered": false,
+    "partOfSpeech": "verb",
+    "pronunciation": "/ɹɪˈvɪəd/",
+    "source": "Dictionary API",
+    "synonyms": [],
+    "updatedAt": "2026-12-09T16:29:33.184Z",
+    "word": "revered"
+  }
+],
   "metadata": {
-    "lastSync": "2026-12-09T16:19:25+00:00",
-    "totalWords": 0,
+    "lastSync": "2026-12-09T16:29:51+00:00",
+    "totalWords": 1,
     "version": "2.0",
     "source": "GitHub Actions Auto-Sync",
-    "syncId": "48347435111",
+    "syncId": "48349714066",
     "trigger": "repository_dispatch"
   }
 }
