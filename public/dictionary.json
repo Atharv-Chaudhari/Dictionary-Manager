@@ -67,6 +67,23 @@
   },
   {
     "antonyms": [],
+    "createdAt": "2026-12-09T16:40:50.370Z",
+    "definition": "A situation of serious and immediate danger.",
+    "difficulty": "medium",
+    "examples": [
+      "The perils of the jungle (animals and insects, weather, etc)"
+    ],
+    "id": 1796834450370.39,
+    "mastered": false,
+    "partOfSpeech": "noun",
+    "pronunciation": "/ˈpɛɹəl/",
+    "source": "Dictionary API",
+    "synonyms": [],
+    "updatedAt": "2026-12-09T16:40:50.370Z",
+    "word": "peril"
+  },
+  {
+    "antonyms": [],
     "createdAt": "2026-12-09T16:38:31.869Z",
     "definition": "A very steep cliff.",
     "difficulty": "medium",
@@ -99,11 +116,11 @@
   }
 ],
   "metadata": {
-    "lastSync": "2026-12-09T16:41:00+00:00",
-    "totalWords": 6,
+    "lastSync": "2026-12-09T16:41:36+00:00",
+    "totalWords": 7,
     "version": "2.0",
     "source": "GitHub Actions Auto-Sync",
-    "syncId": "48352044153",
+    "syncId": "48352121314",
     "trigger": "repository_dispatch"
   }
 }
