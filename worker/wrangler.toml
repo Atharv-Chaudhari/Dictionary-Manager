@@ -1,9 +1,0 @@
-name = "dictionary-manager-api"
-main = "src/index.js"
-compatibility_date = "2026-12-06"
-workers_dev = true
-
-[vars]
-GITHUB_OWNER = "Atharv-Chaudhari"
-GITHUB_REPO = "Dictionary-Manager"
-ALLOWED_ORIGINS = "https://atharv-chaudhari.github.io,http://127.0.0.1:4173,http://localhost:4173"
