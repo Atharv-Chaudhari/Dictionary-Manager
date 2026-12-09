@@ -19,6 +19,21 @@
   },
   {
     "antonyms": [],
+    "createdAt": "2026-12-09T16:38:11.304Z",
+    "definition": "An open passage through a wood; a grassy open or cleared space in a forest.",
+    "difficulty": "medium",
+    "examples": [],
+    "id": 1796834291303.97,
+    "mastered": false,
+    "partOfSpeech": "noun",
+    "pronunciation": "/ɡleɪd/",
+    "source": "Dictionary API",
+    "synonyms": [],
+    "updatedAt": "2026-12-09T16:38:11.304Z",
+    "word": "glade"
+  },
+  {
+    "antonyms": [],
     "createdAt": "2026-12-09T16:35:50.550Z",
     "definition": "The state of forgetting completely, of being oblivious, unconscious, unaware, as when sleeping, drunk, or dead.",
     "difficulty": "medium",
@@ -52,11 +67,11 @@
   }
 ],
   "metadata": {
-    "lastSync": "2026-12-09T16:36:48+00:00",
-    "totalWords": 3,
+    "lastSync": "2026-12-09T16:38:34+00:00",
+    "totalWords": 4,
     "version": "2.0",
     "source": "GitHub Actions Auto-Sync",
-    "syncId": "48351195387",
+    "syncId": "48351560133",
     "trigger": "repository_dispatch"
   }
 }
