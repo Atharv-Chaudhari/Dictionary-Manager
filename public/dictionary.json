@@ -3306,11 +3306,168 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796905737168.7297,
+      "word": "tame",
+      "definition": "To make (an animal) tame; to domesticate.",
+      "partOfSpeech": "verb",
+      "difficulty": "medium",
+      "pronunciation": "/teɪm/",
+      "examples": [
+        "He tamed the wild horse.",
+        "to tame a rebellion",
+        "They have a tame wildcat.",
+        "The lion was quite tame.",
+        "For a thriller, that film was really tame."
+      ],
+      "synonyms": [
+        "gentle",
+        "dull",
+        "flat",
+        "insipid",
+        "unexciting"
+      ],
+      "antonyms": [
+        "wild",
+        "exciting"
+      ],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-10T12:28:57.168Z",
+      "updatedAt": "2026-12-10T12:28:57.169Z",
+      "senses": [
+        {
+          "definition": "To make (an animal) tame; to domesticate.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "He tamed the wild horse."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To become tame or domesticated.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To make gentle or meek.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "to tame a rebellion"
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Not or no longer wild; domesticated",
+          "partOfSpeech": "adjective",
+          "examples": [
+            "They have a tame wildcat."
+          ],
+          "synonyms": [],
+          "antonyms": [
+            "wild"
+          ],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "(chiefly of animals) Mild and well-behaved; accustomed to human contact",
+          "partOfSpeech": "adjective",
+          "examples": [
+            "The lion was quite tame."
+          ],
+          "synonyms": [
+            "gentle"
+          ],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Not exciting.",
+          "partOfSpeech": "adjective",
+          "examples": [
+            "For a thriller, that film was really tame."
+          ],
+          "synonyms": [
+            "dull",
+            "flat",
+            "insipid",
+            "unexciting"
+          ],
+          "antonyms": [
+            "exciting"
+          ],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Crushed; subdued; depressed; spiritless.",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "(of a knot) Capable of being represented as a finite closed polygonal chain.",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [
+            "wild"
+          ],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To broach or enter upon; to taste, as a liquor; to divide; to distribute; to deal out.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-10T11:20:06.574Z",
-    "totalWords": 51,
+    "lastSync": "2026-12-10T12:29:13.545Z",
+    "totalWords": 52,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -3354,7 +3511,8 @@
       "d20e04e7-919a-4d65-8dd6-32b5ba0d171b",
       "1519cacf-8145-4033-bf30-52fb80c272b2",
       "af0b23d3-7f66-4bda-9ffc-6b8f30303875",
-      "ae66e96a-128d-4ae8-abd7-b5a44193013f"
+      "ae66e96a-128d-4ae8-abd7-b5a44193013f",
+      "189033e8-4e1e-4aaa-897f-fa0586542471"
     ]
   }
 }
