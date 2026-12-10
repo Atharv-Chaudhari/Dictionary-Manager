@@ -4018,11 +4018,121 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796921875999.428,
+      "word": "envied",
+      "definition": "That is the object of envy.",
+      "partOfSpeech": "adjective",
+      "difficulty": "medium",
+      "pronunciation": "",
+      "examples": [],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-10T16:57:55.999Z",
+      "updatedAt": "2026-12-10T16:57:55.999Z",
+      "senses": [
+        {
+          "definition": "That is the object of envy.",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To feel displeasure or hatred towards (someone) for their good fortune or possessions.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To have envious feelings (at).",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To give (something) to (someone) grudgingly or reluctantly; to begrudge.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To show malice or ill will; to rail.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To do harm to; to injure; to disparage.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To hate.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To emulate.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "baseForm": "envy",
+      "baseDefinition": "Resentful desire of something possessed by another or others (but not limited to material possessions).",
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-10T15:30:55.900Z",
-    "totalWords": 58,
+    "lastSync": "2026-12-10T16:58:11.144Z",
+    "totalWords": 59,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -4073,7 +4183,8 @@
       "25dfd2c8-07c2-4f93-b389-9cd26bcdab32",
       "83e79448-514a-443f-8249-d8aa4aea8db9",
       "9078a35b-cd99-484c-9638-0957c3d6a442",
-      "dff7bf3b-1b85-4e40-b0b7-3453e05f79d3"
+      "dff7bf3b-1b85-4e40-b0b7-3453e05f79d3",
+      "fc9cd0b6-6dc4-4228-89be-5549dd254a31"
     ]
   }
 }
