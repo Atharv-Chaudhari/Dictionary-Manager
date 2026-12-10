@@ -3950,11 +3950,79 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796916645800.97,
+      "word": "lethal",
+      "definition": "Any weapon that causes death.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/ˈliː.θəl/",
+      "examples": [],
+      "synonyms": [],
+      "antonyms": [
+        "non-lethal"
+      ],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-10T15:30:45.800Z",
+      "updatedAt": "2026-12-10T15:30:45.800Z",
+      "senses": [
+        {
+          "definition": "Any weapon that causes death.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [
+            "non-lethal"
+          ],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "An allele that causes the death of the organism that carries it.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Deadly; mortal; fatal.",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "One of the higher alcohols of the paraffine series obtained from spermaceti as a white crystalline solid.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-10T15:23:55.307Z",
-    "totalWords": 57,
+    "lastSync": "2026-12-10T15:30:55.900Z",
+    "totalWords": 58,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -4004,7 +4072,8 @@
       "fb2cfc4a-bae2-4a5d-9f26-25d6c6d04418",
       "25dfd2c8-07c2-4f93-b389-9cd26bcdab32",
       "83e79448-514a-443f-8249-d8aa4aea8db9",
-      "9078a35b-cd99-484c-9638-0957c3d6a442"
+      "9078a35b-cd99-484c-9638-0957c3d6a442",
+      "dff7bf3b-1b85-4e40-b0b7-3453e05f79d3"
     ]
   }
 }
