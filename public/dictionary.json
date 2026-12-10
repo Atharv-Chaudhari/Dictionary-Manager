@@ -3516,11 +3516,90 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796913749814.3564,
+      "word": "countenance",
+      "definition": "Appearance, especially the features and expression of the face.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "[kʲʰæũ̯.ʔɪ̆.nəns]",
+      "examples": [
+        "The cruel punishment was countenanced by the government, although it was not officially legal."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-10T14:42:29.814Z",
+      "updatedAt": "2026-12-10T14:42:29.814Z",
+      "senses": [
+        {
+          "definition": "Appearance, especially the features and expression of the face.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Favour; support; encouragement.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Superficial appearance; show; pretense.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Calm facial expression, composure, self-control.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To tolerate, support, sanction, patronise or approve of something.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "The cruel punishment was countenanced by the government, although it was not officially legal."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-10T12:45:00.052Z",
-    "totalWords": 53,
+    "lastSync": "2026-12-10T14:42:41.881Z",
+    "totalWords": 54,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -3566,7 +3645,8 @@
       "af0b23d3-7f66-4bda-9ffc-6b8f30303875",
       "ae66e96a-128d-4ae8-abd7-b5a44193013f",
       "189033e8-4e1e-4aaa-897f-fa0586542471",
-      "e49eacc2-d003-4d2f-9dc9-b086a30a6007"
+      "e49eacc2-d003-4d2f-9dc9-b086a30a6007",
+      "fb2cfc4a-bae2-4a5d-9f26-25d6c6d04418"
     ]
   }
 }
