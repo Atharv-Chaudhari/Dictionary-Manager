@@ -2987,11 +2987,103 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796900246416.6155,
+      "word": "attuned",
+      "definition": "To bring into musical accord.",
+      "partOfSpeech": "verb",
+      "difficulty": "medium",
+      "pronunciation": "",
+      "examples": [
+        "By meditating, I try to attune myself to the greater cosmos."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-10T10:57:26.416Z",
+      "updatedAt": "2026-12-10T10:57:26.416Z",
+      "senses": [
+        {
+          "definition": "To bring into musical accord.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To tune (an instrument).",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To bring into harmony or accord.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "By meditating, I try to attune myself to the greater cosmos."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "(of a musical instrument) Tuned to the correct pitch.",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Brought into harmony; harmonized.",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Having been changed to fit in with a particular context or to be in sync with a phenomenon.",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "baseForm": "attune",
+      "baseDefinition": "To bring into musical accord.",
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-10T10:55:26.922Z",
-    "totalWords": 47,
+    "lastSync": "2026-12-10T10:57:46.083Z",
+    "totalWords": 48,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -3031,7 +3123,8 @@
       "a543534e-b651-4e6a-8bfb-168ab2702e7e",
       "d8d426bb-d10f-44df-94a9-b473e816aa6f",
       "9095fd67-990d-4200-ab18-474f54921e9b",
-      "232f20ed-da56-461e-b009-3f8c9985e315"
+      "232f20ed-da56-461e-b009-3f8c9985e315",
+      "d20e04e7-919a-4d65-8dd6-32b5ba0d171b"
     ]
   }
 }
