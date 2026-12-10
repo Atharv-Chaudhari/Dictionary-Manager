@@ -3639,11 +3639,148 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796915889211.5703,
+      "word": "venture",
+      "definition": "A risky or daring undertaking or journey.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/ˈvɛn.t͡ʃə/",
+      "examples": [
+        "Nothing ventured, nothing gained.",
+        "to venture a horse to the West Indies"
+      ],
+      "synonyms": [
+        "accident",
+        "chance",
+        "contingency",
+        "stake"
+      ],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-10T15:18:09.211Z",
+      "updatedAt": "2026-12-10T15:18:09.211Z",
+      "senses": [
+        {
+          "definition": "A risky or daring undertaking or journey.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "An event that is not, or cannot be, foreseen.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [
+            "accident",
+            "chance",
+            "contingency"
+          ],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "The thing risked; especially, something sent to sea in trade.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [
+            "stake"
+          ],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To undertake a risky or daring journey.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To risk or offer.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "Nothing ventured, nothing gained."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To dare to engage in; to attempt without any certainty of success. Used with at or on",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To put or send on a venture or chance.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "to venture a horse to the West Indies"
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To confide in; to rely on; to trust.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To say something.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-10T14:43:52.638Z",
-    "totalWords": 55,
+    "lastSync": "2026-12-10T15:18:20.516Z",
+    "totalWords": 56,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -3691,7 +3828,8 @@
       "189033e8-4e1e-4aaa-897f-fa0586542471",
       "e49eacc2-d003-4d2f-9dc9-b086a30a6007",
       "fb2cfc4a-bae2-4a5d-9f26-25d6c6d04418",
-      "25dfd2c8-07c2-4f93-b389-9cd26bcdab32"
+      "25dfd2c8-07c2-4f93-b389-9cd26bcdab32",
+      "83e79448-514a-443f-8249-d8aa4aea8db9"
     ]
   }
 }
