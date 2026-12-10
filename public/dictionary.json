@@ -3200,11 +3200,117 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796901589977.7495,
+      "word": "shambles",
+      "definition": "To walk while shuffling or dragging the feet.",
+      "partOfSpeech": "verb",
+      "difficulty": "medium",
+      "pronunciation": "/ˈʃæmbl̩z/",
+      "examples": [
+        "I wasn't too impressed with the fellow, when he shambled in unenthusiastically and an hour late.",
+        "This website is a shambles."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-10T11:19:49.977Z",
+      "updatedAt": "2026-12-10T11:19:49.977Z",
+      "senses": [
+        {
+          "definition": "To walk while shuffling or dragging the feet.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "I wasn't too impressed with the fellow, when he shambled in unenthusiastically and an hour late."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Work done in a poor fashion",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A scene of great disorder or ruin",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A great mess or clutter",
+          "partOfSpeech": "noun",
+          "examples": [
+            "This website is a shambles."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A scene of bloodshed, carnage or devastation",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A slaughterhouse",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A butcher's shop",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "baseForm": "shamble",
+      "baseDefinition": "One of a succession of niches or platforms, one above another, to hold ore which is thrown successively from platform to platform, and thus raised to a higher level.",
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-10T11:03:19.618Z",
-    "totalWords": 50,
+    "lastSync": "2026-12-10T11:20:06.574Z",
+    "totalWords": 51,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -3247,7 +3353,8 @@
       "232f20ed-da56-461e-b009-3f8c9985e315",
       "d20e04e7-919a-4d65-8dd6-32b5ba0d171b",
       "1519cacf-8145-4033-bf30-52fb80c272b2",
-      "af0b23d3-7f66-4bda-9ffc-6b8f30303875"
+      "af0b23d3-7f66-4bda-9ffc-6b8f30303875",
+      "ae66e96a-128d-4ae8-abd7-b5a44193013f"
     ]
   }
 }
