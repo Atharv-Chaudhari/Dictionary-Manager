@@ -2884,11 +2884,114 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796900112803.6042,
+      "word": "compels",
+      "definition": "To drive together, round up",
+      "partOfSpeech": "verb",
+      "difficulty": "medium",
+      "pronunciation": "/kəmˈpɛlz/",
+      "examples": [
+        "Logic compels the wise, while fools feel compelled by emotions."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-10T10:55:12.803Z",
+      "updatedAt": "2026-12-10T10:55:12.803Z",
+      "senses": [
+        {
+          "definition": "To drive together, round up",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To overpower; to subdue.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To force, constrain or coerce.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "Logic compels the wise, while fools feel compelled by emotions."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To exact, extort, (make) produce by force.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To force to yield; to overpower; to subjugate.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To gather or unite in a crowd or company.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To call forth; to summon.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "baseForm": "compel",
+      "baseDefinition": "To drive together, round up",
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-10T10:54:57.691Z",
-    "totalWords": 46,
+    "lastSync": "2026-12-10T10:55:26.922Z",
+    "totalWords": 47,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -2927,7 +3030,8 @@
       "f1be22ee-8651-483d-9540-69fd978ea0b0",
       "a543534e-b651-4e6a-8bfb-168ab2702e7e",
       "d8d426bb-d10f-44df-94a9-b473e816aa6f",
-      "9095fd67-990d-4200-ab18-474f54921e9b"
+      "9095fd67-990d-4200-ab18-474f54921e9b",
+      "232f20ed-da56-461e-b009-3f8c9985e315"
     ]
   }
 }
