@@ -2831,11 +2831,64 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796900086893.928,
+      "word": "fief",
+      "definition": "An estate held by a person on condition of providing military service to a superior.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/fiːf/",
+      "examples": [],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-10T10:54:46.893Z",
+      "updatedAt": "2026-12-10T10:54:46.893Z",
+      "senses": [
+        {
+          "definition": "An estate held by a person on condition of providing military service to a superior.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Something over which one has rights or exercises control.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "An area of dominion, especially in a corporate or governmental bureaucracy.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-10T10:48:39.161Z",
-    "totalWords": 45,
+    "lastSync": "2026-12-10T10:54:57.691Z",
+    "totalWords": 46,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -2873,7 +2926,8 @@
       "ee26e0c7-46ad-41ea-9f9b-816aaa6dde5a",
       "f1be22ee-8651-483d-9540-69fd978ea0b0",
       "a543534e-b651-4e6a-8bfb-168ab2702e7e",
-      "d8d426bb-d10f-44df-94a9-b473e816aa6f"
+      "d8d426bb-d10f-44df-94a9-b473e816aa6f",
+      "9095fd67-990d-4200-ab18-474f54921e9b"
     ]
   }
 }
