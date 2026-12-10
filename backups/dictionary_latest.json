@@ -3595,11 +3595,55 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796913823014.8503,
+      "word": "bested",
+      "definition": "To surpass in skill or achievement.",
+      "partOfSpeech": "verb",
+      "difficulty": "medium",
+      "pronunciation": "/ˈbɛstɪd/",
+      "examples": [],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-10T14:43:43.014Z",
+      "updatedAt": "2026-12-10T14:43:43.014Z",
+      "senses": [
+        {
+          "definition": "To surpass in skill or achievement.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To beat in a contest",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "baseForm": "best",
+      "baseDefinition": "The supreme effort one can make, or has made.",
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-10T14:42:41.881Z",
-    "totalWords": 54,
+    "lastSync": "2026-12-10T14:43:52.638Z",
+    "totalWords": 55,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -3646,7 +3690,8 @@
       "ae66e96a-128d-4ae8-abd7-b5a44193013f",
       "189033e8-4e1e-4aaa-897f-fa0586542471",
       "e49eacc2-d003-4d2f-9dc9-b086a30a6007",
-      "fb2cfc4a-bae2-4a5d-9f26-25d6c6d04418"
+      "fb2cfc4a-bae2-4a5d-9f26-25d6c6d04418",
+      "25dfd2c8-07c2-4f93-b389-9cd26bcdab32"
     ]
   }
 }
