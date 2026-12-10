@@ -4128,11 +4128,115 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796922259181.096,
+      "word": "yearn",
+      "definition": "To long, have a strong desire (for something).",
+      "partOfSpeech": "verb",
+      "difficulty": "medium",
+      "pronunciation": "/jɜːn/",
+      "examples": [
+        "All I yearn for is a simple life.",
+        "1917 August 12, \"A YEARN FOR PEACE; Pan-Germanism Denounced\" Sunday Times (Perth, WA) p.1"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-10T17:04:19.181Z",
+      "updatedAt": "2026-12-10T17:04:19.181Z",
+      "senses": [
+        {
+          "definition": "To long, have a strong desire (for something).",
+          "partOfSpeech": "verb",
+          "examples": [
+            "All I yearn for is a simple life."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To long for something in the past with melancholy, nostalgically.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To have strong feelings of love, sympathy, affection, etc. (toward someone).",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To be pained or distressed; to grieve; to mourn.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To pain; to grieve; to vex.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To curdle, as milk.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Yearning; yen.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "1917 August 12, \"A YEARN FOR PEACE; Pan-Germanism Denounced\" Sunday Times (Perth, WA) p.1"
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-10T16:58:11.144Z",
-    "totalWords": 59,
+    "lastSync": "2026-12-10T17:04:37.582Z",
+    "totalWords": 60,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -4184,7 +4288,8 @@
       "83e79448-514a-443f-8249-d8aa4aea8db9",
       "9078a35b-cd99-484c-9638-0957c3d6a442",
       "dff7bf3b-1b85-4e40-b0b7-3453e05f79d3",
-      "fc9cd0b6-6dc4-4228-89be-5549dd254a31"
+      "fc9cd0b6-6dc4-4228-89be-5549dd254a31",
+      "238e0f5d-050a-4d28-9cfd-0a8d2959105f"
     ]
   }
 }
