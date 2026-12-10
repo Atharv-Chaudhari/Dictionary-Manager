@@ -2736,11 +2736,64 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796899448892.4175,
+      "word": "sanctity",
+      "definition": "Holiness of life or disposition; saintliness",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/ˈsæŋktɪti/",
+      "examples": [],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-10T10:44:08.892Z",
+      "updatedAt": "2026-12-10T10:44:08.892Z",
+      "senses": [
+        {
+          "definition": "Holiness of life or disposition; saintliness",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "The condition of being considered sacred; inviolability",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Something considered sacred.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-10T10:42:47.244Z",
-    "totalWords": 43,
+    "lastSync": "2026-12-10T10:44:19.533Z",
+    "totalWords": 44,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -2776,7 +2829,8 @@
       "d8fe5b65-8ec1-4288-a6e8-324dd94b65dd",
       "4df0fb8e-7152-4316-a9ca-e13974c5f1a9",
       "ee26e0c7-46ad-41ea-9f9b-816aaa6dde5a",
-      "f1be22ee-8651-483d-9540-69fd978ea0b0"
+      "f1be22ee-8651-483d-9540-69fd978ea0b0",
+      "a543534e-b651-4e6a-8bfb-168ab2702e7e"
     ]
   }
 }
