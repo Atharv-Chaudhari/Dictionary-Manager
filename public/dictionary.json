@@ -2570,11 +2570,71 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796897855702.814,
+      "word": "gnaw",
+      "definition": "To bite something persistently, especially something tough.",
+      "partOfSpeech": "verb",
+      "difficulty": "medium",
+      "pronunciation": "/nɔː/",
+      "examples": [
+        "The dog gnawed the bone until it broke in two.",
+        "Her comment gnawed at me all day and I couldn't think about anything else."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-10T10:17:35.702Z",
+      "updatedAt": "2026-12-10T10:17:35.702Z",
+      "senses": [
+        {
+          "definition": "To bite something persistently, especially something tough.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "The dog gnawed the bone until it broke in two."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To produce excessive anxiety or worry.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "Her comment gnawed at me all day and I couldn't think about anything else."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To corrode; to fret away; to waste.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-10T10:16:46.703Z",
-    "totalWords": 40,
+    "lastSync": "2026-12-10T10:17:49.523Z",
+    "totalWords": 41,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -2607,7 +2667,8 @@
       "d29514cb-8e46-44c1-88d7-86e13e4feeb9",
       "be172a03-2141-41b2-a6eb-47b7bd0e9859",
       "afe0e238-211c-49eb-9e7b-7975d93d73fe",
-      "d8fe5b65-8ec1-4288-a6e8-324dd94b65dd"
+      "d8fe5b65-8ec1-4288-a6e8-324dd94b65dd",
+      "4df0fb8e-7152-4316-a9ca-e13974c5f1a9"
     ]
   }
 }
