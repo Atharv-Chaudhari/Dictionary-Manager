@@ -3121,11 +3121,90 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796900588934.828,
+      "word": "frenzy",
+      "definition": "A state of wild activity or panic.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/ˈfɹɛnzi/",
+      "examples": [
+        "She went into a cleaning frenzy to prepare for the unexpected guests."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-10T11:03:08.934Z",
+      "updatedAt": "2026-12-10T11:03:08.934Z",
+      "senses": [
+        {
+          "definition": "A state of wild activity or panic.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "She went into a cleaning frenzy to prepare for the unexpected guests."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A violent agitation of the mind approaching madness; rage.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To render frantic.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To exhibit a frenzy, such as a feeding frenzy.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Mad; frantic.",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-10T10:59:54.605Z",
-    "totalWords": 49,
+    "lastSync": "2026-12-10T11:03:19.618Z",
+    "totalWords": 50,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -3167,7 +3246,8 @@
       "9095fd67-990d-4200-ab18-474f54921e9b",
       "232f20ed-da56-461e-b009-3f8c9985e315",
       "d20e04e7-919a-4d65-8dd6-32b5ba0d171b",
-      "1519cacf-8145-4033-bf30-52fb80c272b2"
+      "1519cacf-8145-4033-bf30-52fb80c272b2",
+      "af0b23d3-7f66-4bda-9ffc-6b8f30303875"
     ]
   }
 }
