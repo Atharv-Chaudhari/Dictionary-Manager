@@ -4309,11 +4309,101 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796970706792.3335,
+      "word": "Affluent",
+      "definition": "Somebody who is wealthy.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/ˈæf.lu.ənt/",
+      "examples": [
+        "They were affluent, but aspired to true wealth."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-11T06:31:46.792Z",
+      "updatedAt": "2026-12-11T06:31:46.793Z",
+      "senses": [
+        {
+          "definition": "Somebody who is wealthy.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A stream or river flowing into a larger river or into a lake; a tributary stream; a tributary.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Abundant; copious; plenteous.",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "(by extension) Abounding in goods or riches; having a moderate level of material wealth.",
+          "partOfSpeech": "adjective",
+          "examples": [
+            "They were affluent, but aspired to true wealth."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Tributary.",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Flowing to; flowing abundantly.",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-11T06:28:07.361Z",
-    "totalWords": 62,
+    "lastSync": "2026-12-11T06:31:59.299Z",
+    "totalWords": 63,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -4368,7 +4458,8 @@
       "fc9cd0b6-6dc4-4228-89be-5549dd254a31",
       "238e0f5d-050a-4d28-9cfd-0a8d2959105f",
       "1dd6a7b4-b124-4e47-96fe-b38ba1dcba83",
-      "838da86a-0140-4003-9b83-ebabc8ad459f"
+      "838da86a-0140-4003-9b83-ebabc8ad459f",
+      "d4ab326d-ae1c-49c0-a030-639368445263"
     ]
   }
 }
