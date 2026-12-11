@@ -4479,11 +4479,64 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796992923564.9568,
+      "word": "defiant",
+      "definition": "One who defies opposition.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/dɪˈfaɪ(j)ənt/",
+      "examples": [],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-11T12:42:03.564Z",
+      "updatedAt": "2026-12-11T12:42:03.564Z",
+      "senses": [
+        {
+          "definition": "One who defies opposition.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Defying.",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Boldly resisting opposition.",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-11T12:41:37.607Z",
-    "totalWords": 65,
+    "lastSync": "2026-12-11T12:42:12.396Z",
+    "totalWords": 66,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -4541,7 +4594,8 @@
       "838da86a-0140-4003-9b83-ebabc8ad459f",
       "d4ab326d-ae1c-49c0-a030-639368445263",
       "71bfda68-89e3-43d5-9623-ae8c795d5ae5",
-      "261c21c9-651c-41d4-96bc-ea920dfc9ed5"
+      "261c21c9-651c-41d4-96bc-ea920dfc9ed5",
+      "f594362a-c9ba-4fa1-8128-7aa0b9d4f541"
     ]
   }
 }
