@@ -4732,11 +4732,42 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796994502549.1335,
+      "word": "obliterate",
+      "definition": "To remove completely, leaving no trace; to wipe out; to destroy.",
+      "partOfSpeech": "verb",
+      "difficulty": "medium",
+      "pronunciation": "/əbˈlɪtəɹeɪt/",
+      "examples": [],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-11T13:08:22.549Z",
+      "updatedAt": "2026-12-11T13:08:22.549Z",
+      "senses": [
+        {
+          "definition": "To remove completely, leaving no trace; to wipe out; to destroy.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-11T12:44:45.390Z",
-    "totalWords": 69,
+    "lastSync": "2026-12-11T13:08:34.147Z",
+    "totalWords": 70,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -4798,7 +4829,8 @@
       "f594362a-c9ba-4fa1-8128-7aa0b9d4f541",
       "0ddfd2ab-9b85-4bf5-a673-9aee64bf8c35",
       "3252ad08-619f-4834-9af9-b2dc148a6a70",
-      "c0469eea-64bf-44de-a1d2-c5a8a581e337"
+      "c0469eea-64bf-44de-a1d2-c5a8a581e337",
+      "6f33cb2d-640c-4986-8342-5a8bf48ae755"
     ]
   }
 }
