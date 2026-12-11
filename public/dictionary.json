@@ -4994,11 +4994,133 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796994860535.0173,
+      "word": "shatter",
+      "definition": "A fragment of anything shattered.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/ˈʃæt.ə(ɹ)/",
+      "examples": [
+        "to break a glass into shatters",
+        "The miners used dynamite to shatter rocks.",
+        "to be shattered in intellect; to have shattered hopes, or a shattered constitution"
+      ],
+      "synonyms": [
+        "shat"
+      ],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-11T13:14:20.535Z",
+      "updatedAt": "2026-12-11T13:14:20.535Z",
+      "senses": [
+        {
+          "definition": "A fragment of anything shattered.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "to break a glass into shatters"
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A (pine) needle.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [
+            "shat"
+          ],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A form of concentrated cannabis.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To violently break something into pieces.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "The miners used dynamite to shatter rocks."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To destroy or disable something.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To smash, or break into tiny pieces.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To dispirit or emotionally defeat",
+          "partOfSpeech": "verb",
+          "examples": [
+            "to be shattered in intellect; to have shattered hopes, or a shattered constitution"
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To scatter about.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-11T13:12:48.868Z",
-    "totalWords": 72,
+    "lastSync": "2026-12-11T13:14:38.360Z",
+    "totalWords": 73,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -5063,7 +5185,8 @@
       "c0469eea-64bf-44de-a1d2-c5a8a581e337",
       "6f33cb2d-640c-4986-8342-5a8bf48ae755",
       "637f0a00-f5e8-4416-a5cf-5ecb18510b1a",
-      "8c3d0b30-7f7d-4afc-9c7c-84a0b23c398b"
+      "8c3d0b30-7f7d-4afc-9c7c-84a0b23c398b",
+      "64247c7a-03c5-44d2-b9ef-c2afc298e4db"
     ]
   }
 }
