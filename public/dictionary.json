@@ -4263,11 +4263,57 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796970471317.872,
+      "word": "Wherewithal",
+      "definition": "The ability and means required to accomplish some task.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/ˈwɛə.wɪ.ðɔːl/",
+      "examples": [
+        "I would like to help your project, but I do not have the wherewithal."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-11T06:27:51.317Z",
+      "updatedAt": "2026-12-11T06:27:51.322Z",
+      "senses": [
+        {
+          "definition": "The ability and means required to accomplish some task.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "I would like to help your project, but I do not have the wherewithal."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "In what way; how.",
+          "partOfSpeech": "adverb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-11T03:11:53.297Z",
-    "totalWords": 61,
+    "lastSync": "2026-12-11T06:28:07.361Z",
+    "totalWords": 62,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -4321,7 +4367,8 @@
       "dff7bf3b-1b85-4e40-b0b7-3453e05f79d3",
       "fc9cd0b6-6dc4-4228-89be-5549dd254a31",
       "238e0f5d-050a-4d28-9cfd-0a8d2959105f",
-      "1dd6a7b4-b124-4e47-96fe-b38ba1dcba83"
+      "1dd6a7b4-b124-4e47-96fe-b38ba1dcba83",
+      "838da86a-0140-4003-9b83-ebabc8ad459f"
     ]
   }
 }
