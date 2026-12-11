@@ -4399,11 +4399,42 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796992743751.9639,
+      "word": "ducal",
+      "definition": "Of or pertaining to a duke, a duchess, or the duchy or dukedom they hold.",
+      "partOfSpeech": "adjective",
+      "difficulty": "medium",
+      "pronunciation": "/djuːkəl/",
+      "examples": [],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-11T12:39:03.751Z",
+      "updatedAt": "2026-12-11T12:39:03.751Z",
+      "senses": [
+        {
+          "definition": "Of or pertaining to a duke, a duchess, or the duchy or dukedom they hold.",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-11T06:31:59.299Z",
-    "totalWords": 63,
+    "lastSync": "2026-12-11T12:39:26.984Z",
+    "totalWords": 64,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -4459,7 +4490,8 @@
       "238e0f5d-050a-4d28-9cfd-0a8d2959105f",
       "1dd6a7b4-b124-4e47-96fe-b38ba1dcba83",
       "838da86a-0140-4003-9b83-ebabc8ad459f",
-      "d4ab326d-ae1c-49c0-a030-639368445263"
+      "d4ab326d-ae1c-49c0-a030-639368445263",
+      "71bfda68-89e3-43d5-9623-ae8c795d5ae5"
     ]
   }
 }
