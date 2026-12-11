@@ -4846,11 +4846,159 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796994756751.362,
+      "word": "stain",
+      "definition": "A discoloured spot or area.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/steɪn/",
+      "examples": [
+        "armour stained with blood",
+        "the stained glass used for church windows"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-11T13:12:36.751Z",
+      "updatedAt": "2026-12-11T13:12:36.751Z",
+      "senses": [
+        {
+          "definition": "A discoloured spot or area.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A blemish on one's character or reputation.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A substance used to soak into a surface and colour it.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A reagent or dye used to stain microscope specimens so as to make some structures visible.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Any of a number of non-standard tinctures used in modern heraldry.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To discolour.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "armour stained with blood"
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To taint or tarnish someone's character or reputation",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To coat a surface with a stain",
+          "partOfSpeech": "verb",
+          "examples": [
+            "the stained glass used for church windows"
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To become stained; to take a stain.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To treat (a microscopic specimen) with a dye, especially one that dyes specific features",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To cause to seem inferior or soiled by comparison.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-11T13:10:36.377Z",
-    "totalWords": 71,
+    "lastSync": "2026-12-11T13:12:48.868Z",
+    "totalWords": 72,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -4914,7 +5062,8 @@
       "3252ad08-619f-4834-9af9-b2dc148a6a70",
       "c0469eea-64bf-44de-a1d2-c5a8a581e337",
       "6f33cb2d-640c-4986-8342-5a8bf48ae755",
-      "637f0a00-f5e8-4416-a5cf-5ecb18510b1a"
+      "637f0a00-f5e8-4416-a5cf-5ecb18510b1a",
+      "8c3d0b30-7f7d-4afc-9c7c-84a0b23c398b"
     ]
   }
 }
