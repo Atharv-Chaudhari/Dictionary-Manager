@@ -4232,11 +4232,42 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796958703554.1016,
+      "word": "self-esteem",
+      "definition": "Confidence in one's own worth; self-respect.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/ˌsɛlf.ə.ˈstiːm/",
+      "examples": [],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-11T03:11:43.554Z",
+      "updatedAt": "2026-12-11T03:11:43.554Z",
+      "senses": [
+        {
+          "definition": "Confidence in one's own worth; self-respect.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-10T17:04:37.582Z",
-    "totalWords": 60,
+    "lastSync": "2026-12-11T03:11:53.297Z",
+    "totalWords": 61,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -4289,7 +4320,8 @@
       "9078a35b-cd99-484c-9638-0957c3d6a442",
       "dff7bf3b-1b85-4e40-b0b7-3453e05f79d3",
       "fc9cd0b6-6dc4-4228-89be-5549dd254a31",
-      "238e0f5d-050a-4d28-9cfd-0a8d2959105f"
+      "238e0f5d-050a-4d28-9cfd-0a8d2959105f",
+      "1dd6a7b4-b124-4e47-96fe-b38ba1dcba83"
     ]
   }
 }
