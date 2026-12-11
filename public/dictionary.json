@@ -4763,11 +4763,94 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1796994625686.1555,
+      "word": "abomination",
+      "definition": "An abominable act; a disgusting vice; a despicable habit.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/əˌbɑm.əˈneɪ.ʃn̩/",
+      "examples": [],
+      "synonyms": [
+        "abhorrence",
+        "aversion",
+        "detestation",
+        "disgust",
+        "loathing",
+        "loathsomeness",
+        "odiousness",
+        "perversion"
+      ],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-11T13:10:25.686Z",
+      "updatedAt": "2026-12-11T13:10:25.686Z",
+      "senses": [
+        {
+          "definition": "An abominable act; a disgusting vice; a despicable habit.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "The feeling of extreme disgust and hatred",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [
+            "abhorrence",
+            "aversion",
+            "detestation",
+            "disgust",
+            "loathing",
+            "loathsomeness",
+            "odiousness"
+          ],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A state that excites detestation or abhorrence; pollution.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "That which is abominable, shamefully vile; an object that excites disgust and hatred; very often with religious undertones.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [
+            "perversion"
+          ],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-11T13:08:34.147Z",
-    "totalWords": 70,
+    "lastSync": "2026-12-11T13:10:36.377Z",
+    "totalWords": 71,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -4830,7 +4913,8 @@
       "0ddfd2ab-9b85-4bf5-a673-9aee64bf8c35",
       "3252ad08-619f-4834-9af9-b2dc148a6a70",
       "c0469eea-64bf-44de-a1d2-c5a8a581e337",
-      "6f33cb2d-640c-4986-8342-5a8bf48ae755"
+      "6f33cb2d-640c-4986-8342-5a8bf48ae755",
+      "637f0a00-f5e8-4416-a5cf-5ecb18510b1a"
     ]
   }
 }
