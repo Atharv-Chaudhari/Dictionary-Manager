@@ -44,6 +44,8 @@ Vercel runs the Node.js functions in `api/`. Cloudflare Workers uses `worker/ind
 
 The browser sends changes to `/api/sync`. The selected host writes each operation as a uniquely named inbox entry on GitHub and notifies GitHub Actions. Actions drains the inbox in timestamp order, merges new entries and distinct senses/examples for the same spelling, and replaces an existing entry when an edit or reference refresh uses its existing ID. It then commits `public/dictionary.json`. A scheduled run catches missed notifications. The browser reads the latest dictionary through the same endpoint, so cross-device sync does not depend on deploying the app again. GitHub Actions and the dictionary remain unchanged when switching between Vercel and Cloudflare.
 
+Before removing a word, the queue processor stores its complete canonical record, including meanings, examples and saved references, in the append-only `backups/deleted-words.json` archive. This GitHub backup is separate from the rolling dictionary snapshots and is not served as part of the website. Repeated processing of the same delete request does not create duplicate archive entries. The sync workflow also refreshes `backups/dictionary_latest.json` and retains the 50 most recent dated snapshots under `backups/YYYY/MM/DD/`; unlike those rolling snapshots, the deleted-word archive is not pruned.
+
 ## GitHub Pages
 
 GitHub Pages can host only the static frontend; it cannot run `/api/sync` or `/api/enrich` or safely hold `GITHUB_TOKEN` and `GEMINI_API_KEY`. It therefore cannot provide this app's anonymous cross-device writes by itself. Pages could host a frontend that calls a separate Vercel or Cloudflare API, but that still requires an external backend and cross-origin configuration.

@@ -312,7 +312,31 @@ function applyOperation(words, operation) {
     return words;
 }
 
-function processQueue(dictionaryPath, queuePath, legacyRequest = null) {
+function readDeletionArchive(archivePath) {
+    if (!fs.existsSync(archivePath)) {
+        return { version: 1, deletedWords: [] };
+    }
+
+    const archive = JSON.parse(fs.readFileSync(archivePath, 'utf8'));
+    if (!archive || !Array.isArray(archive.deletedWords)) {
+        throw new Error('The deleted-word archive must contain a deletedWords array.');
+    }
+    return { ...archive, version: archive.version || 1 };
+}
+
+function writeJsonAtomically(filePath, value) {
+    fs.mkdirSync(path.dirname(filePath), { recursive: true });
+    const temporaryPath = `${filePath}.tmp`;
+    fs.writeFileSync(temporaryPath, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
+    fs.renameSync(temporaryPath, filePath);
+}
+
+function processQueue(
+    dictionaryPath,
+    queuePath,
+    legacyRequest = null,
+    deletionArchivePath = path.join(path.dirname(dictionaryPath), 'deleted-words.json')
+) {
     const files = fs.existsSync(queuePath)
         ? fs.readdirSync(queuePath)
             .filter(name => name.endsWith('.json'))
@@ -343,7 +367,47 @@ function processQueue(dictionaryPath, queuePath, legacyRequest = null) {
     );
 
     let words = mergeExistingWords(dictionary.words);
-    for (const request of requests) words = applyOperation(words, request.operation);
+    let deletionArchive = null;
+    let deletionArchiveChanged = false;
+    const archivedDeletionIds = new Set();
+    for (const request of requests) {
+        const operation = request.operation;
+        if (operation.operation === 'delete') {
+            const wordId = String(operation.wordId);
+            const targetKey = typeof operation.wordText === 'string' && operation.wordText.trim()
+                ? wordKey(operation.wordText)
+                : null;
+            const deletedWords = words.filter(entry =>
+                String(entry.id) === wordId
+                || (targetKey && wordKey(entry.word) === targetKey)
+            );
+
+            if (deletedWords.length) {
+                if (!deletionArchive) {
+                    deletionArchive = readDeletionArchive(deletionArchivePath);
+                    for (const archivedWord of deletionArchive.deletedWords) {
+                        if (typeof archivedWord.deletionId === 'string') {
+                            archivedDeletionIds.add(archivedWord.deletionId);
+                        }
+                    }
+                }
+
+                for (const word of deletedWords) {
+                    const deletionId = `${request.requestId}:${String(word.id)}`;
+                    if (archivedDeletionIds.has(deletionId)) continue;
+                    deletionArchive.deletedWords.push({
+                        deletionId,
+                        requestId: request.requestId,
+                        deletedAt: request.enqueuedAt,
+                        word
+                    });
+                    archivedDeletionIds.add(deletionId);
+                    deletionArchiveChanged = true;
+                }
+            }
+        }
+        words = applyOperation(words, operation);
+    }
 
     const updatedDictionary = {
         ...dictionary,
@@ -368,9 +432,8 @@ function processQueue(dictionaryPath, queuePath, legacyRequest = null) {
         }
     };
 
-    const temporaryPath = `${dictionaryPath}.tmp`;
-    fs.writeFileSync(temporaryPath, `${JSON.stringify(updatedDictionary, null, 2)}\n`, 'utf8');
-    fs.renameSync(temporaryPath, dictionaryPath);
+    if (deletionArchiveChanged) writeJsonAtomically(deletionArchivePath, deletionArchive);
+    writeJsonAtomically(dictionaryPath, updatedDictionary);
     for (const request of requests) {
         if (request.file) fs.unlinkSync(request.file);
     }
@@ -390,7 +453,12 @@ if (require.main === module) {
             };
         }
     }
-    const result = processQueue('public/dictionary.json', 'sync-queue', legacyRequest);
+    const result = processQueue(
+        'public/dictionary.json',
+        'sync-queue',
+        legacyRequest,
+        'backups/deleted-words.json'
+    );
     console.log(`Processed ${result.processed} queued operations; dictionary has ${result.wordCount} words.`);
     if (process.env.GITHUB_OUTPUT) {
         fs.appendFileSync(

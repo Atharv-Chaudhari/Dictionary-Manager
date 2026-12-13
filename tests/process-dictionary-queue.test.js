@@ -291,6 +291,70 @@ test('queue applies operations in timestamp order and removes processed requests
     }
 });
 
+test('deletions archive the complete word once before removing it from the active dictionary', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'dictionary-delete-archive-'));
+    try {
+        const dictionaryPath = path.join(root, 'dictionary.json');
+        const queuePath = path.join(root, 'sync-queue');
+        const archivePath = path.join(root, 'backups', 'deleted-words.json');
+        const word = {
+            id: 42,
+            word: 'serendipity',
+            definition: 'A fortunate discovery.',
+            senses: [{
+                definition: 'A fortunate discovery.',
+                partOfSpeech: 'noun',
+                examples: ['They found the book by serendipity.'],
+                synonyms: ['chance'],
+                antonyms: [],
+                sources: ['Dictionary API'],
+                sourceUrl: ''
+            }],
+            relatedResources: [{
+                type: 'phrase',
+                title: 'Happy accident',
+                description: 'A fortunate and unexpected discovery.',
+                source: 'Wiktionary',
+                sourceUrl: 'https://en.wiktionary.org/wiki/happy_accident'
+            }]
+        };
+        const canonicalWord = mergeExistingWords([word])[0];
+        const request = {
+            requestId: 'delete-serendipity',
+            enqueuedAt: '2026-12-09T10:00:00Z',
+            operation: { operation: 'delete', wordId: word.id, wordText: word.word }
+        };
+        fs.mkdirSync(queuePath);
+        fs.writeFileSync(dictionaryPath, JSON.stringify({ words: [word], metadata: {} }));
+        fs.writeFileSync(
+            path.join(queuePath, `${request.requestId}.json`),
+            JSON.stringify(request)
+        );
+
+        processQueue(dictionaryPath, queuePath, null, archivePath);
+        assert.deepEqual(JSON.parse(fs.readFileSync(dictionaryPath, 'utf8')).words, []);
+        const archive = JSON.parse(fs.readFileSync(archivePath, 'utf8'));
+        assert.equal(archive.version, 1);
+        assert.deepEqual(archive.deletedWords, [{
+            deletionId: 'delete-serendipity:42',
+            requestId: request.requestId,
+            deletedAt: request.enqueuedAt,
+            word: canonicalWord
+        }]);
+
+        const updatedDictionary = JSON.parse(fs.readFileSync(dictionaryPath, 'utf8'));
+        updatedDictionary.words = [word];
+        fs.writeFileSync(dictionaryPath, JSON.stringify(updatedDictionary));
+        processQueue(dictionaryPath, queuePath, request, archivePath);
+
+        const replayedArchive = JSON.parse(fs.readFileSync(archivePath, 'utf8'));
+        assert.equal(replayedArchive.deletedWords.length, 1);
+        assert.deepEqual(JSON.parse(fs.readFileSync(dictionaryPath, 'utf8')).words, []);
+    } finally {
+        fs.rmSync(root, { recursive: true, force: true });
+    }
+});
+
 test('legacy dispatch payload remains processable during deployment transition', () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'dictionary-legacy-'));
     try {
