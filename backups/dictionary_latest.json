@@ -283,7 +283,7 @@
       "pronunciation": "/.../",
       "source": "Dictionary API",
       "synonyms": [],
-      "updatedAt": "2026-12-09T16:32:03.674Z",
+      "updatedAt": "2026-12-13T13:09:18.668Z",
       "word": "feuding",
       "senses": [
         {
@@ -302,6 +302,31 @@
       ],
       "sources": [
         "Dictionary API"
+      ],
+      "relatedResources": [
+        {
+          "type": "film",
+          "title": "Canned Feud",
+          "description": "1951 film by Friz Freleng",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Canned_Feud"
+        },
+        {
+          "type": "film",
+          "title": "Feud (TV series)",
+          "description": "American anthology television series",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Feud_(TV_series)"
+        },
+        {
+          "type": "media",
+          "title": "HatfieldClan.jpg",
+          "description": "The Hatfield Clan of the Hatfield-McCoy-feud.",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:HatfieldClan.jpg",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/HatfieldClan.jpg/960px-HatfieldClan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "license": "Public domain"
+        }
       ]
     },
     {
@@ -316,7 +341,7 @@
       "pronunciation": "/fɹeɪl/",
       "source": "Dictionary API",
       "synonyms": [],
-      "updatedAt": "2026-12-09T16:47:59.907Z",
+      "updatedAt": "2026-12-13T13:09:22.139Z",
       "word": "frail",
       "senses": [
         {
@@ -333,6 +358,26 @@
       ],
       "sources": [
         "Dictionary API"
+      ],
+      "relatedResources": [
+        {
+          "type": "proverb",
+          "title": "English proverbs (alphabetically by proverb)",
+          "description": "List of English proverbs alphabetically ordered",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/English_proverbs_(alphabetically_by_proverb)"
+        },
+        {
+          "type": "media",
+          "title": "Calle Frailes 22, Málaga.jpg",
+          "description": "Frailes 22, Málaga. Modernista.",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Calle_Frailes_22,_M%C3%A1laga.jpg",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Calle_Frailes_22%2C_M%C3%A1laga.jpg/960px-Calle_Frailes_22%2C_M%C3%A1laga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "Tyk",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
       ]
     },
     {
@@ -347,7 +392,7 @@
       "pronunciation": "/ɡleɪd/",
       "source": "Dictionary API",
       "synonyms": [],
-      "updatedAt": "2026-12-09T16:38:11.304Z",
+      "updatedAt": "2026-12-13T13:09:25.811Z",
       "word": "glade",
       "senses": [
         {
@@ -364,6 +409,32 @@
       ],
       "sources": [
         "Dictionary API"
+      ],
+      "relatedResources": [
+        {
+          "type": "film",
+          "title": "The Maze Runner (film)",
+          "description": "2014 film directed by Wes Ball",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/The_Maze_Runner_(film)"
+        },
+        {
+          "type": "film",
+          "title": "Hoppers (film)",
+          "description": "2026 animated film directed by Daniel Chong",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Hoppers_(film)"
+        },
+        {
+          "type": "media",
+          "title": "Glade Creek Grist Mill.jpg",
+          "description": "The Glade Creek Grist Mill, an iconic West Virginia attraction in Babcock State Park, WV, USA. This semi-panorama was assembled from six separate parts, each taken with the same aperture and shutter settings for maximum compatibility. I used Paint Shop Pro 8, my graphic tablet, and my favorite metho",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glade_Creek_Grist_Mill.jpg",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Glade_Creek_Grist_Mill.jpg/960px-Glade_Creek_Grist_Mill.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "Gabor Eszes (UED77)",
+          "license": "CC BY-SA 3.0"
+        }
       ]
     },
     {
@@ -378,7 +449,7 @@
       "pronunciation": "/.../",
       "source": "Dictionary API",
       "synonyms": [],
-      "updatedAt": "2026-12-09T16:49:39.108Z",
+      "updatedAt": "2026-12-13T13:09:28.780Z",
       "word": "lament",
       "senses": [
         {
@@ -395,6 +466,26 @@
       ],
       "sources": [
         "Dictionary API"
+      ],
+      "relatedResources": [
+        {
+          "type": "film",
+          "title": "Hellraiser: Hellworld",
+          "description": "2005 film directed by Rick Bota",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Hellraiser%3A_Hellworld"
+        },
+        {
+          "type": "media",
+          "title": "Lament na Placu Konstytucji w Warszawie - Barbara Wrzesińska, Małgorzata Zawadzka, Katarzyna Maternowska.jpg",
+          "description": "Małgorzata Zawadzka, Barbara Wrzesińska and Katarzyna Maternowska playing \"Complaints on Constitution Square\" in Warsaw on Constituion Square in front of Polonia Theatre.",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lament_na_Placu_Konstytucji_w_Warszawie_-_Barbara_Wrzesi%C5%84ska,_Ma%C5%82gorzata_Zawadzka,_Katarzyna_Maternowska.jpg",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Lament_na_Placu_Konstytucji_w_Warszawie_-_Barbara_Wrzesi%C5%84ska%2C_Ma%C5%82gorzata_Zawadzka%2C_Katarzyna_Maternowska.jpg/960px-Lament_na_Placu_Konstytucji_w_Warszawie_-_Barbara_Wrzesi%C5%84ska%2C_Ma%C5%82gorzata_Zawadzka%2C_Katarzyna_Maternowska.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "Gophi",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
       ]
     },
     {
@@ -5315,7 +5406,7 @@
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-13T13:09:22.783Z",
+    "lastSync": "2026-12-13T13:09:31.772Z",
     "totalWords": 74,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
@@ -5387,7 +5478,11 @@
       "75c3c267-466a-47a8-8b49-60c47d5ceaeb",
       "70ef81b6-9d9d-4cf8-b79d-a849dbb52abc",
       "6304b9ec-c355-4316-8e1b-a56572fd3a3e",
-      "ea449e49-0b25-4920-98ff-a50594d1f7b7"
+      "ea449e49-0b25-4920-98ff-a50594d1f7b7",
+      "6c316fde-b18f-4d36-8dae-422a6b298c70",
+      "fea5a6c6-3796-4649-9ab3-4c217c61f401",
+      "d38ade23-66c1-4546-a0a3-d9c9502f71f7",
+      "13543463-95f0-4e73-8207-8c265c9b9110"
     ]
   }
 }
