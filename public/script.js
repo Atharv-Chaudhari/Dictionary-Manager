@@ -11,6 +11,7 @@ class DictionaryManager {
         this.isSyncing = false;
         this.activeSaves = 0;
         this.pendingConfirmationActive = false;
+        this.isRefreshingAllReferences = false;
         this.lastSaveError = '';
         this.lastSyncTime = null;
         this.pendingOperations = new Map();
@@ -58,6 +59,7 @@ class DictionaryManager {
         
         // Export
         document.getElementById('exportBtn').addEventListener('click', () => this.exportDictionary());
+        document.getElementById('refreshAllReferencesBtn').addEventListener('click', () => this.refreshAllReferences());
         
         // Search
         document.getElementById('searchInput').addEventListener('input', (e) => {
@@ -174,6 +176,9 @@ class DictionaryManager {
         const remoteWord = words.find(word => String(word.id) === String(operation.word.id)
             || word.word.trim().toLocaleLowerCase() === targetKey);
         if (!remoteWord) return false;
+        if (String(remoteWord.id) === String(operation.word.id)) {
+            return !operation.word.updatedAt || remoteWord.updatedAt >= operation.word.updatedAt;
+        }
 
         const remoteSenseKeys = new Set(this.getWordSenses(remoteWord).map(sense =>
             `${sense.partOfSpeech.toLocaleLowerCase()}\u0000${sense.definition.trim().toLocaleLowerCase()}`
@@ -215,6 +220,19 @@ class DictionaryManager {
                     return { ...word, mastered: operation.mastered, updatedAt: operation.updatedAt };
                 });
             } else {
+                const existing = mergedWords.find(word => String(word.id) === String(operation.word.id));
+                if (existing) {
+                    const updatedWord = {
+                        ...operation.word,
+                        createdAt: existing.createdAt || operation.word.createdAt,
+                        mastered: operation.word.mastered === undefined
+                            ? existing.mastered
+                            : operation.word.mastered
+                    };
+                    mergedWords = mergedWords.filter(word => String(word.id) !== String(operation.word.id));
+                    mergedWords = this.mergeWordEntries([...mergedWords, updatedWord]);
+                    continue;
+                }
                 mergedWords = this.mergeWordEntries([...mergedWords, operation.word]);
             }
         }
@@ -373,7 +391,7 @@ class DictionaryManager {
         return response.json();
     }
 
-    async saveRemoteOperation(operation, successMessage) {
+    async saveRemoteOperation(operation, successMessage, options = {}) {
         this.activeSaves++;
         this.lastSaveError = '';
         this.updateSyncStatus('syncing');
@@ -387,23 +405,27 @@ class DictionaryManager {
                 acceptedAt: Date.now(),
                 errorMessage: ''
             });
-            this.words = this.applyPendingOperations(this.words);
-            this.updateStats();
-            this.renderWordList();
+            if (!options.deferRender) {
+                this.words = this.applyPendingOperations(this.words);
+                this.updateStats();
+                this.renderWordList();
+            }
             this.updateSyncStatusFromState();
-            this.showToast(
-                receipt.workerNotified === false
-                    ? `${successMessage}. It is saved in the durable queue; the scheduled worker will pick it up.`
-                    : successMessage,
-                'info'
-            );
+            if (!options.quiet) {
+                this.showToast(
+                    receipt.workerNotified === false
+                        ? `${successMessage}. It is saved in the durable queue; the scheduled worker will pick it up.`
+                        : successMessage,
+                    'info'
+                );
+            }
             this.startPendingConfirmation();
             return true;
         } catch (error) {
             console.error('Remote save failed:', error);
             this.lastSaveError = error.message;
             this.updateSyncStatus('error', error.message);
-            this.showToast(error.message, 'error');
+            if (!options.quiet) this.showToast(error.message, 'error');
             return false;
         } finally {
             this.activeSaves--;
@@ -1167,6 +1189,14 @@ class DictionaryManager {
         const modal = document.getElementById('wordModal');
         const modalBody = document.getElementById('wordModalBody');
         const escape = (value) => this.escapeHtml(value);
+        const isEditing = data && data.id !== undefined;
+        const editableSense = isEditing ? this.getWordSenses(data)[0] : data;
+        const standardPartsOfSpeech = ['noun', 'verb', 'adjective', 'adverb'];
+        const customPartOfSpeech = editableSense?.partOfSpeech
+            && !standardPartsOfSpeech.includes(editableSense.partOfSpeech.toLocaleLowerCase())
+            ? `<option value="${escape(editableSense.partOfSpeech)}" selected>${escape(editableSense.partOfSpeech)}</option>`
+            : '';
+        document.getElementById('wordModalHeadingText').textContent = isEditing ? 'Edit word' : 'Add a word';
         
         modalBody.innerHTML = `
             <form id="wordForm" style="display: grid; gap: 24px;">
@@ -1176,7 +1206,7 @@ class DictionaryManager {
                             <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-2);">
                                 <i class="fas fa-font"></i> Word *
                             </label>
-                            <input type="text" id="formWord" value="${escape(word)}" required
+                            <input type="text" id="formWord" value="${escape(word)}" maxlength="200" required
                                    style="width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-2); color: var(--text-1);">
                         </div>
                         
@@ -1184,8 +1214,8 @@ class DictionaryManager {
                             <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-2);">
                                 <i class="fas fa-book"></i> Definition *
                             </label>
-                            <textarea id="formDefinition" rows="4" required 
-                                      style="width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-2); color: var(--text-1);">${escape(data?.definition || '')}</textarea>
+                            <textarea id="formDefinition" rows="4" maxlength="10000" required
+                                      style="width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-2); color: var(--text-1);">${escape(editableSense?.definition || data?.definition || '')}</textarea>
                         </div>
                         
                         <div style="margin-bottom: 20px;">
@@ -1193,7 +1223,7 @@ class DictionaryManager {
                                 <i class="fas fa-comment"></i> Examples (one per line)
                             </label>
                             <textarea id="formExamples" rows="3"
-                                      style="width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-2); color: var(--text-1);">${escape(data?.examples?.join('\n') || '')}</textarea>
+                                      style="width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-2); color: var(--text-1);">${escape((editableSense?.examples || data?.examples || []).join('\n'))}</textarea>
                         </div>
                     </div>
                     
@@ -1204,10 +1234,11 @@ class DictionaryManager {
                             </label>
                             <select id="formPartOfSpeech" 
                                     style="width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-2); color: var(--text-1);">
-                                <option value="noun" ${(data?.partOfSpeech === 'noun' || !data) ? 'selected' : ''}>Noun</option>
-                                <option value="verb" ${data?.partOfSpeech === 'verb' ? 'selected' : ''}>Verb</option>
-                                <option value="adjective" ${data?.partOfSpeech === 'adjective' ? 'selected' : ''}>Adjective</option>
-                                <option value="adverb" ${data?.partOfSpeech === 'adverb' ? 'selected' : ''}>Adverb</option>
+                                ${customPartOfSpeech}
+                                <option value="noun" ${(editableSense?.partOfSpeech?.toLocaleLowerCase() === 'noun' || !editableSense) ? 'selected' : ''}>Noun</option>
+                                <option value="verb" ${editableSense?.partOfSpeech?.toLocaleLowerCase() === 'verb' ? 'selected' : ''}>Verb</option>
+                                <option value="adjective" ${editableSense?.partOfSpeech?.toLocaleLowerCase() === 'adjective' ? 'selected' : ''}>Adjective</option>
+                                <option value="adverb" ${editableSense?.partOfSpeech?.toLocaleLowerCase() === 'adverb' ? 'selected' : ''}>Adverb</option>
                             </select>
                         </div>
                         
@@ -1215,7 +1246,7 @@ class DictionaryManager {
                             <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-2);">
                                 <i class="fas fa-sync-alt"></i> Synonyms (comma separated)
                             </label>
-                            <input type="text" id="formSynonyms" value="${escape(data?.synonyms?.join(', ') || '')}"
+                            <input type="text" id="formSynonyms" value="${escape((editableSense?.synonyms || data?.synonyms || []).join(', '))}"
                                    style="width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-2); color: var(--text-1);">
                         </div>
                         
@@ -1223,7 +1254,7 @@ class DictionaryManager {
                             <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-2);">
                                 <i class="fas fa-random"></i> Antonyms (comma separated)
                             </label>
-                            <input type="text" id="formAntonyms" value="${escape(data?.antonyms?.join(', ') || '')}"
+                            <input type="text" id="formAntonyms" value="${escape((editableSense?.antonyms || data?.antonyms || []).join(', '))}"
                                    style="width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-2); color: var(--text-1);">
                         </div>
                         
@@ -1231,7 +1262,7 @@ class DictionaryManager {
                             <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-2);">
                                 <i class="fas fa-volume-up"></i> Pronunciation
                             </label>
-                            <input type="text" id="formPronunciation" value="${escape(data?.pronunciation || '')}"
+                            <input type="text" id="formPronunciation" value="${escape(data?.pronunciation || '')}" maxlength="200"
                                    style="width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-2); color: var(--text-1);">
                         </div>
                     </div>
@@ -1242,7 +1273,7 @@ class DictionaryManager {
                         Cancel
                     </button>
                     <button type="submit" class="btn btn-primary" style="flex: 1;">
-                        <i class="fas fa-save"></i> Save Word
+                        <i class="fas fa-save"></i> ${isEditing ? 'Update Word' : 'Save Word'}
                     </button>
                 </div>
             </form>
@@ -1259,24 +1290,54 @@ class DictionaryManager {
     }
     
     async saveWordFromForm() {
+        const editingWord = this.editingWordData && this.editingWordData.id !== undefined
+            ? this.editingWordData
+            : null;
+        const wordText = document.getElementById('formWord').value.trim();
         const definition = document.getElementById('formDefinition').value.trim();
-        const examples = document.getElementById('formExamples').value.split('\n').filter(e => e.trim()).slice(0, 20);
+        const examples = document.getElementById('formExamples').value.split('\n')
+            .map(example => example.trim())
+            .filter(Boolean)
+            .slice(0, 20);
         const partOfSpeech = document.getElementById('formPartOfSpeech').value;
-        const inheritedSenses = this.editingWordData?.senses || [];
+        const pronunciation = document.getElementById('formPronunciation').value.trim();
+        const synonyms = document.getElementById('formSynonyms').value.split(',').map(s => s.trim()).filter(s => s).slice(0, 20);
+        const antonyms = document.getElementById('formAntonyms').value.split(',').map(a => a.trim()).filter(a => a).slice(0, 20);
+        if (!wordText || wordText.length > 200
+            || !definition || definition.length > 10000
+            || partOfSpeech.length > 80
+            || pronunciation.length > 200
+            || examples.some(example => example.length > 1000)
+            || synonyms.some(value => value.length > 100)
+            || antonyms.some(value => value.length > 100)) {
+            this.showToast('Check the word details; one or more fields are empty or exceed the allowed length.', 'error');
+            return null;
+        }
+        const inheritedSenses = editingWord ? this.getWordSenses(editingWord) : (this.editingWordData?.senses || []);
         const ai = this.editingWordData?.ai;
         const learningAids = this.getLearningAids(
             this.editingWordData?.learningAids || ai
         );
+        const editedSenses = editingWord && inheritedSenses.length
+            ? [{
+                ...inheritedSenses[0],
+                definition,
+                partOfSpeech,
+                examples,
+                synonyms,
+                antonyms
+            }, ...inheritedSenses.slice(1)]
+            : null;
         const wordData = {
-            word: document.getElementById('formWord').value.trim(),
+            word: wordText,
             definition,
             partOfSpeech,
-            pronunciation: document.getElementById('formPronunciation').value.trim(),
+            pronunciation,
             examples,
-            synonyms: document.getElementById('formSynonyms').value.split(',').map(s => s.trim()).filter(s => s).slice(0, 20),
-            antonyms: document.getElementById('formAntonyms').value.split(',').map(a => a.trim()).filter(a => a).slice(0, 20),
-            source: 'Manual Entry',
-            senses: this.mergeSenseRecords([
+            synonyms,
+            antonyms,
+            source: editingWord ? (editingWord.source || 'Dictionary Manager') : 'Manual Entry',
+            senses: editedSenses || this.mergeSenseRecords([
                 ...inheritedSenses,
                 {
                     definition,
@@ -1300,16 +1361,23 @@ class DictionaryManager {
             baseForm: ai?.baseForm || this.editingWordData?.baseForm || '',
             baseDefinition: ai?.baseDefinition || this.editingWordData?.baseDefinition || '',
             relatedResources: this.editingWordData?.relatedResources,
-            learningAids: learningAids || undefined
+            learningAids: learningAids || undefined,
+            ...(editingWord ? {
+                id: editingWord.id,
+                mastered: editingWord.mastered === true,
+                createdAt: editingWord.createdAt
+            } : {})
         };
         
         const submitButton = document.querySelector('#wordForm button[type="submit"]');
         const submitMarkup = submitButton.innerHTML;
         submitButton.disabled = true;
-        submitButton.textContent = 'Saving word…';
+        submitButton.textContent = editingWord ? 'Updating word…' : 'Saving word…';
         let savedWord;
         try {
-            savedWord = await this.addWord(wordData);
+            savedWord = editingWord
+                ? await this.updateWord(editingWord.id, wordData)
+                : await this.addWord(wordData);
         } finally {
             if (!savedWord) {
                 submitButton.disabled = false;
@@ -1318,6 +1386,7 @@ class DictionaryManager {
         }
         if (savedWord) {
             document.getElementById('wordModal').classList.remove('active');
+            if (editingWord) this.viewWord(savedWord.id);
         }
     }
     
@@ -1386,6 +1455,172 @@ class DictionaryManager {
         this.showToast(`"${newWord.word}" queued${detail}.`, notices.length ? 'info' : 'success');
         return newWord;
     }
+
+    async updateWord(wordId, wordData) {
+        const existing = this.words.find(word => String(word.id) === String(wordId));
+        if (!existing) {
+            this.showToast('This word is no longer in the dictionary. Sync and try again.', 'error');
+            return null;
+        }
+
+        const updatedText = wordData.word.trim();
+        const duplicate = this.words.find(word =>
+            String(word.id) !== String(wordId)
+            && word.word.trim().toLocaleLowerCase() === updatedText.toLocaleLowerCase()
+        );
+        if (duplicate) {
+            this.showToast(`"${updatedText}" already exists. Edit that entry instead.`, 'error');
+            return null;
+        }
+
+        const updatedWord = {
+            ...existing,
+            ...wordData,
+            id: existing.id,
+            createdAt: existing.createdAt,
+            mastered: existing.mastered === true,
+            updatedAt: new Date().toISOString()
+        };
+        const saved = await this.saveRemoteOperation(
+            { operation: 'upsert', word: updatedWord },
+            `Changes to "${updatedWord.word}" sent to GitHub Actions`
+        );
+        return saved ? updatedWord : null;
+    }
+
+    async refreshWordReferences(wordId, options = {}) {
+        const word = this.words.find(item => String(item.id) === String(wordId));
+        if (!word) return { saved: false, errors: 0, reason: 'missing-word' };
+
+        const lookup = await this.fetchRelatedResources(word.word, word.baseForm);
+        if (lookup.errors.length === 3) {
+            return { saved: false, errors: lookup.errors.length, reason: 'sources-unavailable' };
+        }
+
+        const relatedResources = lookup.errors.length
+            ? this.mergeRelatedResources(lookup.items, word.relatedResources || [])
+            : lookup.items;
+        const updatedWord = {
+            ...word,
+            relatedResources,
+            updatedAt: new Date().toISOString()
+        };
+        const saved = await this.saveRemoteOperation(
+            { operation: 'upsert', word: updatedWord },
+            `Updated references for "${word.word}" queued for GitHub`,
+            {
+                quiet: options.quiet === true,
+                deferRender: options.deferRender === true
+            }
+        );
+        return { saved, errors: lookup.errors.length, reason: saved ? '' : 'save-failed' };
+    }
+
+    async refreshAllReferences() {
+        if (this.isRefreshingAllReferences || !this.words.length) return;
+        const words = [...this.words];
+        if (!confirm(`Refresh references for all ${words.length} words? Each word will be checked against public dictionary and reference sources, and successful updates will be queued to GitHub.`)) {
+            return;
+        }
+
+        const button = document.getElementById('refreshAllReferencesBtn');
+        const originalMarkup = button.innerHTML;
+        const originalLabel = button.getAttribute('aria-label');
+        this.isRefreshingAllReferences = true;
+        button.disabled = true;
+        let queued = 0;
+        let failed = 0;
+        let sourceErrors = 0;
+        let firstError = '';
+
+        try {
+            for (let index = 0; index < words.length; index++) {
+                button.innerHTML = `<i class="fas fa-sync-alt fa-spin" aria-hidden="true"></i> ${index + 1}/${words.length}`;
+                button.setAttribute('aria-label', `Refreshing references for ${words[index].word}, ${index + 1} of ${words.length}`);
+                try {
+                    const result = await this.refreshWordReferences(words[index].id, {
+                        quiet: true,
+                        deferRender: true
+                    });
+                    sourceErrors += result.errors;
+                    if (result.saved) {
+                        queued++;
+                    } else {
+                        failed++;
+                        firstError = firstError || (
+                            result.reason === 'sources-unavailable'
+                                ? 'All reference sources were unavailable for at least one word.'
+                                : this.lastSaveError || 'A word update could not be queued.'
+                        );
+                    }
+                } catch (error) {
+                    failed++;
+                    firstError = firstError || error.message;
+                    console.error(`Reference refresh failed for "${words[index].word}":`, error);
+                }
+            }
+        } finally {
+            this.isRefreshingAllReferences = false;
+            button.disabled = this.words.length === 0;
+            button.innerHTML = originalMarkup;
+            if (originalLabel) button.setAttribute('aria-label', originalLabel);
+            else button.removeAttribute('aria-label');
+            this.words = this.applyPendingOperations(this.words);
+            this.updateStats();
+            this.renderWordList();
+            if (document.getElementById('wordModal').classList.contains('active')
+                && this.currentWordId !== undefined) {
+                this.viewWord(this.currentWordId);
+            }
+        }
+
+        const summary = `${queued} of ${words.length} word updates queued${failed ? `; ${failed} failed (${firstError})` : ''}${sourceErrors ? `; ${sourceErrors} source lookups failed` : ''}.`;
+        this.showToast(summary, failed || sourceErrors ? 'info' : 'success');
+    }
+
+    speakWord(wordId) {
+        const word = this.words.find(item => String(item.id) === String(wordId));
+        if (word) this.speakText(word.word, `Pronouncing "${word.word}"`);
+    }
+
+    speakDetails(wordId) {
+        const word = this.words.find(item => String(item.id) === String(wordId));
+        if (!word) return;
+        const details = this.getWordSenses(word).map((sense, index) => {
+            const example = sense.examples[0] ? ` Example: ${sense.examples[0]}` : '';
+            return `Meaning ${index + 1}: ${sense.definition}.${example}`;
+        }).join(' ');
+        this.speakText(`${word.word}. ${details}`, `Reading details for "${word.word}"`);
+    }
+
+    speakText(text, description) {
+        const speech = window.speechSynthesis;
+        const Utterance = window.SpeechSynthesisUtterance;
+        if (!speech || typeof Utterance !== 'function') {
+            this.showToast('Speech playback is not supported in this browser.', 'error');
+            return;
+        }
+        try {
+            speech.cancel();
+            const utterance = new Utterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.9;
+            const englishVoice = typeof speech.getVoices === 'function'
+                ? speech.getVoices().find(voice => voice.lang.toLocaleLowerCase().startsWith('en'))
+                : null;
+            if (englishVoice) utterance.voice = englishVoice;
+            utterance.onerror = event => {
+                if (event.error !== 'canceled' && event.error !== 'interrupted') {
+                    this.showToast(`Could not play speech: ${event.error || 'speech playback failed'}`, 'error');
+                }
+            };
+            speech.speak(utterance);
+            this.showToast(description, 'info');
+        } catch (error) {
+            console.error('Speech playback failed:', error);
+            this.showToast(error.message || 'Speech playback failed.', 'error');
+        }
+    }
     
     async deleteWord(wordId) {
         const word = this.words.find(w => w.id === wordId);
@@ -1405,6 +1640,8 @@ class DictionaryManager {
         if (!word) return;
         const escape = (value) => this.escapeHtml(value);
         const senses = this.getWordSenses(word);
+        this.currentWordId = word.id;
+        document.getElementById('wordModalHeadingText').textContent = 'Word Details';
         const modal = document.getElementById('wordModal');
         const modalBody = document.getElementById('wordModalBody');
         
@@ -1485,6 +1722,20 @@ class DictionaryManager {
                 </div>
                 
                 <div class="word-sidebar">
+                    <div class="word-utility-actions">
+                        <button class="btn btn-outline" id="speakViewedWord" type="button">
+                            <i class="fas fa-volume-up" aria-hidden="true"></i> Pronounce word
+                        </button>
+                        <button class="btn btn-outline" id="speakViewedDetails" type="button">
+                            <i class="fas fa-headphones" aria-hidden="true"></i> Read details aloud
+                        </button>
+                        <button class="btn btn-outline" id="editViewedWord" type="button">
+                            <i class="fas fa-edit" aria-hidden="true"></i> Edit word
+                        </button>
+                        <button class="btn btn-outline" id="refreshViewedReferences" type="button">
+                            <i class="fas fa-sync-alt" aria-hidden="true"></i> Refresh references
+                        </button>
+                    </div>
                     ${word.pronunciation ? `
                     <div>
                         <h3 style="font-size: 16px; margin-bottom: 12px; color: var(--text-2);">
@@ -1503,6 +1754,40 @@ class DictionaryManager {
             </div>
         `;
         
+        document.getElementById('speakViewedWord').addEventListener('click', () => this.speakWord(word.id));
+        document.getElementById('speakViewedDetails').addEventListener('click', () => this.speakDetails(word.id));
+        document.getElementById('editViewedWord').addEventListener('click', () => this.showAddWordModal(word.word, word));
+        document.getElementById('refreshViewedReferences').addEventListener('click', async event => {
+            const button = event.currentTarget;
+            const originalMarkup = button.innerHTML;
+            button.disabled = true;
+            button.innerHTML = '<i class="fas fa-sync-alt fa-spin" aria-hidden="true"></i> Refreshing…';
+            try {
+                const result = await this.refreshWordReferences(word.id, { quiet: true });
+                if (!result.saved) {
+                    this.showToast(
+                        result.reason === 'sources-unavailable'
+                            ? 'All reference sources were unavailable; the saved references were left unchanged.'
+                            : this.lastSaveError || 'References could not be refreshed.',
+                        'error'
+                    );
+                    return;
+                }
+                this.showToast(
+                    `Reference refresh for "${word.word}" was queued for GitHub${result.errors ? `; ${result.errors} sources were unavailable` : ''}.`,
+                    result.errors ? 'info' : 'success'
+                );
+                this.viewWord(word.id);
+            } catch (error) {
+                console.error('Reference refresh failed:', error);
+                this.showToast(error.message || 'References could not be refreshed.', 'error');
+            } finally {
+                if (button.isConnected) {
+                    button.disabled = false;
+                    button.innerHTML = originalMarkup;
+                }
+            }
+        });
         document.getElementById('deleteViewedWord').addEventListener('click', () => this.deleteWord(word.id));
         modal.classList.add('active');
     }
@@ -1633,6 +1918,8 @@ class DictionaryManager {
         document.getElementById('totalRelations').textContent = relations.size;
 
         const select = document.getElementById('partOfSpeechFilter');
+        document.getElementById('refreshAllReferencesBtn').disabled =
+            this.words.length === 0 || this.isRefreshingAllReferences;
         const selected = this.currentPartOfSpeech;
         const parts = [...new Set(this.words.flatMap(word =>
             this.getWordSenses(word).map(sense => (sense.partOfSpeech || word.partOfSpeech || '').trim())

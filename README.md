@@ -14,6 +14,9 @@ A shared JavaScript dictionary with a host-neutral API path and a durable GitHub
 - ✅ Paginated word list for larger dictionaries
 - ✅ Sense-specific meanings, examples, synonyms and antonyms
 - ✅ Automatic phrase, film/TV and open-license image references when looking up a word
+- ✅ Edit saved words and queue changes to the shared GitHub dictionary
+- ✅ Browser speech for a word or its meanings and examples
+- ✅ Refresh references for one word or the whole dictionary
 - ✅ Vercel or Cloudflare Workers hosting with server-side GitHub writes
 
 ## Choose a host
@@ -39,7 +42,7 @@ Vercel runs the Node.js functions in `api/`. Cloudflare Workers uses `worker/ind
 
 ## Sync flow
 
-The browser sends changes to `/api/sync`. The selected host writes each operation as a uniquely named inbox entry on GitHub and notifies GitHub Actions. Actions drains the inbox in timestamp order, merges distinct senses/examples for the same spelling, and commits `public/dictionary.json`. A scheduled run catches missed notifications. The browser reads the latest dictionary through the same endpoint, so cross-device sync does not depend on deploying the app again. GitHub Actions and the dictionary remain unchanged when switching between Vercel and Cloudflare.
+The browser sends changes to `/api/sync`. The selected host writes each operation as a uniquely named inbox entry on GitHub and notifies GitHub Actions. Actions drains the inbox in timestamp order, merges new entries and distinct senses/examples for the same spelling, and replaces an existing entry when an edit or reference refresh uses its existing ID. It then commits `public/dictionary.json`. A scheduled run catches missed notifications. The browser reads the latest dictionary through the same endpoint, so cross-device sync does not depend on deploying the app again. GitHub Actions and the dictionary remain unchanged when switching between Vercel and Cloudflare.
 
 ## GitHub Pages
 
@@ -48,6 +51,8 @@ GitHub Pages can host only the static frontend; it cannot run `/api/sync` or `/a
 ## Word lookup
 
 Lookup combines up to 15 definitions/examples from the free Dictionary API and Wiktionary. It also checks likely inflected-word base forms (for example, `feuding` → `feud`). When a word is explored or added manually, the browser checks Wiktionary for related phrase definitions, Wikiquote for proverb collections and film/TV page summaries, and Wikimedia Commons for a matching image with a recognized Creative Commons or verified public-domain license. The result cards show their source and image license/credit; those references are saved with the word through the same durable queue. No external API key is required for these lookups. The app does not scrape search engines or embed movie dialogue, clips, or GIFs; only explicitly licensed still-image previews are displayed. When `GEMINI_API_KEY` is configured, `/api/enrich` adds a learner-friendly explanation, possible lemma, generated examples, an original scene-style memory hook, and an original ad line. These creative aids are labeled as AI-generated and are not presented as dialogue or copy from existing works.
+
+Open a saved word to edit its details, pronounce it, or read its definitions and first examples aloud using the browser's built-in speech synthesis. Speech stays in the browser and is not saved. Use **Refresh references** on a word or **Refresh all references** in the library toolbar to re-query the public sources. Bulk refresh runs one word at a time; successful results are queued and committed to `public/dictionary.json`. If every source fails for a word, its saved references are left untouched.
 
 ## Development
 

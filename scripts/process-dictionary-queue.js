@@ -195,6 +195,40 @@ function mergeEntry(existing, incoming) {
     return refreshEntryFields(merged);
 }
 
+function replaceEntry(existing, incoming, submitted) {
+    const replacement = {
+        ...existing,
+        ...incoming,
+        id: existing.id,
+        createdAt: existing.createdAt || incoming.createdAt,
+        mastered: typeof submitted.mastered === 'boolean' ? incoming.mastered : existing.mastered
+    };
+    if (!Array.isArray(submitted.senses) && Array.isArray(existing.senses)) {
+        const oldPrimary = existing.senses[0];
+        const newPrimary = incoming.senses[0];
+        if (oldPrimary && newPrimary) {
+            replacement.senses = [{
+                ...oldPrimary,
+                ...newPrimary,
+                examples: Array.isArray(submitted.examples) ? newPrimary.examples : oldPrimary.examples,
+                synonyms: Array.isArray(submitted.synonyms) ? newPrimary.synonyms : oldPrimary.synonyms,
+                antonyms: Array.isArray(submitted.antonyms) ? newPrimary.antonyms : oldPrimary.antonyms,
+                sources: submitted.source ? [submitted.source] : oldPrimary.sources,
+                sourceUrl: submitted.sourceUrl || oldPrimary.sourceUrl
+            }, ...existing.senses.slice(1)];
+        } else {
+            replacement.senses = existing.senses;
+        }
+    }
+    if (!Array.isArray(submitted.relatedResources) && Array.isArray(existing.relatedResources)) {
+        replacement.relatedResources = existing.relatedResources;
+    }
+    if (submitted.learningAids === undefined && existing.learningAids) {
+        replacement.learningAids = existing.learningAids;
+    }
+    return refreshEntryFields(replacement);
+}
+
 function mergeExistingWords(words) {
     const merged = [];
     const positions = new Map();
@@ -248,6 +282,27 @@ function applyOperation(words, operation) {
 
     const incoming = normalizeEntry(operation.word);
     const key = wordKey(incoming.word);
+    const existingIdIndex = words.findIndex(entry => String(entry.id) === String(incoming.id));
+    if (existingIdIndex >= 0) {
+        const existing = words[existingIdIndex];
+        const replacement = replaceEntry(existing, incoming, operation.word);
+        const duplicateIndex = words.findIndex((entry, index) =>
+            index !== existingIdIndex && wordKey(entry.word) === key
+        );
+        if (duplicateIndex >= 0) {
+            const duplicate = words[duplicateIndex];
+            words[duplicateIndex] = mergeEntry(duplicate, {
+                ...replacement,
+                id: duplicate.id,
+                createdAt: duplicate.createdAt || replacement.createdAt
+            });
+            words.splice(existingIdIndex, 1);
+        } else {
+            words[existingIdIndex] = replacement;
+        }
+        return words;
+    }
+
     const existingIndex = words.findIndex(entry => wordKey(entry.word) === key);
     if (existingIndex < 0) {
         words.push(incoming);

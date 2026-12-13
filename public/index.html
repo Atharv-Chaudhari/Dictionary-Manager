@@ -731,6 +731,15 @@
             gap: 24px;
         }
 
+        .word-utility-actions {
+            display: grid;
+            gap: 8px;
+        }
+
+        .word-utility-actions .btn {
+            justify-content: center;
+        }
+
         .examples-list {
             display: flex;
             flex-direction: column;
@@ -1005,8 +1014,11 @@
 
         .hero-actions {
             display: flex;
+            flex-wrap: wrap;
             gap: 10px;
             flex-shrink: 0;
+            justify-content: flex-end;
+            max-width: 470px;
         }
 
         .library-summary {
@@ -1634,6 +1646,13 @@
 
             .hero-actions {
                 width: 100%;
+                max-width: none;
+                justify-content: flex-start;
+            }
+
+            .hero-actions .btn {
+                flex: 1 1 135px;
+                justify-content: center;
             }
 
             .library-summary {
@@ -1726,6 +1745,9 @@
                     <div class="hero-actions">
                         <button class="btn btn-primary" id="addWordBtn">
                             <i class="fas fa-plus"></i> Add a word
+                        </button>
+                        <button class="btn btn-outline" id="refreshAllReferencesBtn" type="button" aria-live="polite" disabled>
+                            <i class="fas fa-sync-alt" aria-hidden="true"></i> Refresh all references
                         </button>
                         <button class="btn btn-outline" id="exportBtn">
                             <i class="fas fa-download"></i> Export
@@ -1823,7 +1845,7 @@
     <div class="modal" id="wordModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2><i class="fas fa-book"></i> Word Details</h2>
+                <h2><i class="fas fa-book"></i> <span id="wordModalHeadingText">Word Details</span></h2>
                 <button class="modal-close">&times;</button>
             </div>
             <div class="modal-body" id="wordModalBody">

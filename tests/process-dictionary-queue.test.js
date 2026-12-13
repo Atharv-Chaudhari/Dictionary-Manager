@@ -142,6 +142,86 @@ test('new learning aids replace stale aids when same-spelling entries merge', ()
     });
 });
 
+test('upsert with the same id replaces edited senses and references', () => {
+    let words = mergeExistingWords([{
+        id: 15,
+        word: 'feud',
+        definition: 'An old definition.',
+        partOfSpeech: 'noun',
+        mastered: true,
+        createdAt: '2026-01-01T00:00:00.000Z',
+        updatedAt: '2026-01-02T00:00:00.000Z',
+        relatedResources: [{
+            type: 'phrase',
+            title: 'Old phrase',
+            description: 'Old reference.',
+            source: 'Wiktionary',
+            sourceUrl: 'https://en.wiktionary.org/wiki/old_phrase'
+        }],
+        learningAids: { memoryHook: 'Keep this aid.' }
+    }]);
+
+    words = applyOperation(words, {
+        operation: 'upsert',
+        word: {
+            id: 15,
+            word: 'feud',
+            definition: 'A new definition.',
+            partOfSpeech: 'noun',
+            mastered: true,
+            createdAt: '2026-02-01T00:00:00.000Z',
+            updatedAt: '2026-02-02T00:00:00.000Z',
+            senses: [{
+                definition: 'A new definition.',
+                partOfSpeech: 'noun',
+                examples: ['They resolved the feud.'],
+                synonyms: [],
+                antonyms: [],
+                sources: ['Manual Entry'],
+                sourceUrl: ''
+            }],
+            relatedResources: [{
+                type: 'film',
+                title: 'New reference',
+                description: 'New source.',
+                source: 'Wikiquote',
+                sourceUrl: 'https://en.wikiquote.org/wiki/New_reference'
+            }]
+        }
+    });
+
+    assert.equal(words.length, 1);
+    assert.equal(words[0].definition, 'A new definition.');
+    assert.deepEqual(words[0].senses.map(sense => sense.definition), ['A new definition.']);
+    assert.deepEqual(words[0].relatedResources.map(resource => resource.title), ['New reference']);
+    assert.equal(words[0].learningAids.memoryHook, 'Keep this aid.');
+    assert.equal(words[0].createdAt, '2026-01-01T00:00:00.000Z');
+    assert.equal(words[0].mastered, true);
+});
+
+test('renaming an updated entry into an existing spelling merges without duplicates', () => {
+    let words = mergeExistingWords([
+        { id: 16, word: 'oldname', definition: 'Original meaning.' },
+        { id: 17, word: 'newname', definition: 'Existing meaning.' }
+    ]);
+
+    words = applyOperation(words, {
+        operation: 'upsert',
+        word: {
+            id: 16,
+            word: 'newname',
+            definition: 'Renamed entry meaning.'
+        }
+    });
+
+    assert.equal(words.length, 1);
+    assert.equal(words[0].word, 'newname');
+    assert.deepEqual(words[0].senses.map(sense => sense.definition), [
+        'Existing meaning.',
+        'Renamed entry meaning.'
+    ]);
+});
+
 test('mastered updates do not replace merged senses', () => {
     let words = mergeExistingWords([{
         id: 1,
