@@ -44,7 +44,7 @@ jobs:
           mkdir -p "$BACKUP_DIR"
           cp public/dictionary.json "${BACKUP_DIR}/dictionary_${TIMESTAMP}.json"
           cp public/dictionary.json backups/dictionary_latest.json
-          ls -1 backups/*/*/*.json 2>/dev/null | sort | head -n -50 | xargs -r rm -f
+          ls -1 backups/*/*/*/*.json 2>/dev/null | sort | head -n -50 | xargs -r rm -f
 
       - name: Commit and push changes
         if: steps.process_queue.outputs.processed != '0'
