@@ -3725,7 +3725,7 @@
       "source": "Dictionary sources",
       "mastered": false,
       "createdAt": "2026-12-10T10:22:10.750Z",
-      "updatedAt": "2026-12-10T10:22:10.750Z",
+      "updatedAt": "2026-12-13T13:11:41.404Z",
       "senses": [
         {
           "definition": "To waste, lavish, splurge; to spend lavishly or profusely; to dissipate.",
@@ -3763,6 +3763,32 @@
       ],
       "sources": [
         "Free Dictionary"
+      ],
+      "relatedResources": [
+        {
+          "type": "phrase",
+          "title": "fool away",
+          "description": "to waste, squander",
+          "source": "Wiktionary",
+          "sourceUrl": "https://en.wiktionary.org/wiki/fool_away"
+        },
+        {
+          "type": "phrase",
+          "title": "milk the clock",
+          "description": "To squander time while on a shift's punch clock in order to earn more money.",
+          "source": "Wiktionary",
+          "sourceUrl": "https://en.wiktionary.org/wiki/milk_the_clock"
+        },
+        {
+          "type": "media",
+          "title": "STARVE THE SQUANDER BUG. BUY MORE WAR BONDS - NARA - 515479.tif",
+          "description": "",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:STARVE_THE_SQUANDER_BUG._BUY_MORE_WAR_BONDS_-_NARA_-_515479.tif",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/STARVE_THE_SQUANDER_BUG._BUY_MORE_WAR_BONDS_-_NARA_-_515479.tif/lossy-page1-960px-STARVE_THE_SQUANDER_BUG._BUY_MORE_WAR_BONDS_-_NARA_-_515479.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "Unknown authorUnknown author or not provided",
+          "license": "Public domain"
+        }
       ]
     },
     {
@@ -3778,7 +3804,7 @@
       "source": "Dictionary sources",
       "mastered": false,
       "createdAt": "2026-12-10T10:42:35.348Z",
-      "updatedAt": "2026-12-10T10:42:35.348Z",
+      "updatedAt": "2026-12-13T13:11:44.822Z",
       "senses": [
         {
           "definition": "To take something away from (someone) and keep it away; to deny someone something.",
@@ -3816,6 +3842,33 @@
       ],
       "sources": [
         "Free Dictionary"
+      ],
+      "relatedResources": [
+        {
+          "type": "phrase",
+          "title": "take the bread out of someone's mouth",
+          "description": "To deprive someone of the means of living.",
+          "source": "Wiktionary",
+          "sourceUrl": "https://en.wiktionary.org/wiki/take_the_bread_out_of_someone's_mouth"
+        },
+        {
+          "type": "film",
+          "title": "Star Trek (film)",
+          "description": "2009 film directed by J. J. Abrams",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Star_Trek_(film)"
+        },
+        {
+          "type": "media",
+          "title": "Effects of sleep deprivation Arabic YM.png",
+          "description": "آثار الحرمان من النوم",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Effects_of_sleep_deprivation_Arabic_YM.png",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Effects_of_sleep_deprivation_Arabic_YM.png/960px-Effects_of_sleep_deprivation_Arabic_YM.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "Mikael Häggström",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
       ]
     },
     {
@@ -3831,7 +3884,7 @@
       "source": "Dictionary sources",
       "mastered": false,
       "createdAt": "2026-12-10T10:44:08.892Z",
-      "updatedAt": "2026-12-10T10:44:08.892Z",
+      "updatedAt": "2026-12-13T13:11:48.535Z",
       "senses": [
         {
           "definition": "Holiness of life or disposition; saintliness",
@@ -3869,6 +3922,26 @@
       ],
       "sources": [
         "Free Dictionary"
+      ],
+      "relatedResources": [
+        {
+          "type": "phrase",
+          "title": "break the Sabbath",
+          "description": "To violate (the holiness or sanctity of) the Sabbath (by not keeping it holy).",
+          "source": "Wiktionary",
+          "sourceUrl": "https://en.wiktionary.org/wiki/break_the_Sabbath"
+        },
+        {
+          "type": "media",
+          "title": "Sanctity live in Oslo 2007.jpg",
+          "description": "Sanctity playing live at Sentrum Scene in Oslo, Norway",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sanctity_live_in_Oslo_2007.jpg",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Sanctity_live_in_Oslo_2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "artist": "GoogleMe",
+          "license": "CC BY-SA 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+        }
       ]
     },
     {
@@ -6261,13 +6334,13 @@
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-13T13:11:42.120Z",
+    "lastSync": "2026-12-13T13:11:51.466Z",
     "totalWords": 74,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
     "trigger": "repository_dispatch",
-    "processedRequests": 7,
+    "processedRequests": 3,
     "processedRequestIds": [
       "7899fce3-4181-4de8-8529-88e6f050df7a",
       "b5205d54-a05a-43c3-91eb-f39146c1c180",
@@ -6370,7 +6443,10 @@
       "ccd09283-f353-4103-aa10-651249ec748f",
       "9df6843d-dee8-40bd-be41-0226cf1db59f",
       "8162af31-835d-4ca9-99a8-d4452fd791ac",
-      "a6f4890a-e49f-457f-b15b-992806a8e17f"
+      "a6f4890a-e49f-457f-b15b-992806a8e17f",
+      "883a722d-64c5-47d6-9d92-988f1012b019",
+      "693e2ec0-b5c8-4d60-836d-6c56cb137989",
+      "f2377145-e6ad-48c7-9a4a-a0c512165c02"
     ]
   }
 }
