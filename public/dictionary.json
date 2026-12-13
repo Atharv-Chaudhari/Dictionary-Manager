@@ -500,7 +500,7 @@
       "pronunciation": "/oʊˈbeɪsəns/",
       "source": "Dictionary API",
       "synonyms": [],
-      "updatedAt": "2026-12-09T16:47:27.852Z",
+      "updatedAt": "2026-12-13T13:09:31.658Z",
       "word": "obeisance",
       "senses": [
         {
@@ -517,6 +517,26 @@
       ],
       "sources": [
         "Dictionary API"
+      ],
+      "relatedResources": [
+        {
+          "type": "phrase",
+          "title": "pay homage to",
+          "description": "to show honor or respect to; to honor; to do, make or pay obeisance to",
+          "source": "Wiktionary",
+          "sourceUrl": "https://en.wiktionary.org/wiki/pay_homage_to"
+        },
+        {
+          "type": "media",
+          "title": "Female bowing to whale.jpg",
+          "description": "A female bowing to a whale",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Female_bowing_to_whale.jpg",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Female_bowing_to_whale.jpg/960px-Female_bowing_to_whale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "Paul Synnott from Osaka, Japan",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
       ]
     },
     {
@@ -534,7 +554,7 @@
       "pronunciation": "/əˈblɪvɪən/",
       "source": "Dictionary API",
       "synonyms": [],
-      "updatedAt": "2026-12-09T16:35:50.550Z",
+      "updatedAt": "2026-12-13T13:09:34.778Z",
       "word": "oblivion",
       "senses": [
         {
@@ -554,6 +574,32 @@
       ],
       "sources": [
         "Dictionary API"
+      ],
+      "relatedResources": [
+        {
+          "type": "film",
+          "title": "Oblivion (2013 film)",
+          "description": "2013 film by Joseph Kosinski",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Oblivion_(2013_film)"
+        },
+        {
+          "type": "film",
+          "title": "Phantasm IV: Oblivion",
+          "description": "1998 film by Don Coscarelli",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Phantasm_IV%3A_Oblivion"
+        },
+        {
+          "type": "media",
+          "title": "AltonTowers-Oblivion.JPG",
+          "description": "Photograph of the vertical drop section of Oblivion at Alton Towers",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:AltonTowers-Oblivion.JPG",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/AltonTowers-Oblivion.JPG/960px-AltonTowers-Oblivion.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "DAllardyce",
+          "license": "Public domain"
+        }
       ]
     },
     {
@@ -570,7 +616,7 @@
       "pronunciation": "/ˈpɛɹəl/",
       "source": "Dictionary API",
       "synonyms": [],
-      "updatedAt": "2026-12-09T16:40:50.370Z",
+      "updatedAt": "2026-12-13T13:09:38.306Z",
       "word": "peril",
       "senses": [
         {
@@ -589,6 +635,46 @@
       ],
       "sources": [
         "Dictionary API"
+      ],
+      "relatedResources": [
+        {
+          "type": "phrase",
+          "title": "out of the woods",
+          "description": "Out of peril; likely to recover or prevail over trouble; finished with the worst or most threatening part of a problem or illness.",
+          "source": "Wiktionary",
+          "sourceUrl": "https://en.wiktionary.org/wiki/out_of_the_woods"
+        },
+        {
+          "type": "proverb",
+          "title": "French proverbs",
+          "description": "A sourced collection of traditional sayings; check the page for entries related to this word.",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/French_proverbs"
+        },
+        {
+          "type": "proverb",
+          "title": "Swedish proverbs",
+          "description": "A sourced collection of traditional sayings; check the page for entries related to this word.",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Swedish_proverbs"
+        },
+        {
+          "type": "film",
+          "title": "The Perils of Penelope Pitstop",
+          "description": "animated television series",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/The_Perils_of_Penelope_Pitstop"
+        },
+        {
+          "type": "media",
+          "title": "Yellow peril rupert.jpg",
+          "description": "frontcover of 3rd edition of The Yellow Peril",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yellow_peril_rupert.jpg",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Yellow_peril_rupert.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "artist": "G. G. Rupert",
+          "license": "Public domain"
+        }
       ]
     },
     {
@@ -605,7 +691,7 @@
       "pronunciation": "/ˈpɹɛs.ə.pɪs/",
       "source": "Dictionary API",
       "synonyms": [],
-      "updatedAt": "2026-12-09T16:38:31.869Z",
+      "updatedAt": "2026-12-13T13:09:41.584Z",
       "word": "precipice",
       "senses": [
         {
@@ -624,6 +710,19 @@
       ],
       "sources": [
         "Dictionary API"
+      ],
+      "relatedResources": [
+        {
+          "type": "media",
+          "title": "Painted Cliffs.jpg",
+          "description": "The Painted Cliffs, in the Maria Island National Park, Maria Island, Tasmania, Australia.",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Painted_Cliffs.jpg",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Painted_Cliffs.jpg/960px-Painted_Cliffs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "JJ Harrison (https://www.jjharrison.com.au/)",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
       ]
     },
     {
@@ -640,7 +739,7 @@
       "pronunciation": "/.../",
       "source": "Dictionary API",
       "synonyms": [],
-      "updatedAt": "2026-12-09T16:49:26.187Z",
+      "updatedAt": "2026-12-13T13:09:44.465Z",
       "word": "pursues",
       "senses": [
         {
@@ -659,6 +758,32 @@
       ],
       "sources": [
         "Dictionary API"
+      ],
+      "relatedResources": [
+        {
+          "type": "proverb",
+          "title": "English proverbs (alphabetically by proverb)",
+          "description": "List of English proverbs alphabetically ordered",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/English_proverbs_(alphabetically_by_proverb)"
+        },
+        {
+          "type": "proverb",
+          "title": "English proverbs",
+          "description": "A sourced collection of traditional sayings; check the page for entries related to this word.",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/English_proverbs"
+        },
+        {
+          "type": "media",
+          "title": "143.Judas Maccabeus Pursues Timotheus.jpg",
+          "description": "Judas Maccabeus Pursues Timotheus (1 Macc 5:28-44)",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:143.Judas_Maccabeus_Pursues_Timotheus.jpg",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/143.Judas_Maccabeus_Pursues_Timotheus.jpg/960px-143.Judas_Maccabeus_Pursues_Timotheus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "Gustave Doré",
+          "license": "Public domain"
+        }
       ]
     },
     {
@@ -5406,13 +5531,13 @@
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-13T13:09:31.772Z",
+    "lastSync": "2026-12-13T13:09:49.936Z",
     "totalWords": 74,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
     "trigger": "repository_dispatch",
-    "processedRequests": 4,
+    "processedRequests": 5,
     "processedRequestIds": [
       "7899fce3-4181-4de8-8529-88e6f050df7a",
       "b5205d54-a05a-43c3-91eb-f39146c1c180",
@@ -5482,7 +5607,12 @@
       "6c316fde-b18f-4d36-8dae-422a6b298c70",
       "fea5a6c6-3796-4649-9ab3-4c217c61f401",
       "d38ade23-66c1-4546-a0a3-d9c9502f71f7",
-      "13543463-95f0-4e73-8207-8c265c9b9110"
+      "13543463-95f0-4e73-8207-8c265c9b9110",
+      "b6161797-de4a-4f50-b5af-9ba5f02a50b4",
+      "316c9b44-fd20-428b-8d08-44275e3c4d77",
+      "407cc6d6-2667-48a7-9a73-40b5c8422924",
+      "225f5b67-acad-46cd-b225-5d6eb4701f43",
+      "02778554-e1ca-49d1-92b3-10fe335f104e"
     ]
   }
 }
