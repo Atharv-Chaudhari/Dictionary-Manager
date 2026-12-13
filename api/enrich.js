@@ -65,7 +65,7 @@ module.exports = async function handler(req, res) {
     if (!apiKey) {
         return jsonResponse(res, {
             enabled: false,
-            reason: 'Add GEMINI_API_KEY to the Vercel environment to enable AI explanations.'
+            reason: 'Set GEMINI_API_KEY in this deployment environment to enable AI explanations.'
         }, 200);
     }
 

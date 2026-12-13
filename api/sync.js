@@ -168,7 +168,7 @@ function githubHeaders() {
         Accept: 'application/vnd.github+json',
         Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
         'X-GitHub-Api-Version': '2022-11-28',
-        'User-Agent': 'Dictionary-Manager-Vercel-Function'
+        'User-Agent': 'Dictionary-Manager-API'
     };
 }
 
@@ -268,7 +268,7 @@ async function getDictionary() {
 module.exports = async function handler(req, res) {
     res.setHeader('Cache-Control', 'no-store');
     if (!process.env.GITHUB_TOKEN) {
-        return jsonResponse(res, { error: 'Vercel GITHUB_TOKEN secret is not configured' }, 503);
+        return jsonResponse(res, { error: 'GITHUB_TOKEN is not configured for this deployment' }, 503);
     }
     if (req.method === 'GET') {
         try {

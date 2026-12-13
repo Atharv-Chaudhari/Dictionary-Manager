@@ -91,7 +91,7 @@ class DictionaryManager {
         this.updateSyncStatus('syncing');
         
         try {
-            console.log('🔄 Syncing dictionary from Vercel...');
+            console.log('🔄 Syncing dictionary from server...');
 
             const data = await this.fetchRemoteDictionary();
             let confirmedCount = 0;
@@ -110,7 +110,7 @@ class DictionaryManager {
             if (confirmedCount > 0) {
                 this.showToast(`${confirmedCount} change${confirmedCount === 1 ? '' : 's'} synced with GitHub.`, 'success');
             }
-            console.log(`✅ Loaded ${data.words.length} words from Vercel`);
+            console.log(`✅ Loaded ${data.words.length} words from server`);
             
         } catch (error) {
             console.error('❌ Failed to sync dictionary:', error);

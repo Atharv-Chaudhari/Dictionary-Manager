@@ -28,7 +28,7 @@ jobs:
         run: |
           mkdir -p sync-queue backups
           node --version
-          node --test tests/process-dictionary-queue.test.js
+          node --test tests/*.test.js
 
       - name: Process durable queue
         id: process_queue

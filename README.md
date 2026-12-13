@@ -1,6 +1,6 @@
-# 📚 Dictionary Manager
+# Dictionary Manager
 
-A shared dictionary manager hosted on Vercel and backed by GitHub Actions.
+A shared JavaScript dictionary with a host-neutral API path and a durable GitHub Actions sync queue.
 
 ## Features
 
@@ -11,25 +11,36 @@ A shared dictionary manager hosted on Vercel and backed by GitHub Actions.
 - ✅ Dark/Light theme
 - ✅ Search and filter
 - ✅ Statistics tracking
-- ✅ Vercel hosting with server-side GitHub writes
+- ✅ Vercel or Cloudflare Workers hosting with server-side GitHub writes
 
-## Vercel Setup
+## Choose a host
 
-The Vercel deployment uses the Node.js functions in `api/` for queueing saves and optional Gemini enrichment. Deploy from the repository root so Vercel includes both `public/` static assets and `api/` functions. `public/dictionary.json` is the canonical shared dictionary.
+The browser always calls the same-origin `/api/sync` and `/api/enrich` paths. Select which host to deploy by changing the single `target` value in `deployment.config.json`, then run:
 
-Set `GITHUB_TOKEN` in Vercel for the deployments you use. It must be a fine-grained GitHub token for this repository with **Contents: Read and write** permission. The token stays server-side; the browser never receives it. No OAuth app or sign-in is required.
+```sh
+node scripts/deploy.js
+```
 
-To enable AI enrichment, optionally set `GEMINI_API_KEY` in Vercel. The app enables Gemini automatically when that key exists; without it, dictionary lookup still works. The key stays server-side. Because the app is public and does not require sign-in, anyone can request AI enrichment while the key is configured; restrict the key to the Gemini API and set an appropriate usage quota.
+Use `"target": "vercel"` to keep Vercel active, or change it to `"target": "cloudflare"` to deploy to Cloudflare Workers with static assets. The deploy script uses the provider CLI and is manual; Git-based deployments remain disabled. Authenticate with the selected provider's CLI before deploying. For Cloudflare, run `npx wrangler login` once.
 
-The app is intentionally writable by anyone who can access it. Submitted writes are validated and persisted in the public `sync-queue/` inbox before the worker is notified.
+The Cloudflare Worker serves the same static frontend and routes `/api/sync` and `/api/enrich` to the existing JavaScript handlers. Its Node.js compatibility setting is enabled by the `compatibility_date` in `wrangler.jsonc`; the configured Worker secrets are available to those handlers through `process.env`.
 
-Git-based Vercel deployments are disabled in `vercel.json`. To update the app code, manually create a deployment from the Vercel dashboard or use the Vercel CLI. GitHub dictionary updates do not need a Vercel deployment.
+Configure secrets separately in each provider where you plan to deploy. Both use the same names:
+
+- `GITHUB_TOKEN`: fine-grained token for this repository with **Contents: Read and write**.
+- `GEMINI_API_KEY`: optional; enables server-side AI enrichment.
+
+For Cloudflare Workers, add secrets with `npx wrangler secret put GITHUB_TOKEN` and optionally `npx wrangler secret put GEMINI_API_KEY`. For Vercel, add them in the project's Environment Variables settings. Secrets stay server-side; no OAuth or user sign-in is required. Because the app is public, anyone can request a save and, when enabled, Gemini usage. Restrict the Gemini key and set an appropriate quota.
+
+Vercel runs the Node.js functions in `api/`. Cloudflare Workers uses `worker/index.mjs` as a small runtime adapter for those same handlers and serves `public/` through Workers Static Assets. `public/dictionary.json` remains the canonical shared dictionary.
 
 ## Sync flow
 
-The browser sends changes to Vercel's `/api/sync` endpoint. Vercel writes each operation as a uniquely named inbox entry on GitHub, then notifies GitHub Actions. The worker drains and applies the whole inbox in timestamp order, merges distinct senses/examples for the same spelling, and commits the canonical `public/dictionary.json`. A five-minute scheduled run catches entries if a notification is missed. The Actions concurrency queue and worker push retries protect bursts and concurrent branch updates.
+The browser sends changes to `/api/sync`. The selected host writes each operation as a uniquely named inbox entry on GitHub and notifies GitHub Actions. Actions drains the inbox in timestamp order, merges distinct senses/examples for the same spelling, and commits `public/dictionary.json`. A scheduled run catches missed notifications. The browser reads the latest dictionary through the same endpoint, so cross-device sync does not depend on deploying the app again. GitHub Actions and the dictionary remain unchanged when switching between Vercel and Cloudflare.
 
-The same Vercel endpoint reads the latest JSON from GitHub on each request, so dictionary updates do not rely on a Vercel redeploy or the GitHub raw-file cache. The browser reloads it on startup, every 60 seconds, and when returning to the app, so changes appear across devices without signing in. The status remains queued until GitHub confirms the operation and reports an error if it stays unconfirmed. The workflow retains rolling JSON backups under `backups/`.
+## GitHub Pages
+
+GitHub Pages can host only the static frontend; it cannot run `/api/sync` or `/api/enrich` or safely hold `GITHUB_TOKEN` and `GEMINI_API_KEY`. It therefore cannot provide this app's anonymous cross-device writes by itself. Pages could host a frontend that calls a separate Vercel or Cloudflare API, but that still requires an external backend and cross-origin configuration.
 
 ## Word lookup
 
@@ -41,13 +52,16 @@ Lookup combines up to 15 definitions/examples from the free Dictionary API and W
 # Clone the repo
 git clone https://github.com/Atharv-Chaudhari/Dictionary-Manager.git
 
-# Run the JavaScript queue tests
-node --test tests/process-dictionary-queue.test.js
+# Run all JavaScript tests
+node --test tests/*.test.js
+
+# Change deployment.config.json, then deploy manually
+node scripts/deploy.js
 
 # Files:
 public/            # Frontend assets and canonical dictionary JSON
-api/sync.js        # Vercel queue and dictionary endpoint
-api/enrich.js      # Optional server-side Gemini enrichment
+api/               # Shared Vercel-compatible API handlers
+worker/index.mjs   # Cloudflare Workers adapter
 scripts/           # JavaScript queue processor
 tests/             # Node.js queue tests
 .github/workflows/ # GitHub Actions queue worker
