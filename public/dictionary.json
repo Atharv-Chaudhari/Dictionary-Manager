@@ -7061,16 +7061,60 @@
           "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
         }
       ]
+    },
+    {
+      "id": 1797168221824.9797,
+      "word": "satiny",
+      "definition": "Like satin, smooth and shiny, glossy.",
+      "partOfSpeech": "adjective",
+      "difficulty": "medium",
+      "pronunciation": "",
+      "examples": [],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-13T13:23:41.824Z",
+      "updatedAt": "2026-12-13T13:23:41.824Z",
+      "senses": [
+        {
+          "definition": "Like satin, smooth and shiny, glossy.",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "relatedResources": [
+        {
+          "type": "media",
+          "title": "Vodopády Satiny (03).JPG",
+          "description": "Natural monument \"Vodopády Satiny\" in Frýdek-Místek District, Czech Republic. Rocky stream with waterfalls.",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vodop%C3%A1dy_Satiny_(03).JPG",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Vodop%C3%A1dy_Satiny_%2803%29.JPG/960px-Vodop%C3%A1dy_Satiny_%2803%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "Vojtěch Dostál (Vojtech.dostal)",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-13T13:13:39.789Z",
-    "totalWords": 74,
+    "lastSync": "2026-12-13T13:23:49.973Z",
+    "totalWords": 75,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
     "trigger": "repository_dispatch",
-    "processedRequests": 4,
+    "processedRequests": 1,
     "processedRequestIds": [
       "7899fce3-4181-4de8-8529-88e6f050df7a",
       "b5205d54-a05a-43c3-91eb-f39146c1c180",
@@ -7206,7 +7250,8 @@
       "ff71477d-0e52-45c8-a8fb-ec7f96eb0e90",
       "4c5efa9b-f149-45d7-b03b-34a28dc166f7",
       "9582fc94-29c7-4545-847f-7f9199eed371",
-      "75359be5-d0db-4581-8015-8530065a7201"
+      "75359be5-d0db-4581-8015-8530065a7201",
+      "3c266404-e711-438d-a6ef-002faed9ee25"
     ]
   }
 }
