@@ -4980,7 +4980,7 @@
       "source": "Dictionary sources",
       "mastered": false,
       "createdAt": "2026-12-10T14:43:43.014Z",
-      "updatedAt": "2026-12-10T14:43:43.014Z",
+      "updatedAt": "2026-12-13T13:12:22.882Z",
       "senses": [
         {
           "definition": "To surpass in skill or achievement.",
@@ -5009,6 +5009,54 @@
       "baseDefinition": "The supreme effort one can make, or has made.",
       "sources": [
         "Free Dictionary"
+      ],
+      "relatedResources": [
+        {
+          "type": "phrase",
+          "title": "give it one's best shot",
+          "description": "To make one's best effort or attempt; to try as hard as possible.",
+          "source": "Wiktionary",
+          "sourceUrl": "https://en.wiktionary.org/wiki/give_it_one's_best_shot"
+        },
+        {
+          "type": "phrase",
+          "title": "put one's best foot forward",
+          "description": "To show oneself in the best or most positive way possible; to make a favorable impression.",
+          "source": "Wiktionary",
+          "sourceUrl": "https://en.wiktionary.org/wiki/put_one's_best_foot_forward"
+        },
+        {
+          "type": "phrase",
+          "title": "do one's best",
+          "description": "To do as best one can.",
+          "source": "Wiktionary",
+          "sourceUrl": "https://en.wiktionary.org/wiki/do_one's_best"
+        },
+        {
+          "type": "proverb",
+          "title": "Chinese proverbs",
+          "description": "A sourced collection of traditional sayings; check the page for entries related to this word.",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Chinese_proverbs"
+        },
+        {
+          "type": "proverb",
+          "title": "English proverbs (alphabetically by proverb)",
+          "description": "List of English proverbs alphabetically ordered",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/English_proverbs_(alphabetically_by_proverb)"
+        },
+        {
+          "type": "media",
+          "title": "T.T Kapel Best.JPG",
+          "description": "Best, Nazarethstraat 10 - Nazareth of St. Odulphuskapel - anno 1922",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:T.T_Kapel_Best.JPG",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/T.T_Kapel_Best.JPG/960px-T.T_Kapel_Best.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "MHB Verkuijlen",
+          "license": "CC BY-SA 3.0 nl",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en"
+        }
       ]
     },
     {
@@ -5032,7 +5080,7 @@
       "source": "Dictionary sources",
       "mastered": false,
       "createdAt": "2026-12-10T15:18:09.211Z",
-      "updatedAt": "2026-12-10T15:18:09.211Z",
+      "updatedAt": "2026-12-13T13:12:26.317Z",
       "senses": [
         {
           "definition": "A risky or daring undertaking or journey.",
@@ -5146,6 +5194,53 @@
       ],
       "sources": [
         "Free Dictionary"
+      ],
+      "relatedResources": [
+        {
+          "type": "phrase",
+          "title": "teething problem",
+          "description": "A problem encountered with any new and untried product, system, or venture.",
+          "source": "Wiktionary",
+          "sourceUrl": "https://en.wiktionary.org/wiki/teething_problem"
+        },
+        {
+          "type": "phrase",
+          "title": "gold mine",
+          "description": "A very profitable economic venture.",
+          "source": "Wiktionary",
+          "sourceUrl": "https://en.wiktionary.org/wiki/gold_mine"
+        },
+        {
+          "type": "phrase",
+          "title": "bring owls to Athens",
+          "description": "To undertake a pointless venture, one that is redundant, unnecessary, superfluous, or highly uneconomical.",
+          "source": "Wiktionary",
+          "sourceUrl": "https://en.wiktionary.org/wiki/bring_owls_to_Athens"
+        },
+        {
+          "type": "film",
+          "title": "The Venture Bros.",
+          "description": "American animated television series",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/The_Venture_Bros."
+        },
+        {
+          "type": "film",
+          "title": "The Venture Bros. (season 1)",
+          "description": "season of television series",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/The_Venture_Bros._(season_1)"
+        },
+        {
+          "type": "media",
+          "title": "USN Joint Venture (HSV-X1).jpg",
+          "description": "020403-N-0780F-001 Souda Bay, Crete (Apr. 3, 2002) -- The Multi-service high speed vessel, Joint Venture (HSV-X1) pulls into the port of Souda Bay, Crete. The 313 foot-long experimental craft is a wave-piercing catamaran capable of 45 knots and is currently being operated by joint U.S. Army and U.S.",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:USN_Joint_Venture_(HSV-X1).jpg",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/USN_Joint_Venture_%28HSV-X1%29.jpg/960px-USN_Joint_Venture_%28HSV-X1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "U.S. Navy photo by Paul Farley. (RELEASED)",
+          "license": "Public domain"
+        }
       ]
     },
     {
@@ -5169,7 +5264,7 @@
       "source": "Dictionary sources",
       "mastered": false,
       "createdAt": "2026-12-10T15:23:42.618Z",
-      "updatedAt": "2026-12-10T15:23:42.619Z",
+      "updatedAt": "2026-12-13T13:12:29.600Z",
       "senses": [
         {
           "definition": "The act of swaying; a swaying motion; a swing or sweep of a weapon.",
@@ -5320,6 +5415,33 @@
       ],
       "sources": [
         "Free Dictionary"
+      ],
+      "relatedResources": [
+        {
+          "type": "film",
+          "title": "The Song of Sway Lake",
+          "description": "2018 film by Ari Gold",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/The_Song_of_Sway_Lake"
+        },
+        {
+          "type": "film",
+          "title": "Gone in 60 Seconds",
+          "description": "2000 film directed by Dominic Sena",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Gone_in_60_Seconds"
+        },
+        {
+          "type": "media",
+          "title": "Espen Lind.jpg",
+          "description": "Musician and composer Espen Lind",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Espen_Lind.jpg",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Espen_Lind.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "artist": "Mfiskum. Marius Fiskum. www.fototopia.no",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
       ]
     },
     {
@@ -6551,13 +6673,13 @@
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-13T13:12:23.377Z",
+    "lastSync": "2026-12-13T13:12:31.763Z",
     "totalWords": 74,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
     "trigger": "repository_dispatch",
-    "processedRequests": 5,
+    "processedRequests": 3,
     "processedRequestIds": [
       "7899fce3-4181-4de8-8529-88e6f050df7a",
       "b5205d54-a05a-43c3-91eb-f39146c1c180",
@@ -6673,7 +6795,10 @@
       "f5f793aa-f902-4ee8-be49-4da87d5eb1fb",
       "972feae9-694d-46a6-a884-a86043a5a78e",
       "713881ae-942f-463a-8fb1-6a5a13e780aa",
-      "67b614ab-36dd-437d-9cc5-6669d70c5389"
+      "67b614ab-36dd-437d-9cc5-6669d70c5389",
+      "1277af75-3497-48b9-8e91-dc2e4597628c",
+      "218d1669-998c-4b2f-9dec-1ee498226964",
+      "a69b356c-3a15-473a-9b26-82c3de31a506"
     ]
   }
 }
