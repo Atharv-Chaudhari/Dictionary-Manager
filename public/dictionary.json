@@ -5459,7 +5459,7 @@
       "source": "Dictionary sources",
       "mastered": false,
       "createdAt": "2026-12-10T15:30:45.800Z",
-      "updatedAt": "2026-12-10T15:30:45.800Z",
+      "updatedAt": "2026-12-13T13:12:32.691Z",
       "senses": [
         {
           "definition": "Any weapon that causes death.",
@@ -5510,6 +5510,40 @@
       ],
       "sources": [
         "Free Dictionary"
+      ],
+      "relatedResources": [
+        {
+          "type": "phrase",
+          "title": "Russian roulette",
+          "description": "A deadly game in which a person loads a single bullet in the cylinder of a revolver, spins the cylinder so that the bullet's location is unknown, points the muzzle at their head, and pulls the trigger. In its most lethal form, played by multiple participants each of whom takes a turn until the weapon discharges.",
+          "source": "Wiktionary",
+          "sourceUrl": "https://en.wiktionary.org/wiki/Russian_roulette"
+        },
+        {
+          "type": "film",
+          "title": "Lethal Weapon",
+          "description": "1987 film directed by Richard Donner",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Lethal_Weapon"
+        },
+        {
+          "type": "film",
+          "title": "Lethal Weapon 2",
+          "description": "1989 film directed by Richard Donner",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Lethal_Weapon_2"
+        },
+        {
+          "type": "media",
+          "title": "Map of US lethal injection usage.svg",
+          "description": "Usage of lethal injection chair for the death penalty in the United States. State uses only this method. State uses this method primarily but has secondary methods. State once used this method, but does not anymore. State once adopted this method, but dropped before its use. State has never used thi",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Map_of_US_lethal_injection_usage.svg",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Map_of_US_lethal_injection_usage.svg/960px-Map_of_US_lethal_injection_usage.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "Lokal_Profil",
+          "license": "CC BY-SA 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+        }
       ]
     },
     {
@@ -5525,7 +5559,7 @@
       "source": "Dictionary sources",
       "mastered": false,
       "createdAt": "2026-12-10T16:57:55.999Z",
-      "updatedAt": "2026-12-10T16:57:55.999Z",
+      "updatedAt": "2026-12-13T13:12:36.412Z",
       "senses": [
         {
           "definition": "That is the object of envy.",
@@ -5620,6 +5654,47 @@
       "baseDefinition": "Resentful desire of something possessed by another or others (but not limited to material possessions).",
       "sources": [
         "Free Dictionary"
+      ],
+      "relatedResources": [
+        {
+          "type": "phrase",
+          "title": "green with envy",
+          "description": "Consumed by envy; envious to the point where it is noticeable to others.",
+          "source": "Wiktionary",
+          "sourceUrl": "https://en.wiktionary.org/wiki/green_with_envy"
+        },
+        {
+          "type": "proverb",
+          "title": "English proverbs",
+          "description": "A sourced collection of traditional sayings; check the page for entries related to this word.",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/English_proverbs"
+        },
+        {
+          "type": "proverb",
+          "title": "French proverbs",
+          "description": "A sourced collection of traditional sayings; check the page for entries related to this word.",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/French_proverbs"
+        },
+        {
+          "type": "film",
+          "title": "Envy (film)",
+          "description": "2004 American comedy film directed by Barry Levinson",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Envy_(film)"
+        },
+        {
+          "type": "media",
+          "title": "Envy and Self-satisfaction.jpg",
+          "description": "Envy and Self-satisfaction",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Envy_and_Self-satisfaction.jpg",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Envy_and_Self-satisfaction.jpg/960px-Envy_and_Self-satisfaction.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "Vitold Muratov",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
       ]
     },
     {
@@ -6673,13 +6748,13 @@
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-13T13:12:31.763Z",
+    "lastSync": "2026-12-13T13:12:39.246Z",
     "totalWords": 74,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
     "trigger": "repository_dispatch",
-    "processedRequests": 3,
+    "processedRequests": 2,
     "processedRequestIds": [
       "7899fce3-4181-4de8-8529-88e6f050df7a",
       "b5205d54-a05a-43c3-91eb-f39146c1c180",
@@ -6798,7 +6873,9 @@
       "67b614ab-36dd-437d-9cc5-6669d70c5389",
       "1277af75-3497-48b9-8e91-dc2e4597628c",
       "218d1669-998c-4b2f-9dec-1ee498226964",
-      "a69b356c-3a15-473a-9b26-82c3de31a506"
+      "a69b356c-3a15-473a-9b26-82c3de31a506",
+      "a048bc26-361a-41f2-b89d-db6e89821361",
+      "447a7dc7-b02c-46c9-a225-48fb82e69a04"
     ]
   }
 }
