@@ -798,7 +798,7 @@
       "pronunciation": "/ɹɪˈvɪəd/",
       "source": "Dictionary API",
       "synonyms": [],
-      "updatedAt": "2026-12-09T16:29:33.184Z",
+      "updatedAt": "2026-12-13T13:09:47.564Z",
       "word": "revered",
       "senses": [
         {
@@ -815,6 +815,18 @@
       ],
       "sources": [
         "Dictionary API"
+      ],
+      "relatedResources": [
+        {
+          "type": "media",
+          "title": "Revere Beach - IMG 0862.JPG",
+          "description": "Revere Beach, Revere, Massachusetts, USA.",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Revere_Beach_-_IMG_0862.JPG",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Revere_Beach_-_IMG_0862.JPG/960px-Revere_Beach_-_IMG_0862.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "Daderot",
+          "license": "Public domain"
+        }
       ]
     },
     {
@@ -829,7 +841,7 @@
       "pronunciation": "/spɹaɪ/",
       "source": "Dictionary API",
       "synonyms": [],
-      "updatedAt": "2026-12-09T16:48:32.723Z",
+      "updatedAt": "2026-12-13T13:09:50.450Z",
       "word": "spry",
       "senses": [
         {
@@ -846,6 +858,33 @@
       ],
       "sources": [
         "Dictionary API"
+      ],
+      "relatedResources": [
+        {
+          "type": "film",
+          "title": "It Follows",
+          "description": "2014 film directed by David Robert Mitchell",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/It_Follows"
+        },
+        {
+          "type": "film",
+          "title": "The Thing from Another World",
+          "description": "1951 film directed by Christian Nyby",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/The_Thing_from_Another_World"
+        },
+        {
+          "type": "media",
+          "title": "Mount Spry and the East Temple.jpg",
+          "description": "Mount Spry and the East Temple seen from the Zion – Mount Carmel Highway.",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Spry_and_the_East_Temple.jpg",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Mount_Spry_and_the_East_Temple.jpg/960px-Mount_Spry_and_the_East_Temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "The Cosmonaut",
+          "license": "CC BY-SA 2.5 ca",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/ca/deed.en"
+        }
       ]
     },
     {
@@ -868,7 +907,7 @@
       "source": "Dictionary sources",
       "mastered": false,
       "createdAt": "2026-12-09T17:41:15.012Z",
-      "updatedAt": "2026-12-09T17:41:15.013Z",
+      "updatedAt": "2026-12-13T13:09:53.263Z",
       "senses": [
         {
           "definition": "A fictitious narrative intended to enforce some useful truth or precept, usually with animals, etc. as characters; an apologue. Prototypically, Aesop's Fables.",
@@ -948,6 +987,32 @@
       ],
       "sources": [
         "Free Dictionary"
+      ],
+      "relatedResources": [
+        {
+          "type": "proverb",
+          "title": "English proverbs (alphabetically by proverb)",
+          "description": "List of English proverbs alphabetically ordered",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/English_proverbs_(alphabetically_by_proverb)"
+        },
+        {
+          "type": "proverb",
+          "title": "Chinese proverbs",
+          "description": "A sourced collection of traditional sayings; check the page for entries related to this word.",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Chinese_proverbs"
+        },
+        {
+          "type": "media",
+          "title": "1-2 Le-corbeau-et-le-renard.jpg",
+          "description": "J.J. Grandville. Illustrations des Fables de La Fontaine. 1838-1840.",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:1-2_Le-corbeau-et-le-renard.jpg",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/1-2_Le-corbeau-et-le-renard.jpg/960px-1-2_Le-corbeau-et-le-renard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "Jean Ignace Isidore Gérard Grandville",
+          "license": "Public domain"
+        }
       ]
     },
     {
@@ -963,7 +1028,7 @@
       "source": "Dictionary sources",
       "mastered": false,
       "createdAt": "2026-12-09T17:41:37.580Z",
-      "updatedAt": "2026-12-09T17:41:37.580Z",
+      "updatedAt": "2026-12-13T13:09:57.201Z",
       "senses": [
         {
           "definition": "A conference, especially one between enemies.",
@@ -990,6 +1055,39 @@
       ],
       "sources": [
         "Free Dictionary"
+      ],
+      "relatedResources": [
+        {
+          "type": "proverb",
+          "title": "English proverbs (alphabetically by proverb)",
+          "description": "List of English proverbs alphabetically ordered",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/English_proverbs_(alphabetically_by_proverb)"
+        },
+        {
+          "type": "proverb",
+          "title": "English proverbs",
+          "description": "A sourced collection of traditional sayings; check the page for entries related to this word.",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/English_proverbs"
+        },
+        {
+          "type": "film",
+          "title": "Carbon Copy (film)",
+          "description": "Film or television page with related cultural context.",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Carbon_Copy_(film)"
+        },
+        {
+          "type": "media",
+          "title": "El-parley.png",
+          "description": "Parley, KDE4 vocabulary trainer",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:El-parley.png",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/El-parley.png/960px-El-parley.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "v:el:user:lady_6thofAu",
+          "license": "CC BY-SA 3.0"
+        }
       ]
     },
     {
@@ -1005,7 +1103,7 @@
       "source": "Dictionary sources",
       "mastered": false,
       "createdAt": "2026-12-09T17:42:32.713Z",
-      "updatedAt": "2026-12-09T17:42:32.713Z",
+      "updatedAt": "2026-12-13T13:10:00.336Z",
       "senses": [
         {
           "definition": "A chain or similar object used to bind a person or animal – often by its legs (usually in plural).",
@@ -1054,6 +1152,26 @@
       ],
       "sources": [
         "Free Dictionary"
+      ],
+      "relatedResources": [
+        {
+          "type": "phrase",
+          "title": "lay by the heels",
+          "description": "To fetter, to shackle; to imprison.",
+          "source": "Wiktionary",
+          "sourceUrl": "https://en.wiktionary.org/wiki/lay_by_the_heels"
+        },
+        {
+          "type": "media",
+          "title": "Fetters - leg irons - photomodel Ina.jpg",
+          "description": "Fetters (leg irons) in use, photomodel Ina",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fetters_-_leg_irons_-_photomodel_Ina.jpg",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Fetters_-_leg_irons_-_photomodel_Ina.jpg/960px-Fetters_-_leg_irons_-_photomodel_Ina.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "Raimond Spekking",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
       ]
     },
     {
@@ -1072,7 +1190,7 @@
       "source": "Dictionary sources",
       "mastered": false,
       "createdAt": "2026-12-09T17:42:48.196Z",
-      "updatedAt": "2026-12-09T17:42:48.196Z",
+      "updatedAt": "2026-12-13T13:10:03.658Z",
       "senses": [
         {
           "definition": "A catapult or other kind of war-engine.",
@@ -1125,6 +1243,32 @@
       ],
       "sources": [
         "Free Dictionary"
+      ],
+      "relatedResources": [
+        {
+          "type": "proverb",
+          "title": "English proverbs",
+          "description": "A sourced collection of traditional sayings; check the page for entries related to this word.",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/English_proverbs"
+        },
+        {
+          "type": "proverb",
+          "title": "German proverbs",
+          "description": "A sourced collection of traditional sayings; check the page for entries related to this word.",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/German_proverbs"
+        },
+        {
+          "type": "media",
+          "title": "The Torment of Saint Anthony Kimbell with frame.jpg",
+          "description": "Michelangelo, The Torment of Saint Anthony, c. 1487-­88. Oil and tempera on panel. Kimbell Art Museum Fort Worth, Texas; AP 2009.01 see https://www.kimbellart.org/Collections/Collections-Detail.aspx?prov=false&cons=false&cid=8666",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Torment_of_Saint_Anthony_Kimbell_with_frame.jpg",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/The_Torment_of_Saint_Anthony_Kimbell_with_frame.jpg/960px-The_Torment_of_Saint_Anthony_Kimbell_with_frame.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "Michelangelo",
+          "license": "Public domain"
+        }
       ]
     },
     {
@@ -5531,13 +5675,13 @@
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-13T13:09:49.936Z",
+    "lastSync": "2026-12-13T13:10:06.772Z",
     "totalWords": 74,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
     "trigger": "repository_dispatch",
-    "processedRequests": 5,
+    "processedRequests": 6,
     "processedRequestIds": [
       "7899fce3-4181-4de8-8529-88e6f050df7a",
       "b5205d54-a05a-43c3-91eb-f39146c1c180",
@@ -5612,7 +5756,13 @@
       "316c9b44-fd20-428b-8d08-44275e3c4d77",
       "407cc6d6-2667-48a7-9a73-40b5c8422924",
       "225f5b67-acad-46cd-b225-5d6eb4701f43",
-      "02778554-e1ca-49d1-92b3-10fe335f104e"
+      "02778554-e1ca-49d1-92b3-10fe335f104e",
+      "2872d06c-6bde-449f-bbb8-69093888bf96",
+      "cb9aace4-4f56-49f4-b17e-a3a6ed89db30",
+      "50a1af4c-2483-4faf-a549-1ba80dd8de89",
+      "7feedde3-7a22-4fab-a82c-9159876438fa",
+      "684be06c-5347-41a9-9a44-4de86a5c1804",
+      "dd8cec72-998b-4afe-9cc8-55e855d789e6"
     ]
   }
 }
