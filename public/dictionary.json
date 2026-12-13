@@ -14,7 +14,7 @@
       "synonyms": [
         "kettle"
       ],
-      "updatedAt": "2026-12-09T16:48:55.823Z",
+      "updatedAt": "2026-12-13T13:09:06.417Z",
       "word": "cauldron",
       "senses": [
         {
@@ -33,6 +33,39 @@
       ],
       "sources": [
         "Dictionary API"
+      ],
+      "relatedResources": [
+        {
+          "type": "proverb",
+          "title": "Swedish proverbs",
+          "description": "A sourced collection of traditional sayings; check the page for entries related to this word.",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Swedish_proverbs"
+        },
+        {
+          "type": "film",
+          "title": "The Black Cauldron (film)",
+          "description": "1985 animated film directed by Ted Berman and Richard Rich",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/The_Black_Cauldron_(film)"
+        },
+        {
+          "type": "film",
+          "title": "Brave (2012 film)",
+          "description": "2012 animated film",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Brave_(2012_film)"
+        },
+        {
+          "type": "media",
+          "title": "Gulyas080.jpg",
+          "description": "Bográcsgulyás, készült a fegyverneki gulyásfesztiválon",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gulyas080.jpg",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Gulyas080.jpg/960px-Gulyas080.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "Lily15",
+          "license": "CC BY-SA 3.0"
+        }
       ]
     },
     {
@@ -47,7 +80,7 @@
       "pronunciation": "/dɪˈsɛpʃən/",
       "source": "Dictionary API",
       "synonyms": [],
-      "updatedAt": "2026-12-09T16:40:29.797Z",
+      "updatedAt": "2026-12-13T13:09:09.470Z",
       "word": "deception",
       "senses": [
         {
@@ -64,6 +97,47 @@
       ],
       "sources": [
         "Dictionary API"
+      ],
+      "relatedResources": [
+        {
+          "type": "phrase",
+          "title": "snow job",
+          "description": "An attempt to persuade a person using flattery or deception.",
+          "source": "Wiktionary",
+          "sourceUrl": "https://en.wiktionary.org/wiki/snow_job"
+        },
+        {
+          "type": "phrase",
+          "title": "sleight of hand",
+          "description": "Any form of clever or skillful trickery or deception.",
+          "source": "Wiktionary",
+          "sourceUrl": "https://en.wiktionary.org/wiki/sleight_of_hand"
+        },
+        {
+          "type": "phrase",
+          "title": "plain dealing",
+          "description": "Straightforward honesty, without guile or deception.",
+          "source": "Wiktionary",
+          "sourceUrl": "https://en.wiktionary.org/wiki/plain_dealing"
+        },
+        {
+          "type": "proverb",
+          "title": "English proverbs",
+          "description": "A sourced collection of traditional sayings; check the page for entries related to this word.",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/English_proverbs"
+        },
+        {
+          "type": "media",
+          "title": "A chinstrap penguin (Pygoscelis antarcticus) on Deception Island in Antarctica.jpg",
+          "description": "A chinstrap penguin (Pygoscelis antarcticus) on Deception Island in Antarctica.",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_chinstrap_penguin_(Pygoscelis_antarcticus)_on_Deception_Island_in_Antarctica.jpg",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/A_chinstrap_penguin_%28Pygoscelis_antarcticus%29_on_Deception_Island_in_Antarctica.jpg/960px-A_chinstrap_penguin_%28Pygoscelis_antarcticus%29_on_Deception_Island_in_Antarctica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "Christopher Michel",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
       ]
     },
     {
@@ -78,7 +152,7 @@
       "pronunciation": "/ɪɡˈzæspəɹeɪtɪd/",
       "source": "Dictionary API",
       "synonyms": [],
-      "updatedAt": "2026-12-09T16:42:11.380Z",
+      "updatedAt": "2026-12-13T13:09:12.775Z",
       "word": "exasperated",
       "senses": [
         {
@@ -95,6 +169,40 @@
       ],
       "sources": [
         "Dictionary API"
+      ],
+      "relatedResources": [
+        {
+          "type": "phrase",
+          "title": "throw up one's hands",
+          "description": "To raise both hands in the air in an exasperated manner.",
+          "source": "Wiktionary",
+          "sourceUrl": "https://en.wiktionary.org/wiki/throw_up_one's_hands"
+        },
+        {
+          "type": "film",
+          "title": "NCIS (season 17)",
+          "description": "season of television series",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/NCIS_(season_17)"
+        },
+        {
+          "type": "film",
+          "title": "NCIS: Los Angeles",
+          "description": "American military drama/police procedural television series (2009–2023)",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/NCIS%3A_Los_Angeles"
+        },
+        {
+          "type": "media",
+          "title": "Exasperated Face.jpg",
+          "description": "Line drawing of a face showing the emotion matching the file name.",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Exasperated_Face.jpg",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Exasperated_Face.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "artist": "Barry Langdon-Lassagne",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
       ]
     },
     {
@@ -112,7 +220,7 @@
       "pronunciation": "/.../",
       "source": "Dictionary API",
       "synonyms": [],
-      "updatedAt": "2026-12-09T16:41:11.624Z",
+      "updatedAt": "2026-12-13T13:09:15.522Z",
       "word": "expurgated",
       "senses": [
         {
@@ -132,6 +240,33 @@
       ],
       "sources": [
         "Dictionary API"
+      ],
+      "relatedResources": [
+        {
+          "type": "film",
+          "title": "The Lord of the Rings: The Rings of Power",
+          "description": "2022 television series",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings%3A_The_Rings_of_Power"
+        },
+        {
+          "type": "film",
+          "title": "Lean on Me",
+          "description": "1989 film by John G. Avildsen",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Lean_on_Me"
+        },
+        {
+          "type": "media",
+          "title": "Kermaire, Christine - Tea-book expurgated, Unfolded Book, 2013 - SCUA artist books.jpg",
+          "description": "Unfolded view of \"Tea-book: expurgated\" artist book by Christine Kermaire. This edition located at the University of North Carolina at Charlotte, USA, 2025.",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kermaire,_Christine_-_Tea-book_expurgated,_Unfolded_Book,_2013_-_SCUA_artist_books.jpg",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/84/Kermaire%2C_Christine_-_Tea-book_expurgated%2C_Unfolded_Book%2C_2013_-_SCUA_artist_books.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "artist": "ThaoTrin",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
       ]
     },
     {
@@ -5180,13 +5315,13 @@
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-11T13:24:01.852Z",
+    "lastSync": "2026-12-13T13:09:22.783Z",
     "totalWords": 74,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
     "trigger": "repository_dispatch",
-    "processedRequests": 1,
+    "processedRequests": 4,
     "processedRequestIds": [
       "7899fce3-4181-4de8-8529-88e6f050df7a",
       "b5205d54-a05a-43c3-91eb-f39146c1c180",
@@ -5248,7 +5383,11 @@
       "637f0a00-f5e8-4416-a5cf-5ecb18510b1a",
       "8c3d0b30-7f7d-4afc-9c7c-84a0b23c398b",
       "64247c7a-03c5-44d2-b9ef-c2afc298e4db",
-      "7c62b704-f97a-47ca-9da8-04ed5ca67110"
+      "7c62b704-f97a-47ca-9da8-04ed5ca67110",
+      "75c3c267-466a-47a8-8b49-60c47d5ceaeb",
+      "70ef81b6-9d9d-4cf8-b79d-a849dbb52abc",
+      "6304b9ec-c355-4316-8e1b-a56572fd3a3e",
+      "ea449e49-0b25-4920-98ff-a50594d1f7b7"
     ]
   }
 }
