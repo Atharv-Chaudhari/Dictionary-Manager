@@ -64,6 +64,84 @@ test('matching senses merge examples and source attribution without duplicating'
     assert.equal(words[0].examples.length, 2);
 });
 
+test('same spelling merges related source references without duplicating them', () => {
+    let words = mergeExistingWords([{
+        id: 1,
+        word: 'feud',
+        definition: 'A prolonged argument.',
+        partOfSpeech: 'noun',
+        relatedResources: [{
+            type: 'phrase',
+            title: 'bad blood',
+            description: 'A serious feud or long-standing grudge.',
+            source: 'Wiktionary',
+            sourceUrl: 'https://en.wiktionary.org/wiki/bad_blood'
+        }]
+    }]);
+
+    words = applyOperation(words, {
+        operation: 'upsert',
+        word: {
+            id: 2,
+            word: 'feud',
+            definition: 'A prolonged argument.',
+            partOfSpeech: 'noun',
+            relatedResources: [
+                {
+                    type: 'phrase',
+                    title: 'bad blood',
+                    description: 'A serious feud or long-standing grudge.',
+                    source: 'Wiktionary',
+                    sourceUrl: 'https://en.wiktionary.org/wiki/bad_blood'
+                },
+                {
+                    type: 'film',
+                    title: 'Feud (TV series)',
+                    description: 'American anthology television series.',
+                    source: 'Wikiquote',
+                    sourceUrl: 'https://en.wikiquote.org/wiki/Feud_(TV_series)'
+                }
+            ]
+        }
+    });
+
+    assert.equal(words[0].relatedResources.length, 2);
+    assert.deepEqual(words[0].relatedResources.map(resource => resource.title), [
+        'bad blood',
+        'Feud (TV series)'
+    ]);
+});
+
+test('new learning aids replace stale aids when same-spelling entries merge', () => {
+    let words = mergeExistingWords([{
+        id: 1,
+        word: 'serendipity',
+        definition: 'A fortunate discovery.',
+        learningAids: {
+            memoryHook: 'An old scene.',
+            adLine: 'An old ad.'
+        }
+    }]);
+
+    words = applyOperation(words, {
+        operation: 'upsert',
+        word: {
+            id: 2,
+            word: 'serendipity',
+            definition: 'A fortunate discovery.',
+            learningAids: {
+                memoryHook: 'A new original scene.',
+                adLine: 'A new original ad.'
+            }
+        }
+    });
+
+    assert.deepEqual(words[0].learningAids, {
+        memoryHook: 'A new original scene.',
+        adLine: 'A new original ad.'
+    });
+});
+
 test('mastered updates do not replace merged senses', () => {
     let words = mergeExistingWords([{
         id: 1,

@@ -9,8 +9,11 @@ A shared JavaScript dictionary with a host-neutral API path and a durable GitHub
 - ✅ Automatic cross-device refresh every 60 seconds and when returning to the app
 - ✅ Load from GitHub on startup
 - ✅ Dark/Light theme
-- ✅ Search and filter
-- ✅ Statistics tracking
+- ✅ Search across words, meanings, examples, synonyms and antonyms
+- ✅ Filter by part of speech; sort alphabetically, by recency or by number of meanings
+- ✅ Paginated word list for larger dictionaries
+- ✅ Sense-specific meanings, examples, synonyms and antonyms
+- ✅ Automatic phrase, film/TV and open-license image references when looking up a word
 - ✅ Vercel or Cloudflare Workers hosting with server-side GitHub writes
 
 ## Choose a host
@@ -44,7 +47,7 @@ GitHub Pages can host only the static frontend; it cannot run `/api/sync` or `/a
 
 ## Word lookup
 
-Lookup combines up to 15 definitions/examples from the free Dictionary API and Wiktionary. It also checks likely inflected-word base forms (for example, `feuding` → `feud`) and provides a Google Search link. Google results are opened in Google rather than scraped; its Custom Search JSON API is closed to new customers and scheduled to end on January 1, 2027. When `GEMINI_API_KEY` is configured, `/api/enrich` automatically adds a learner-friendly explanation, possible lemma, and generated examples. Gemini-generated text is labeled and remains separate from dictionary-source definitions.
+Lookup combines up to 15 definitions/examples from the free Dictionary API and Wiktionary. It also checks likely inflected-word base forms (for example, `feuding` → `feud`). When a word is explored or added manually, the browser checks Wiktionary for related phrase definitions, Wikiquote for proverb collections and film/TV page summaries, and Wikimedia Commons for a matching image with a recognized Creative Commons or verified public-domain license. The result cards show their source and image license/credit; those references are saved with the word through the same durable queue. No external API key is required for these lookups. The app does not scrape search engines or embed movie dialogue, clips, or GIFs; only explicitly licensed still-image previews are displayed. When `GEMINI_API_KEY` is configured, `/api/enrich` adds a learner-friendly explanation, possible lemma, generated examples, an original scene-style memory hook, and an original ad line. These creative aids are labeled as AI-generated and are not presented as dialogue or copy from existing works.
 
 ## Development
 

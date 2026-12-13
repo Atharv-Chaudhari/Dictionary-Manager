@@ -2,7 +2,10 @@
 class DictionaryManager {
     constructor() {
         this.words = [];
-        this.currentFilter = 'all';
+        this.currentSort = 'alphabetical';
+        this.currentPartOfSpeech = 'all';
+        this.pageSize = 24;
+        this.visibleWordCount = this.pageSize;
         this.autoSync = true;
         this.syncInterval = null;
         this.isSyncing = false;
@@ -47,6 +50,7 @@ class DictionaryManager {
         
         // Manual add buttons
         document.getElementById('manualAddBtn').addEventListener('click', () => this.showAddWordModal());
+        document.getElementById('addWordBtn').addEventListener('click', () => this.showAddWordModal());
         document.getElementById('addFirstWord').addEventListener('click', () => this.showAddWordModal());
         document.getElementById('startAI').addEventListener('click', () => {
             document.getElementById('aiWordInput').focus();
@@ -57,15 +61,23 @@ class DictionaryManager {
         
         // Search
         document.getElementById('searchInput').addEventListener('input', (e) => {
+            this.visibleWordCount = this.pageSize;
             this.renderWordList(e.target.value);
         });
-        
-        // Filters
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                const filter = e.currentTarget.dataset.filter;
-                this.setFilter(filter);
-            });
+
+        document.getElementById('partOfSpeechFilter').addEventListener('change', (event) => {
+            this.currentPartOfSpeech = event.target.value;
+            this.visibleWordCount = this.pageSize;
+            this.renderWordList();
+        });
+        document.getElementById('sortWords').addEventListener('change', (event) => {
+            this.currentSort = event.target.value;
+            this.visibleWordCount = this.pageSize;
+            this.renderWordList();
+        });
+        document.getElementById('loadMoreBtn').addEventListener('click', () => {
+            this.visibleWordCount += this.pageSize;
+            this.renderWordList();
         });
         
         // Modal close
@@ -167,9 +179,17 @@ class DictionaryManager {
             `${sense.partOfSpeech.toLocaleLowerCase()}\u0000${sense.definition.trim().toLocaleLowerCase()}`
         ));
         const expectedSenses = this.getWordSenses(operation.word);
+        const remoteResourceUrls = new Set((Array.isArray(remoteWord.relatedResources) ? remoteWord.relatedResources : [])
+            .map(resource => resource.sourceUrl));
+        const expectedResources = Array.isArray(operation.word.relatedResources)
+            ? operation.word.relatedResources
+            : [];
+        const expectedLearningAids = operation.word.learningAids || {};
+        const remoteLearningAids = remoteWord.learningAids || {};
         return expectedSenses.every(sense =>
             remoteSenseKeys.has(`${sense.partOfSpeech.toLocaleLowerCase()}\u0000${sense.definition.trim().toLocaleLowerCase()}`)
-        ) && (
+        ) && expectedResources.every(resource => remoteResourceUrls.has(resource.sourceUrl))
+            && Object.entries(expectedLearningAids).every(([key, value]) => remoteLearningAids[key] === value) && (
             String(remoteWord.id) !== String(operation.word.id)
             || (remoteWord.mastered === operation.word.mastered
                 && (!operation.word.updatedAt || remoteWord.updatedAt >= operation.word.updatedAt))
@@ -254,8 +274,38 @@ class DictionaryManager {
             existing.baseForm = incoming.baseForm || existing.baseForm;
             existing.baseDefinition = incoming.baseDefinition || existing.baseDefinition;
             existing.pronunciation = existing.pronunciation || incoming.pronunciation;
+            existing.relatedResources = this.mergeRelatedResources(
+                existing.relatedResources || [],
+                incoming.relatedResources || []
+            );
+            existing.learningAids = this.mergeLearningAids(
+                existing.learningAids,
+                incoming.learningAids
+            );
         }
         return merged;
+    }
+
+    mergeRelatedResources(...groups) {
+        const merged = [];
+        const seen = new Set();
+        for (const resource of groups.flat()) {
+            if (!resource || typeof resource.sourceUrl !== 'string' || seen.has(resource.sourceUrl)) continue;
+            seen.add(resource.sourceUrl);
+            merged.push(resource);
+            if (merged.length === 8) break;
+        }
+        return merged;
+    }
+
+    mergeLearningAids(existing, incoming) {
+        const merged = {
+            ...(existing && typeof existing === 'object' ? existing : {}),
+            ...(incoming && typeof incoming === 'object' ? incoming : {})
+        };
+        const memoryHook = typeof merged.memoryHook === 'string' ? merged.memoryHook.trim().slice(0, 600) : '';
+        const adLine = typeof merged.adLine === 'string' ? merged.adLine.trim().slice(0, 240) : '';
+        return memoryHook || adLine ? { memoryHook, adLine } : undefined;
     }
 
     updateSyncStatusFromState() {
@@ -423,10 +473,10 @@ class DictionaryManager {
                 examples: [],
                 synonyms: [],
                 antonyms: [],
-                difficulty: 'medium',
                 source: 'AI-generated',
                 senses: []
             };
+            const relatedResourcesPromise = this.fetchRelatedResources(wordData.word, wordData.baseForm);
             try {
                 const enrichment = await this.enrichWithGemini(wordData);
                 if (enrichment.enabled) wordData.ai = enrichment.result;
@@ -435,6 +485,9 @@ class DictionaryManager {
                 console.error('AI enrichment failed:', error);
                 wordData.aiError = error.message;
             }
+            const relatedResources = await relatedResourcesPromise;
+            wordData.relatedResources = relatedResources.items;
+            wordData.relatedResourceErrors = relatedResources.errors;
 
             if (!wordData.senses.length && !wordData.ai) {
                 const aiStatus = wordData.aiError || wordData.aiMessage;
@@ -488,7 +541,6 @@ class DictionaryManager {
             examples: this.uniqueValues(senses.flatMap(sense => sense.examples)).slice(0, 20),
             synonyms: this.uniqueValues(senses.flatMap(sense => sense.synonyms)).slice(0, 20),
             antonyms: this.uniqueValues(senses.flatMap(sense => sense.antonyms)).slice(0, 20),
-            difficulty: 'medium',
             source: 'Dictionary sources',
             senses
         };
@@ -606,6 +658,227 @@ class DictionaryManager {
         }
     }
 
+    async fetchPublicJson(url, sourceName) {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 5000);
+        try {
+            const response = await fetch(url, { signal: controller.signal });
+            if (!response.ok) throw new Error(`${sourceName} returned ${response.status}`);
+            return await response.json();
+        } catch (error) {
+            if (error.name === 'AbortError') throw new Error(`${sourceName} lookup timed out`);
+            throw error;
+        } finally {
+            clearTimeout(timeout);
+        }
+    }
+
+    plainText(value) {
+        if (typeof value !== 'string' || !value) return '';
+        return new DOMParser().parseFromString(value, 'text/html').body.textContent
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    async fetchRelatedResources(word, baseForm = '') {
+        const lookups = await Promise.allSettled([
+            this.fetchWiktionaryPhrases(word, baseForm),
+            this.fetchWikiquoteReferences(word),
+            this.fetchWikimediaImages(word)
+        ]);
+        const items = [];
+        const errors = [];
+        for (const [index, result] of lookups.entries()) {
+            if (result.status === 'fulfilled') {
+                items.push(...result.value);
+            } else {
+                const sourceNames = ['Wiktionary phrases', 'Wikiquote', 'Wikimedia Commons'];
+                console.warn(`${sourceNames[index]} lookup failed:`, result.reason);
+                errors.push(sourceNames[index]);
+            }
+        }
+        const seen = new Set();
+        const uniqueItems = items.filter(item => {
+                if (!item.sourceUrl || seen.has(item.sourceUrl)) return false;
+                seen.add(item.sourceUrl);
+                return true;
+            });
+        const selectedItems = [
+            ...uniqueItems.filter(item => item.type === 'phrase').slice(0, 3),
+            ...uniqueItems.filter(item => item.type === 'proverb').slice(0, 2),
+            ...uniqueItems.filter(item => item.type === 'film').slice(0, 2),
+            ...uniqueItems.filter(item => item.type === 'media').slice(0, 1)
+        ];
+        return {
+            items: selectedItems.slice(0, 8),
+            errors
+        };
+    }
+
+    async fetchWiktionaryPhrases(word, baseForm) {
+        const searchTerm = String(word || '').trim().slice(0, 100);
+        if (!searchTerm) return [];
+        const searchUrl = `https://en.wiktionary.org/w/rest.php/v1/search/page?q=${encodeURIComponent(`${searchTerm} idioms`)}&limit=8`;
+        const searchData = await this.fetchPublicJson(searchUrl, 'Wiktionary');
+        const candidates = (searchData.pages || [])
+            .filter(page => typeof page.title === 'string'
+                && page.title.trim().split(/\s+/).length > 1
+                && page.title.toLocaleLowerCase() !== searchTerm.toLocaleLowerCase())
+            .slice(0, 6);
+        const definitions = await Promise.allSettled(candidates.map(async page => {
+            const title = page.title.trim().replace(/\s+/g, '_');
+            const url = `https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(title)}`;
+            const data = await this.fetchPublicJson(url, 'Wiktionary');
+            const english = data.en || [];
+            const targetForms = [searchTerm, baseForm]
+                .filter(value => typeof value === 'string' && value.trim())
+                .map(value => value.trim().toLocaleLowerCase());
+            const senses = english.flatMap(entry => (entry.definitions || []).map(definition => ({
+                partOfSpeech: entry.partOfSpeech || '',
+                definition: this.plainText(definition.definition)
+            })));
+            const relevant = senses.find(sense =>
+                targetForms.some(form => new RegExp(`\\b${form.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(sense.definition))
+            );
+            if (!relevant || !relevant.definition) return null;
+            return {
+                type: 'phrase',
+                title: page.title.trim().slice(0, 200),
+                description: relevant.definition.slice(0, 500),
+                source: 'Wiktionary',
+                sourceUrl: `https://en.wiktionary.org/wiki/${encodeURIComponent(title)}`
+            };
+        }));
+        if (candidates.length && definitions.every(result => result.status === 'rejected')) {
+            throw new Error('Wiktionary phrase definitions are unavailable');
+        }
+        return definitions
+            .filter(result => result.status === 'fulfilled' && result.value)
+            .map(result => result.value)
+            .slice(0, 3);
+    }
+
+    async fetchWikiquoteReferences(word) {
+        const searchTerm = String(word || '').trim().slice(0, 100);
+        if (!searchTerm) return [];
+        const requests = [
+            {
+                type: 'film',
+                url: `https://en.wikiquote.org/w/rest.php/v1/search/page?q=${encodeURIComponent(searchTerm)}&limit=6`
+            },
+            {
+                type: 'proverb',
+                url: `https://en.wikiquote.org/w/rest.php/v1/search/page?q=${encodeURIComponent(`${searchTerm} proverb idiom`)}&limit=6`
+            }
+        ];
+        const responses = await Promise.allSettled(requests.map(request =>
+            this.fetchPublicJson(request.url, 'Wikiquote')
+        ));
+        if (responses.every(result => result.status === 'rejected')) {
+            throw new Error('Wikiquote searches are unavailable');
+        }
+        const resources = [];
+        responses.forEach((result, index) => {
+            if (result.status !== 'fulfilled') return;
+            const type = requests[index].type;
+            for (const page of result.value.pages || []) {
+                const title = typeof page.title === 'string' ? page.title.trim() : '';
+                const description = typeof page.description === 'string'
+                    ? this.plainText(page.description)
+                    : '';
+                if (!title || !page.key) continue;
+                if (type === 'film') {
+                    if (!/(film|movie|television|tv series|animated short|motion picture)/i.test(`${title} ${description}`)) continue;
+                    resources.push({
+                        type: 'film',
+                        title: title.slice(0, 200),
+                        description: (description || 'Film or television page with related cultural context.').slice(0, 300),
+                        source: 'Wikiquote',
+                        sourceUrl: `https://en.wikiquote.org/wiki/${encodeURIComponent(page.key)}`
+                    });
+                } else if (/(proverb|idiom|saying|phrase)/i.test(title)) {
+                    resources.push({
+                        type: 'proverb',
+                        title: title.slice(0, 200),
+                        description: (description && !/list article/i.test(description)
+                            ? description
+                            : 'A sourced collection of traditional sayings; check the page for entries related to this word.').slice(0, 300),
+                        source: 'Wikiquote',
+                        sourceUrl: `https://en.wikiquote.org/wiki/${encodeURIComponent(page.key)}`
+                    });
+                }
+            }
+        });
+        return resources.slice(0, 5);
+    }
+
+    async fetchWikimediaImages(word) {
+        const searchTerm = String(word || '').trim().slice(0, 100);
+        if (!searchTerm) return [];
+        const params = new URLSearchParams({
+            action: 'query',
+            generator: 'search',
+            gsrsearch: searchTerm,
+            gsrnamespace: '6',
+            gsrlimit: '8',
+            prop: 'imageinfo',
+            iiprop: 'url|mime|extmetadata',
+            iiurlwidth: '640',
+            format: 'json',
+            formatversion: '2',
+            origin: '*'
+        });
+        const data = await this.fetchPublicJson(
+            `https://commons.wikimedia.org/w/api.php?${params}`,
+            'Wikimedia Commons'
+        );
+        const pages = Array.isArray(data.query?.pages) ? data.query.pages : [];
+        for (const page of pages) {
+            const image = page.imageinfo?.[0];
+            const metadata = image?.extmetadata || {};
+            if (!image?.mime?.startsWith('image/') || image.mime === 'image/gif') continue;
+            const license = this.plainText(metadata.LicenseShortName?.value || '');
+            const restrictions = this.plainText(metadata.Restrictions?.value || '');
+            const isCreativeCommons = /creative commons|cc\s*[-]?by|cc0/i.test(license)
+                && !/non.?commercial|no.?derivatives|cc.?by.?nc|cc.?by.?nd/i.test(license);
+            const isPublicDomain = /public domain/i.test(license)
+                && metadata.Copyrighted?.value === 'False';
+            const sourceUrl = image?.descriptionurl || '';
+            const imageUrl = image?.thumburl || '';
+            const artist = this.plainText(metadata.Artist?.value || metadata.Credit?.value || '');
+            const licenseUrl = metadata.LicenseUrl?.value || '';
+            const safeImageUrl = this.getSafeExternalUrl(imageUrl, ['thumb.wikimedia.org', 'upload.wikimedia.org']);
+            const safeSourceUrl = this.getSafeExternalUrl(sourceUrl, ['commons.wikimedia.org']);
+            if ((!isCreativeCommons && !isPublicDomain)
+                || restrictions
+                || !safeImageUrl
+                || !safeSourceUrl
+                || !license) continue;
+            return [{
+                type: 'media',
+                title: String(page.title || '').replace(/^File:/i, '').slice(0, 200),
+                description: this.plainText(metadata.ImageDescription?.value || '').slice(0, 300),
+                source: 'Wikimedia Commons',
+                sourceUrl: safeSourceUrl,
+                imageUrl: safeImageUrl,
+                artist: artist.slice(0, 180),
+                license: license.slice(0, 100),
+                licenseUrl: this.getSafeExternalUrl(licenseUrl, ['creativecommons.org']) || ''
+            }];
+        }
+        return [];
+    }
+
+    getSafeExternalUrl(value, allowedHosts) {
+        if (typeof value !== 'string' || value.length > 2048) return '';
+        try {
+            const url = new URL(value);
+            return url.protocol === 'https:' && allowedHosts.includes(url.hostname) ? url.href : '';
+        } catch {
+            return '';
+        }
+    }
+
     getBaseFormCandidates(word) {
         const normalized = word.toLocaleLowerCase();
         const candidates = [];
@@ -656,18 +929,132 @@ class DictionaryManager {
         }
         return response.json();
     }
+
+    async generateLearningAids(wordData) {
+        try {
+            const enrichment = await this.enrichWithGemini({
+                word: wordData.word,
+                senses: this.getWordSenses(wordData).slice(0, 8)
+            });
+            if (!enrichment.enabled) return { learningAids: null, message: enrichment.reason };
+            return {
+                learningAids: this.getLearningAids(enrichment.result),
+                message: ''
+            };
+        } catch (error) {
+            console.error('AI learning aid generation failed:', error);
+            return { learningAids: null, message: 'AI memory aids are unavailable right now.' };
+        }
+    }
+
+    getLearningAids(value) {
+        if (!value || typeof value !== 'object') return null;
+        const memoryHook = typeof value.memoryHook === 'string' ? value.memoryHook.trim().slice(0, 600) : '';
+        const adLine = typeof value.adLine === 'string' ? value.adLine.trim().slice(0, 240) : '';
+        return memoryHook || adLine ? { memoryHook, adLine } : null;
+    }
+
+    renderLearningAids(value) {
+        const learningAids = this.getLearningAids(value);
+        if (!learningAids) return '';
+        const escape = text => this.escapeHtml(text);
+        return `
+            <section class="learning-aids" aria-label="Original AI learning aids">
+                <h3><i class="fas fa-lightbulb" aria-hidden="true"></i> Make it memorable</h3>
+                ${learningAids.memoryHook ? `
+                    <div class="learning-aid">
+                        <span class="related-resource-type">Original memory scene</span>
+                        <p>${escape(learningAids.memoryHook)}</p>
+                    </div>
+                ` : ''}
+                ${learningAids.adLine ? `
+                    <div class="learning-aid">
+                        <span class="related-resource-type">Original ad line</span>
+                        <p>${escape(learningAids.adLine)}</p>
+                    </div>
+                ` : ''}
+                <small>AI-created examples, not dialogue or copy from a real film or advertisement.</small>
+            </section>
+        `;
+    }
+
+    renderRelatedResources(resources = [], errors = []) {
+        const escape = value => this.escapeHtml(value);
+        const sourceHosts = {
+            Wiktionary: ['en.wiktionary.org'],
+            Wikiquote: ['en.wikiquote.org'],
+            'Wikimedia Commons': ['commons.wikimedia.org']
+        };
+        const labels = {
+            phrase: 'Idioms & phrases',
+            proverb: 'Proverb collection',
+            film: 'Film & television',
+            media: 'Open-license image'
+        };
+        const safeResources = (Array.isArray(resources) ? resources : [])
+            .filter(resource => resource && labels[resource.type] && sourceHosts[resource.source])
+            .map(resource => ({
+                ...resource,
+                safeSourceUrl: this.getSafeExternalUrl(resource.sourceUrl, sourceHosts[resource.source]),
+                safeImageUrl: resource.type === 'media'
+                    ? this.getSafeExternalUrl(resource.imageUrl, ['thumb.wikimedia.org', 'upload.wikimedia.org'])
+                    : ''
+            }))
+            .filter(resource => resource.safeSourceUrl && (resource.type !== 'media' || resource.safeImageUrl));
+        const cards = safeResources.map(resource => `
+            <article class="related-resource-card ${resource.type === 'media' ? 'has-image' : ''}">
+                ${resource.safeImageUrl ? `
+                    <a class="related-resource-image-link" href="${escape(resource.safeSourceUrl)}" target="_blank" rel="noopener noreferrer">
+                        <img class="related-resource-image" src="${escape(resource.safeImageUrl)}"
+                             alt="${escape(resource.title)}" loading="lazy" decoding="async">
+                    </a>
+                ` : ''}
+                <div class="related-resource-copy">
+                    <span class="related-resource-type">${escape(labels[resource.type])}</span>
+                    <h4>${escape(resource.title)}</h4>
+                    ${resource.description ? `<p>${escape(resource.description)}</p>` : ''}
+                    ${resource.type === 'media' ? `
+                        <p class="related-resource-credit">
+                            ${resource.artist ? `By ${escape(resource.artist)} · ` : ''}
+                            ${resource.licenseUrl
+                                ? `<a href="${escape(this.getSafeExternalUrl(resource.licenseUrl, ['creativecommons.org']) || resource.safeSourceUrl)}" target="_blank" rel="noopener noreferrer">${escape(resource.license)}</a>`
+                                : escape(resource.license)}
+                        </p>
+                    ` : ''}
+                    <a class="related-resource-source" href="${escape(resource.safeSourceUrl)}" target="_blank" rel="noopener noreferrer">
+                        Source: ${escape(resource.source)} <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </article>
+        `).join('');
+        const status = errors.length
+            ? `<p class="related-resource-status" role="status">Some reference sources could not be reached. Definitions and saving still work.</p>`
+            : '';
+        const empty = safeResources.length
+            ? ''
+            : `<p class="related-resource-empty">${errors.length ? 'No references were returned this time.' : 'No matching phrase, film or openly licensed image was found.'}</p>`;
+        return `
+            <section class="related-resources" aria-label="Word references">
+                <div class="related-resources-heading">
+                    <div>
+                        <h3><i class="fas fa-compass" aria-hidden="true"></i> Language &amp; culture connections</h3>
+                        <p>Phrase definitions, film references and openly licensed images, with sources.</p>
+                    </div>
+                </div>
+                ${status}
+                <div class="related-resources-grid">${cards}</div>
+                ${empty}
+            </section>
+        `;
+    }
     
     showAIResult(wordData) {
         const resultDiv = document.getElementById('aiResult');
         const escape = (value) => this.escapeHtml(value);
-        const difficulty = ['easy', 'medium', 'hard'].includes(wordData.difficulty)
-            ? wordData.difficulty
-            : 'medium';
         const senses = Array.isArray(wordData.senses) ? wordData.senses : [];
         const ai = wordData.ai || null;
         const baseForm = ai?.baseForm || wordData.baseForm;
         const baseDefinition = ai?.baseDefinition || wordData.baseDefinition;
-        const googleUrl = `https://www.google.com/search?q=${encodeURIComponent(`define ${wordData.word}`)}`;
         
         const html = `
             <div class="ai-word-header">
@@ -675,7 +1062,7 @@ class DictionaryManager {
                     <div class="ai-word-title">${escape(wordData.word)}</div>
                     <div class="ai-word-meta">
                         <span class="ai-tag">${escape(wordData.partOfSpeech)}</span>
-                        <span class="ai-tag ${difficulty}">${difficulty}</span>
+                        ${senses.length ? `<span class="ai-tag">${senses.length} meanings</span>` : ''}
                     </div>
                 </div>
                 <button class="btn btn-sm" onclick="document.getElementById('aiResult').classList.remove('active')">
@@ -710,12 +1097,12 @@ class DictionaryManager {
                 <small>AI-generated; verify details against the dictionary sources.</small>
             </div>` : ''}
 
+            ${this.renderLearningAids(ai || wordData.learningAids)}
+
             ${wordData.aiMessage ? `<p>${escape(wordData.aiMessage)}</p>` : ''}
             ${wordData.aiError ? `<p role="alert">AI enrichment unavailable: ${escape(wordData.aiError)}</p>` : ''}
-            
-            <a class="btn btn-outline btn-sm" href="${escape(googleUrl)}" target="_blank" rel="noopener noreferrer">
-                <i class="fas fa-search"></i> Search Google
-            </a>
+
+            ${this.renderRelatedResources(wordData.relatedResources, wordData.relatedResourceErrors)}
             
             <div style="display: flex; gap: 12px; margin-top: 24px;">
                 <button class="btn btn-success" id="saveAIWord">
@@ -732,7 +1119,11 @@ class DictionaryManager {
             this.showAddWordModal(wordData.word, wordData);
         });
         
-        document.getElementById('saveAIWord').addEventListener('click', async () => {
+        document.getElementById('saveAIWord').addEventListener('click', async (event) => {
+            const saveButton = event.currentTarget;
+            const saveButtonMarkup = saveButton.innerHTML;
+            saveButton.disabled = true;
+            saveButton.textContent = 'Saving word…';
             const wordToSave = { ...wordData };
             if (ai) {
                 wordToSave.definition = wordData.definition || ai.explanation;
@@ -751,8 +1142,18 @@ class DictionaryManager {
                 ];
                 wordToSave.baseForm = ai.baseForm || wordData.baseForm || '';
                 wordToSave.baseDefinition = ai.baseDefinition || wordData.baseDefinition || '';
+                const learningAids = this.getLearningAids(ai);
+                if (learningAids) wordToSave.learningAids = learningAids;
             }
-            const savedWord = await this.addWord(wordToSave);
+            let savedWord;
+            try {
+                savedWord = await this.addWord(wordToSave);
+            } finally {
+                if (!savedWord) {
+                    saveButton.disabled = false;
+                    saveButton.innerHTML = saveButtonMarkup;
+                }
+            }
             if (savedWord) {
                 resultDiv.classList.remove('active');
                 document.getElementById('aiWordInput').value = '';
@@ -812,18 +1213,6 @@ class DictionaryManager {
                         
                         <div style="margin-bottom: 20px;">
                             <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-2);">
-                                <i class="fas fa-bolt"></i> Difficulty
-                            </label>
-                            <select id="formDifficulty" 
-                                    style="width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-2); color: var(--text-1);">
-                                <option value="easy" ${data?.difficulty === 'easy' ? 'selected' : ''}>Easy</option>
-                                <option value="medium" ${(data?.difficulty === 'medium' || !data) ? 'selected' : ''}>Medium</option>
-                                <option value="hard" ${data?.difficulty === 'hard' ? 'selected' : ''}>Hard</option>
-                            </select>
-                        </div>
-                        
-                        <div style="margin-bottom: 20px;">
-                            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-2);">
                                 <i class="fas fa-sync-alt"></i> Synonyms (comma separated)
                             </label>
                             <input type="text" id="formSynonyms" value="${escape(data?.synonyms?.join(', ') || '')}"
@@ -875,11 +1264,13 @@ class DictionaryManager {
         const partOfSpeech = document.getElementById('formPartOfSpeech').value;
         const inheritedSenses = this.editingWordData?.senses || [];
         const ai = this.editingWordData?.ai;
+        const learningAids = this.getLearningAids(
+            this.editingWordData?.learningAids || ai
+        );
         const wordData = {
             word: document.getElementById('formWord').value.trim(),
             definition,
             partOfSpeech,
-            difficulty: document.getElementById('formDifficulty').value,
             pronunciation: document.getElementById('formPronunciation').value.trim(),
             examples,
             synonyms: document.getElementById('formSynonyms').value.split(',').map(s => s.trim()).filter(s => s).slice(0, 20),
@@ -907,17 +1298,74 @@ class DictionaryManager {
                 }] : [])
             ]),
             baseForm: ai?.baseForm || this.editingWordData?.baseForm || '',
-            baseDefinition: ai?.baseDefinition || this.editingWordData?.baseDefinition || ''
+            baseDefinition: ai?.baseDefinition || this.editingWordData?.baseDefinition || '',
+            relatedResources: this.editingWordData?.relatedResources,
+            learningAids: learningAids || undefined
         };
         
-        const savedWord = await this.addWord(wordData);
-        if (savedWord) document.getElementById('wordModal').classList.remove('active');
+        const submitButton = document.querySelector('#wordForm button[type="submit"]');
+        const submitMarkup = submitButton.innerHTML;
+        submitButton.disabled = true;
+        submitButton.textContent = 'Saving word…';
+        let savedWord;
+        try {
+            savedWord = await this.addWord(wordData);
+        } finally {
+            if (!savedWord) {
+                submitButton.disabled = false;
+                submitButton.innerHTML = submitMarkup;
+            }
+        }
+        if (savedWord) {
+            document.getElementById('wordModal').classList.remove('active');
+        }
     }
     
     async addWord(wordData) {
+        let wordWithResources = { ...wordData };
+        const relatedResourcesPromise = Array.isArray(wordWithResources.relatedResources)
+            ? Promise.resolve({
+                items: wordWithResources.relatedResources,
+                errors: Array.isArray(wordWithResources.relatedResourceErrors)
+                    ? wordWithResources.relatedResourceErrors
+                    : []
+            })
+            : (async () => {
+            this.showToast('Finding sourced phrases and open-license media…', 'info');
+            return this.fetchRelatedResources(wordWithResources.word, wordWithResources.baseForm);
+        })();
+        const existingLearningAids = this.getLearningAids(
+            wordWithResources.learningAids || wordWithResources.ai
+        );
+        const enrichmentAlreadyAttempted = Boolean(
+            wordWithResources.ai || wordWithResources.aiMessage || wordWithResources.aiError
+        );
+        const learningAidsPromise = existingLearningAids
+            ? Promise.resolve({ learningAids: existingLearningAids, message: '' })
+            : enrichmentAlreadyAttempted
+                ? Promise.resolve({
+                    learningAids: null,
+                    message: wordWithResources.aiError || wordWithResources.aiMessage
+                })
+                : this.generateLearningAids(wordWithResources);
+        const [lookup, generatedAids] = await Promise.all([
+            relatedResourcesPromise,
+            learningAidsPromise
+        ]);
+        wordWithResources.relatedResources = lookup.items;
+        const learningAids = existingLearningAids || generatedAids.learningAids;
+        if (learningAids) wordWithResources.learningAids = learningAids;
+        else delete wordWithResources.learningAids;
+        const resourceErrors = lookup.errors;
+        const aiLearningAidMessage = generatedAids.message;
+        const persistedWordData = { ...wordWithResources };
+        delete persistedWordData.relatedResourceErrors;
+        delete persistedWordData.ai;
+        delete persistedWordData.aiMessage;
+        delete persistedWordData.aiError;
         const newWord = {
             id: Date.now() + Math.random(),
-            ...wordData,
+            ...persistedWordData,
             mastered: false,
             createdAt: new Date().toISOString(),
             updatedAt: new Date().toISOString()
@@ -928,24 +1376,15 @@ class DictionaryManager {
             `"${newWord.word}" sent to GitHub Actions`
         );
         if (!saved) return null;
-        return newWord;
-    }
-    
-    async toggleMastered(wordId) {
-        const word = this.words.find(w => w.id === wordId);
-        if (word) {
-            const operation = {
-                operation: 'mastered',
-                wordId,
-                wordText: word.word,
-                mastered: !word.mastered,
-                updatedAt: new Date().toISOString()
-            };
-            await this.saveRemoteOperation(
-                operation,
-                `"${word.word}" update sent to GitHub Actions`
-            );
+        const notices = [];
+        if (resourceErrors.length) {
+            notices.push('some reference sources were unavailable');
         }
+        if (aiLearningAidMessage) notices.push('AI memory aids were not generated');
+        if (!newWord.relatedResources.length && !resourceErrors.length) notices.push('no matching references were found');
+        const detail = notices.length ? `; ${notices.join('; ')}` : ` with ${newWord.relatedResources.length} sourced references and ${newWord.learningAids ? 'original AI learning aids' : 'no AI learning aids'}`;
+        this.showToast(`"${newWord.word}" queued${detail}.`, notices.length ? 'info' : 'success');
+        return newWord;
     }
     
     async deleteWord(wordId) {
@@ -965,12 +1404,7 @@ class DictionaryManager {
         const word = this.words.find(w => w.id === wordId);
         if (!word) return;
         const escape = (value) => this.escapeHtml(value);
-        const difficulty = ['easy', 'medium', 'hard'].includes(word.difficulty) ? word.difficulty : 'medium';
         const senses = this.getWordSenses(word);
-        const examples = this.uniqueValues(senses.flatMap(sense => sense.examples || []));
-        const synonyms = this.uniqueValues(senses.flatMap(sense => sense.synonyms || []));
-        const antonyms = this.uniqueValues(senses.flatMap(sense => sense.antonyms || []));
-        
         const modal = document.getElementById('wordModal');
         const modalBody = document.getElementById('wordModalBody');
         
@@ -992,21 +1426,11 @@ class DictionaryManager {
                         
                         <div class="meta-item">
                             <div class="meta-icon">
-                                <i class="fas fa-bolt"></i>
+                                <i class="fas fa-layer-group"></i>
                             </div>
                             <div class="meta-content">
-                                <h4>Difficulty</h4>
-                                <p><span class="word-badge ${difficulty}">${difficulty}</span></p>
-                            </div>
-                        </div>
-                        
-                        <div class="meta-item">
-                            <div class="meta-icon">
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="meta-content">
-                                <h4>Status</h4>
-                                <p><span class="word-badge ${word.mastered ? 'mastered' : ''}">${word.mastered ? 'Mastered' : 'Learning'}</span></p>
+                                <h4>Meanings</h4>
+                                <p>${senses.length}</p>
                             </div>
                         </div>
                         
@@ -1022,13 +1446,33 @@ class DictionaryManager {
                     </div>
                     
                     <div class="definition-box">
-                        <h3>Definitions &amp; Sources</h3>
+                        <h3>Meanings, examples &amp; word relations</h3>
                         ${senses.map((sense, index) => `
                             <div class="definition-content" style="margin-bottom: 16px;">
                                 <strong>${escape(sense.partOfSpeech || 'Meaning')} · ${index + 1}</strong>
                                 <p>${escape(sense.definition)}</p>
                                 <small>${escape((sense.sources || []).join(', ') || 'Dictionary')}</small>
                                 ${sense.sourceUrl ? `<a href="${escape(sense.sourceUrl)}" target="_blank" rel="noopener noreferrer">Open source</a>` : ''}
+                                ${sense.examples && sense.examples.length ? `
+                                    <div class="sense-detail-group">
+                                        <h4>Examples</h4>
+                                        <ul>${sense.examples.map(example => `<li>${escape(example)}</li>`).join('')}</ul>
+                                    </div>
+                                ` : ''}
+                                ${sense.synonyms && sense.synonyms.length || sense.antonyms && sense.antonyms.length ? `
+                                    <div class="sense-relations">
+                                        ${sense.synonyms && sense.synonyms.length ? `
+                                            <div><h4>Synonyms</h4><div class="tags-container">
+                                                ${sense.synonyms.map(value => `<span class="ai-tag synonym">${escape(value)}</span>`).join('')}
+                                            </div></div>
+                                        ` : ''}
+                                        ${sense.antonyms && sense.antonyms.length ? `
+                                            <div><h4>Antonyms</h4><div class="tags-container">
+                                                ${sense.antonyms.map(value => `<span class="ai-tag antonym">${escape(value)}</span>`).join('')}
+                                            </div></div>
+                                        ` : ''}
+                                    </div>
+                                ` : ''}
                             </div>
                         `).join('')}
                         ${word.baseForm && word.baseForm.toLocaleLowerCase() !== word.word.toLocaleLowerCase() ? `
@@ -1050,58 +1494,15 @@ class DictionaryManager {
                     </div>
                     ` : ''}
                     
-                    ${examples.length > 0 ? `
-                    <div>
-                        <h3 style="font-size: 16px; margin-bottom: 12px; color: var(--text-2);">
-                            <i class="fas fa-comment"></i> Examples
-                        </h3>
-                        <div class="examples-list">
-                            ${examples.map(ex => `<div class="example-item">${escape(ex)}</div>`).join('')}
-                        </div>
-                    </div>
-                    ` : ''}
-                    
-                    ${synonyms.length > 0 || antonyms.length > 0 ? `
-                    <div class="synonyms-antonyms">
-                        ${synonyms.length > 0 ? `
-                        <div>
-                            <h3 style="font-size: 16px; margin-bottom: 12px; color: var(--text-2);">
-                                <i class="fas fa-sync-alt"></i> Synonyms
-                            </h3>
-                            <div class="tags-container">
-                                ${synonyms.map(syn => `<span class="ai-tag synonym">${escape(syn)}</span>`).join('')}
-                            </div>
-                        </div>
-                        ` : ''}
-                        
-                        ${antonyms.length > 0 ? `
-                        <div>
-                            <h3 style="font-size: 16px; margin-bottom: 12px; color: var(--text-2);">
-                                <i class="fas fa-random"></i> Antonyms
-                            </h3>
-                            <div class="tags-container">
-                                ${antonyms.map(ant => `<span class="ai-tag antonym">${escape(ant)}</span>`).join('')}
-                            </div>
-                        </div>
-                        ` : ''}
-                    </div>
-                    ` : ''}
-                    
-                    <div style="margin-top: auto;">
-                        <div style="display: flex; gap: 12px;">
-                            <button class="btn ${word.mastered ? 'btn-warning' : 'btn-success'}" id="toggleWordMastered" style="flex: 1;">
-                                <i class="fas fa-star"></i> ${word.mastered ? 'Unmark Mastered' : 'Mark as Mastered'}
-                            </button>
-                            <button class="btn btn-danger" id="deleteViewedWord" style="flex: 1;">
-                                <i class="fas fa-trash"></i> Delete
-                            </button>
-                        </div>
-                    </div>
+                    ${this.renderRelatedResources(word.relatedResources || [])}
+                    ${this.renderLearningAids(word.learningAids)}
+                    <button class="btn btn-danger" id="deleteViewedWord">
+                        <i class="fas fa-trash"></i> Delete word
+                    </button>
                 </div>
             </div>
         `;
         
-        document.getElementById('toggleWordMastered').addEventListener('click', () => this.toggleMastered(word.id));
         document.getElementById('deleteViewedWord').addEventListener('click', () => this.deleteWord(word.id));
         modal.classList.add('active');
     }
@@ -1110,105 +1511,140 @@ class DictionaryManager {
     renderWordList(search = '') {
         const grid = document.getElementById('wordsGrid');
         const emptyState = document.getElementById('emptyState');
-        
-        let filteredWords = this.words.filter(word => {
-            if (search) {
-                const searchLower = search.toLowerCase();
-                const searchableText = [
-                    word.word,
-                    ...this.getWordSenses(word).map(sense => sense.definition)
-                ].join(' ').toLowerCase();
-                if (!searchableText.includes(searchLower)) {
-                    return false;
-                }
-            }
-            
-            switch(this.currentFilter) {
-                case 'mastered': return word.mastered;
-                case 'learning': return !word.mastered;
-                case 'difficult': return word.difficulty === 'hard';
-                case 'recent': 
-                    const weekAgo = new Date();
-                    weekAgo.setDate(weekAgo.getDate() - 7);
-                    return new Date(word.createdAt) > weekAgo;
-                default: return true;
-            }
+
+        const searchLower = (search || document.getElementById('searchInput').value).trim().toLocaleLowerCase();
+        const filteredWords = this.words.filter(word => {
+            const senses = this.getWordSenses(word);
+            const searchableText = [
+                word.word,
+                word.definition,
+                word.partOfSpeech,
+                word.baseForm,
+                word.baseDefinition,
+                ...(word.relatedResources || []).flatMap(resource => [resource.title, resource.description]),
+                word.learningAids?.memoryHook,
+                word.learningAids?.adLine,
+                ...senses.flatMap(sense => [
+                    sense.definition,
+                    ...(sense.examples || []),
+                    ...(sense.synonyms || []),
+                    ...(sense.antonyms || [])
+                ])
+            ].join(' ').toLocaleLowerCase();
+            const matchesSearch = !searchLower || searchableText.includes(searchLower);
+            const matchesPartOfSpeech = this.currentPartOfSpeech === 'all' ||
+                senses.some(sense => (sense.partOfSpeech || word.partOfSpeech).toLocaleLowerCase() === this.currentPartOfSpeech);
+            return matchesSearch && matchesPartOfSpeech;
         });
-        
-        filteredWords.sort((a, b) => a.word.localeCompare(b.word));
-        
+
+        if (this.currentSort === 'newest') {
+            filteredWords.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+        } else if (this.currentSort === 'meanings') {
+            filteredWords.sort((a, b) => this.getWordSenses(b).length - this.getWordSenses(a).length ||
+                a.word.localeCompare(b.word));
+        } else {
+            filteredWords.sort((a, b) => a.word.localeCompare(b.word));
+        }
+
+        const visibleWords = filteredWords.slice(0, this.visibleWordCount);
+        document.getElementById('resultCount').textContent =
+            `${filteredWords.length} ${filteredWords.length === 1 ? 'word' : 'words'}`;
+        const loadMoreWrap = document.getElementById('loadMoreWrap');
+        loadMoreWrap.classList.toggle('active', visibleWords.length < filteredWords.length);
+        document.getElementById('loadMoreBtn').textContent =
+            `Show ${Math.min(this.pageSize, filteredWords.length - visibleWords.length)} more words`;
+
         if (filteredWords.length === 0) {
             grid.innerHTML = '';
             emptyState.classList.add('active');
+            const noWords = this.words.length === 0;
+            document.getElementById('emptyStateTitle').textContent =
+                noWords ? 'Your word shelf is waiting' : 'No matching words';
+            document.getElementById('emptyStateMessage').textContent =
+                noWords
+                    ? 'Look up a word or add one manually to start building your shared vocabulary.'
+                    : 'Try a different search or clear the selected word-type filter.';
+            document.getElementById('startAI').hidden = !noWords;
+            document.getElementById('addFirstWord').hidden = !noWords;
             return;
         }
         
         emptyState.classList.remove('active');
         
-        grid.innerHTML = filteredWords.map(word => `
+        grid.innerHTML = visibleWords.map(word => {
+            const senses = this.getWordSenses(word);
+            const relations = senses.flatMap((sense, index) => [
+                ...(sense.synonyms || []).slice(0, 2).map(value => ({ value, type: 'synonym', index })),
+                ...(sense.antonyms || []).slice(0, 1).map(value => ({ value, type: 'antonym', index }))
+            ]).slice(0, 5);
+            const example = senses.flatMap(sense => sense.examples || []).find(Boolean);
+            return `
             <div class="word-card" data-word-id="${this.escapeHtml(word.id)}">
                 <div class="word-header">
-                    <h3 class="word-title">${this.escapeHtml(word.word)}</h3>
-                    <span class="word-badge ${['easy', 'medium', 'hard'].includes(word.difficulty) ? word.difficulty : 'medium'}">${['easy', 'medium', 'hard'].includes(word.difficulty) ? word.difficulty : 'medium'}</span>
+                    <div>
+                        <h3 class="word-title">${this.escapeHtml(word.word)}</h3>
+                        ${word.pronunciation ? `<span class="word-pronunciation">${this.escapeHtml(word.pronunciation)}</span>` : ''}
+                    </div>
+                    ${senses.length > 1 ? `<span class="meaning-count">${senses.length} meanings</span>` : ''}
                 </div>
+                <span class="card-sense-label">${this.escapeHtml(senses[0]?.partOfSpeech || word.partOfSpeech || 'Meaning')}</span>
                 <p class="word-definition">${this.escapeHtml(word.definition)}</p>
+                <div class="card-relations">
+                    ${relations.map(relation => `<span class="relation-chip ${relation.type}" title="Meaning ${relation.index + 1}">${this.escapeHtml(relation.value)}</span>`).join('')}
+                </div>
+                ${example ? `<p class="word-example-preview">“${this.escapeHtml(example)}”</p>` : ''}
                 <div class="word-footer">
                     <div class="word-meta">
-                        <span class="word-tag">${this.escapeHtml(word.partOfSpeech)}</span>
-                        ${this.getWordSenses(word).length > 1 ? `<span class="word-tag">${this.getWordSenses(word).length} meanings</span>` : ''}
-                        ${word.mastered ? '<span class="word-tag" style="background: rgba(59,130,246,0.1); color: var(--info);">Mastered</span>' : ''}
+                        <span class="word-tag">${this.escapeHtml(word.partOfSpeech || 'word')}</span>
+                        <span class="word-tag">${this.escapeHtml(new Date(word.createdAt).toLocaleDateString())}</span>
                     </div>
                     <div class="word-actions">
-                        <button class="btn-icon" data-word-action="toggle" title="${word.mastered ? 'Unmark mastered' : 'Mark as mastered'}">
-                            <i class="fas fa-star" style="${word.mastered ? 'color: var(--info);' : 'color: var(--text-3);'}"></i>
-                        </button>
-                        <button class="btn-icon" data-word-action="delete" title="Delete">
-                            <i class="fas fa-trash" style="color: var(--danger);"></i>
-                        </button>
+                        <span class="word-open-hint">View details <i class="fas fa-arrow-right"></i></span>
                     </div>
                 </div>
             </div>
-        `).join('');
+        `}).join('');
         grid.querySelectorAll('.word-card').forEach(card => {
             const word = this.words.find(item => String(item.id) === card.dataset.wordId);
             if (!word) return;
 
-            card.addEventListener('click', (event) => {
-                if (!event.target.closest('[data-word-action]')) this.viewWord(word.id);
-            });
-            card.querySelectorAll('[data-word-action]').forEach(button => {
-                button.addEventListener('click', (event) => {
-                    event.stopPropagation();
-                    if (button.dataset.wordAction === 'toggle') this.toggleMastered(word.id);
-                    if (button.dataset.wordAction === 'delete') this.deleteWord(word.id);
-                });
+            card.setAttribute('role', 'button');
+            card.setAttribute('tabindex', '0');
+            card.setAttribute('aria-label', `View ${word.word}`);
+            card.addEventListener('click', () => this.viewWord(word.id));
+            card.addEventListener('keydown', event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    this.viewWord(word.id);
+                }
             });
         });
-    }
-    
-    setFilter(filter) {
-        this.currentFilter = filter;
-        
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.filter === filter);
-        });
-        
-        this.renderWordList(document.getElementById('searchInput').value);
     }
     
     updateStats() {
         document.getElementById('totalWords').textContent = this.words.length;
-        
-        const mastered = this.words.filter(w => w.mastered).length;
-        document.getElementById('masteredWords').textContent = mastered;
-        
-        const weekAgo = new Date();
-        weekAgo.setDate(weekAgo.getDate() - 7);
-        const recent = this.words.filter(w => new Date(w.createdAt) > weekAgo).length;
-        document.getElementById('recentWords').textContent = recent;
-        
-        const difficult = this.words.filter(w => w.difficulty === 'hard').length;
-        document.getElementById('difficultWords').textContent = difficult;
+        document.getElementById('totalMeanings').textContent =
+            this.words.reduce((total, word) => total + this.getWordSenses(word).length, 0);
+        const relations = new Set();
+        this.words.forEach(word => this.getWordSenses(word).forEach(sense => {
+            (sense.synonyms || []).forEach(value => relations.add(`synonym:${value.toLocaleLowerCase()}`));
+            (sense.antonyms || []).forEach(value => relations.add(`antonym:${value.toLocaleLowerCase()}`));
+        }));
+        document.getElementById('totalRelations').textContent = relations.size;
+
+        const select = document.getElementById('partOfSpeechFilter');
+        const selected = this.currentPartOfSpeech;
+        const parts = [...new Set(this.words.flatMap(word =>
+            this.getWordSenses(word).map(sense => (sense.partOfSpeech || word.partOfSpeech || '').trim())
+        ).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+        select.innerHTML = '<option value="all">All word types</option>' +
+            parts.map(part => `<option value="${this.escapeHtml(part.toLocaleLowerCase())}">${this.escapeHtml(part)}</option>`).join('');
+        if ([...select.options].some(option => option.value === selected)) {
+            select.value = selected;
+        } else {
+            this.currentPartOfSpeech = 'all';
+            select.value = 'all';
+        }
     }
     
     exportDictionary() {

@@ -4,6 +4,9 @@ const OWNER = 'Atharv-Chaudhari';
 const REPOSITORY = 'Dictionary-Manager';
 const MAX_ID_LENGTH = 32;
 const MAX_SENSES = 20;
+const MAX_RELATED_RESOURCES = 8;
+const MAX_MEMORY_HOOK_LENGTH = 600;
+const MAX_AD_LINE_LENGTH = 240;
 const MAX_OPERATION_BYTES = 100000;
 
 function isValidId(value) {
@@ -71,6 +74,15 @@ function isValidOperation(value) {
             return false;
         }
     };
+    const validUrlHost = (value, hosts) => {
+        if (typeof value !== 'string' || value.length > 2048) return false;
+        try {
+            const url = new URL(value);
+            return url.protocol === 'https:' && hosts.includes(url.hostname);
+        } catch {
+            return false;
+        }
+    };
     const validSense = (sense) => sense
         && typeof sense === 'object'
         && !Array.isArray(sense)
@@ -84,6 +96,52 @@ function isValidOperation(value) {
         && validStringArray(sense.sources, 8, 200)
         && (sense.source === undefined || (typeof sense.source === 'string' && sense.source.length <= 200))
         && validHttpsUrl(sense.sourceUrl);
+    const validRelatedResource = (resource) => {
+        if (!resource || typeof resource !== 'object' || Array.isArray(resource)) return false;
+        const validTypeAndSource = (
+            (resource.type === 'phrase' && resource.source === 'Wiktionary')
+            || ((resource.type === 'film' || resource.type === 'proverb') && resource.source === 'Wikiquote')
+            || (resource.type === 'media' && resource.source === 'Wikimedia Commons')
+        );
+        if (!validTypeAndSource
+            || typeof resource.title !== 'string'
+            || !resource.title.trim()
+            || resource.title.length > 200
+            || typeof resource.description !== 'string'
+            || resource.description.length > 500) return false;
+
+        const sourceHosts = resource.source === 'Wiktionary'
+            ? ['en.wiktionary.org']
+            : resource.source === 'Wikiquote'
+                ? ['en.wikiquote.org']
+                : ['commons.wikimedia.org'];
+        if (!validUrlHost(resource.sourceUrl, sourceHosts)) return false;
+        if (resource.type !== 'media') {
+            return resource.imageUrl === undefined
+                && resource.artist === undefined
+                && resource.license === undefined
+                && resource.licenseUrl === undefined;
+        }
+        return validUrlHost(resource.imageUrl, ['thumb.wikimedia.org', 'upload.wikimedia.org'])
+            && typeof resource.license === 'string'
+            && resource.license.trim().length > 0
+            && resource.license.length <= 100
+            && (resource.artist === undefined || (typeof resource.artist === 'string' && resource.artist.length <= 180))
+            && (resource.licenseUrl === undefined
+                || resource.licenseUrl === ''
+                || validUrlHost(resource.licenseUrl, ['creativecommons.org']));
+    };
+    const validLearningAids = (learningAids) => learningAids
+        && typeof learningAids === 'object'
+        && !Array.isArray(learningAids)
+        && (learningAids.memoryHook === undefined
+            || (typeof learningAids.memoryHook === 'string' && learningAids.memoryHook.length <= MAX_MEMORY_HOOK_LENGTH))
+        && (learningAids.adLine === undefined
+            || (typeof learningAids.adLine === 'string' && learningAids.adLine.length <= MAX_AD_LINE_LENGTH))
+        && Boolean(
+            (typeof learningAids.memoryHook === 'string' && learningAids.memoryHook.trim())
+            || (typeof learningAids.adLine === 'string' && learningAids.adLine.trim())
+        );
 
     return isValidId(word.id)
         && typeof value.word.word === 'string'
@@ -103,6 +161,11 @@ function isValidOperation(value) {
             || (Array.isArray(word.senses) && word.senses.length <= MAX_SENSES && word.senses.every(validSense)))
         && (word.baseForm === undefined || (typeof word.baseForm === 'string' && word.baseForm.length <= 200))
         && (word.baseDefinition === undefined || (typeof word.baseDefinition === 'string' && word.baseDefinition.length <= 10000))
+        && (word.relatedResources === undefined
+            || (Array.isArray(word.relatedResources)
+                && word.relatedResources.length <= MAX_RELATED_RESOURCES
+                && word.relatedResources.every(validRelatedResource)))
+        && (word.learningAids === undefined || validLearningAids(word.learningAids))
         && (word.mastered === undefined || typeof word.mastered === 'boolean')
         && isValidDate(word.createdAt)
         && isValidDate(word.updatedAt);
@@ -156,6 +219,25 @@ function normalizeOperation(operation) {
     }
     if (word.baseForm) normalizedWord.baseForm = word.baseForm.trim();
     if (word.baseDefinition) normalizedWord.baseDefinition = word.baseDefinition.trim();
+    if (Array.isArray(word.relatedResources)) {
+        normalizedWord.relatedResources = word.relatedResources.map(resource => ({
+            type: resource.type,
+            title: resource.title.trim(),
+            description: resource.description.trim(),
+            source: resource.source,
+            sourceUrl: resource.sourceUrl,
+            ...(resource.imageUrl ? { imageUrl: resource.imageUrl } : {}),
+            ...(resource.artist ? { artist: resource.artist.trim() } : {}),
+            ...(resource.license ? { license: resource.license.trim() } : {}),
+            ...(resource.licenseUrl ? { licenseUrl: resource.licenseUrl } : {})
+        }));
+    }
+    if (word.learningAids) {
+        normalizedWord.learningAids = {
+            ...(word.learningAids.memoryHook ? { memoryHook: word.learningAids.memoryHook.trim().slice(0, MAX_MEMORY_HOOK_LENGTH) } : {}),
+            ...(word.learningAids.adLine ? { adLine: word.learningAids.adLine.trim().slice(0, MAX_AD_LINE_LENGTH) } : {})
+        };
+    }
 
     return {
         operation: 'upsert',

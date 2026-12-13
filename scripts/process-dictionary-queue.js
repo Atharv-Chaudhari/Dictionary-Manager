@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const MAX_RELATED_RESOURCES = 8;
 
 function uniqueStrings(values) {
     const result = [];
@@ -14,6 +15,60 @@ function uniqueStrings(values) {
         }
     }
     return result;
+}
+
+function mergeRelatedResources(...groups) {
+    const merged = [];
+    const positions = new Map();
+    for (const resource of groups.flat()) {
+        if (!resource || typeof resource !== 'object' || Array.isArray(resource)
+            || typeof resource.sourceUrl !== 'string'
+            || typeof resource.title !== 'string'
+            || typeof resource.description !== 'string') continue;
+        const key = resource.sourceUrl;
+        if (!positions.has(key)) {
+            positions.set(key, merged.length);
+            merged.push({ ...resource });
+            continue;
+        }
+        const existing = merged[positions.get(key)];
+        for (const field of ['imageUrl', 'artist', 'license', 'licenseUrl']) {
+            if (!existing[field] && resource[field]) existing[field] = resource[field];
+        }
+    }
+    return merged.slice(0, MAX_RELATED_RESOURCES);
+}
+
+function normalizeLearningAids(value) {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+    const learningAids = {
+        ...(typeof value.memoryHook === 'string' && value.memoryHook.trim()
+            ? { memoryHook: value.memoryHook.trim().slice(0, 600) }
+            : {}),
+        ...(typeof value.adLine === 'string' && value.adLine.trim()
+            ? { adLine: value.adLine.trim().slice(0, 240) }
+            : {})
+    };
+    return Object.keys(learningAids).length ? learningAids : null;
+}
+
+function mergeLearningAids(existing, incoming) {
+    const current = normalizeLearningAids(existing) || {};
+    const next = normalizeLearningAids(incoming) || {};
+    return normalizeLearningAids({ ...current, ...next });
+}
+
+function entryRelatedResources(entry) {
+    if (!Array.isArray(entry.relatedResources)) return [];
+    return entry.relatedResources.filter(resource =>
+        resource
+        && typeof resource === 'object'
+        && typeof resource.type === 'string'
+        && typeof resource.source === 'string'
+        && typeof resource.title === 'string'
+        && typeof resource.description === 'string'
+        && typeof resource.sourceUrl === 'string'
+    );
 }
 
 function wordKey(value) {
@@ -103,12 +158,29 @@ function normalizeEntry(entry) {
     const normalized = { ...entry, word: typeof entry.word === 'string' ? entry.word.trim() : '' };
     wordKey(normalized.word);
     normalized.senses = entrySenses(entry);
+    const learningAids = normalizeLearningAids(entry.learningAids);
+    if (learningAids) normalized.learningAids = learningAids;
+    else delete normalized.learningAids;
+    if (Array.isArray(entry.relatedResources)) {
+        normalized.relatedResources = mergeRelatedResources(entryRelatedResources(entry));
+    } else {
+        delete normalized.relatedResources;
+    }
     return refreshEntryFields(normalized);
 }
 
 function mergeEntry(existing, incoming) {
     const merged = { ...existing };
     merged.senses = mergeSenses(entrySenses(existing), entrySenses(incoming));
+    const learningAids = mergeLearningAids(existing.learningAids, incoming.learningAids);
+    if (learningAids) merged.learningAids = learningAids;
+    const relatedResources = mergeRelatedResources(
+        entryRelatedResources(existing),
+        entryRelatedResources(incoming)
+    );
+    if (relatedResources.length || Array.isArray(existing.relatedResources) || Array.isArray(incoming.relatedResources)) {
+        merged.relatedResources = relatedResources;
+    }
     merged.baseForm = incoming.baseForm || existing.baseForm;
     merged.baseDefinition = incoming.baseDefinition || existing.baseDefinition;
     merged.pronunciation = existing.pronunciation || incoming.pronunciation;
