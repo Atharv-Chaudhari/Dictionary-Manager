@@ -2738,7 +2738,7 @@
       "source": "Dictionary sources",
       "mastered": false,
       "createdAt": "2026-12-09T17:47:25.006Z",
-      "updatedAt": "2026-12-09T17:47:25.006Z",
+      "updatedAt": "2026-12-13T13:11:08.686Z",
       "senses": [
         {
           "definition": "To seize power from another, usually by illegitimate means.",
@@ -2787,7 +2787,8 @@
       ],
       "sources": [
         "Free Dictionary"
-      ]
+      ],
+      "relatedResources": []
     },
     {
       "id": 1796838469323.1604,
@@ -2802,7 +2803,7 @@
       "source": "Dictionary sources",
       "mastered": false,
       "createdAt": "2026-12-09T17:47:49.323Z",
-      "updatedAt": "2026-12-09T17:47:49.323Z",
+      "updatedAt": "2026-12-13T13:11:11.879Z",
       "senses": [
         {
           "definition": "Deliberate, often calculated, disregard for trust or faith.",
@@ -2840,6 +2841,32 @@
       ],
       "sources": [
         "Free Dictionary"
+      ],
+      "relatedResources": [
+        {
+          "type": "phrase",
+          "title": "stab in the back",
+          "description": "An act of betrayal or treachery.",
+          "source": "Wiktionary",
+          "sourceUrl": "https://en.wiktionary.org/wiki/stab_in_the_back"
+        },
+        {
+          "type": "proverb",
+          "title": "English proverbs (alphabetically by proverb)",
+          "description": "List of English proverbs alphabetically ordered",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/English_proverbs_(alphabetically_by_proverb)"
+        },
+        {
+          "type": "media",
+          "title": "Stab-in-the-back postcard.jpg",
+          "description": "Illustration of the \"Stab-in-the-Back\" legend (de:Dolchstoßlegende) from an Austrian postcard, 1919",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stab-in-the-back_postcard.jpg",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/06/Stab-in-the-back_postcard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "artist": "Unknown authorUnknown author",
+          "license": "Public domain"
+        }
       ]
     },
     {
@@ -2855,7 +2882,7 @@
       "source": "Dictionary sources",
       "mastered": false,
       "createdAt": "2026-12-09T17:48:01.530Z",
-      "updatedAt": "2026-12-09T17:48:01.530Z",
+      "updatedAt": "2026-12-13T13:11:14.678Z",
       "senses": [
         {
           "definition": "A sibilant noise (e.g. \"psshh\") made by birders and ornithologists to attract small birds.",
@@ -2915,6 +2942,22 @@
       ],
       "sources": [
         "Free Dictionary"
+      ],
+      "relatedResources": [
+        {
+          "type": "film",
+          "title": "Still Game",
+          "description": "BBC television program",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Still_Game"
+        },
+        {
+          "type": "film",
+          "title": "Andromeda (TV series)",
+          "description": "2000-2005 Canadian-American science fiction television series",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Andromeda_(TV_series)"
+        }
       ]
     },
     {
@@ -5989,13 +6032,13 @@
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-13T13:11:09.422Z",
+    "lastSync": "2026-12-13T13:11:18.233Z",
     "totalWords": 74,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
     "trigger": "repository_dispatch",
-    "processedRequests": 4,
+    "processedRequests": 3,
     "processedRequestIds": [
       "7899fce3-4181-4de8-8529-88e6f050df7a",
       "b5205d54-a05a-43c3-91eb-f39146c1c180",
@@ -6088,7 +6131,10 @@
       "a475ae94-8146-44ad-9ed0-46af58433c4d",
       "65cc8af1-90f7-47fd-bac1-be69af4e29e6",
       "44faf910-423e-45d2-adc2-78f090dfd421",
-      "68b7c608-095f-4012-b5a7-b03f24f7a553"
+      "68b7c608-095f-4012-b5a7-b03f24f7a553",
+      "55c72747-0386-4e64-ab36-97dd30183c36",
+      "d21610b8-f329-45ee-ad93-7c3ba7ea195e",
+      "b9db9f8f-7d90-464c-befa-48b516ef9f17"
     ]
   }
 }
