@@ -9251,11 +9251,81 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1797255486902.7686,
+      "word": "Litigate",
+      "definition": "(construed with on) To go to law; to carry on a lawsuit.",
+      "partOfSpeech": "verb",
+      "difficulty": "medium",
+      "pronunciation": "/litiɡeɪt/",
+      "examples": [
+        "you can't keep litigating this same point!"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-14T13:38:06.902Z",
+      "updatedAt": "2026-12-14T13:38:06.902Z",
+      "senses": [
+        {
+          "definition": "(construed with on) To go to law; to carry on a lawsuit.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To contest in law.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "(transferred sense) To dispute; to fight over.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "you can't keep litigating this same point!"
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "relatedResources": [
+        {
+          "type": "media",
+          "title": "Stanislav Batryn Lions Litigate Director UNIAN 2013.jpg",
+          "description": "Stanislav Batryn Lions Litigate Director UNIAN 2013",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stanislav_Batryn_Lions_Litigate_Director_UNIAN_2013.jpg",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/18/Stanislav_Batryn_Lions_Litigate_Director_UNIAN_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "artist": "Батрин Станіслав Віталійович",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-14T13:36:25.195Z",
-    "totalWords": 97,
+    "lastSync": "2026-12-14T13:38:16.812Z",
+    "totalWords": 98,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -9419,7 +9489,8 @@
       "94948b2b-9a78-4b22-9bda-010f71abd810",
       "d205d6a0-b0ce-48e5-8b94-0376d93e5064",
       "e38eafa1-fbc4-42e5-8b22-82de5aafa846",
-      "fd89814b-f0ad-4489-9a4b-116b58c8d4e4"
+      "fd89814b-f0ad-4489-9a4b-116b58c8d4e4",
+      "68c9cf9c-b4b4-4e30-b81d-b8d9aab9c6d0"
     ]
   }
 }
