@@ -7799,11 +7799,94 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1797252926756.6704,
+      "word": "vicinity",
+      "definition": "Proximity; the state of being near.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/vəˈsɪnəti/",
+      "examples": [
+        "There was a crackling sound in the vicinity of my right ear.",
+        "There is a hurricane in the vicinity of the Bahamas.",
+        "I weigh in the vicinity of 80kg."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-14T12:55:26.756Z",
+      "updatedAt": "2026-12-14T12:55:26.756Z",
+      "senses": [
+        {
+          "definition": "Proximity; the state of being near.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "There was a crackling sound in the vicinity of my right ear."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Neighbourhood; nearby region; surrounding area.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "There is a hurricane in the vicinity of the Bahamas."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Approximate size or amount.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "I weigh in the vicinity of 80kg."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "relatedResources": [
+        {
+          "type": "phrase",
+          "title": "in the ballpark",
+          "description": "In the same general vicinity (as); somewhat similar (to); typically construed with of.",
+          "source": "Wiktionary",
+          "sourceUrl": "https://en.wiktionary.org/wiki/in_the_ballpark"
+        },
+        {
+          "type": "media",
+          "title": "Bergen city centre and surroundings Panorama edited.jpg",
+          "description": "Panorama of the city centre of Bergen, Norway, and some of its surroundings. The island of Askøy is in the background.",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bergen_city_centre_and_surroundings_Panorama_edited.jpg",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Bergen_city_centre_and_surroundings_Panorama_edited.jpg/960px-Bergen_city_centre_and_surroundings_Panorama_edited.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "Aqwis",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-14T12:29:45.693Z",
-    "totalWords": 83,
+    "lastSync": "2026-12-14T12:55:37.446Z",
+    "totalWords": 84,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -7953,7 +8036,8 @@
       "4c5d56ec-a181-4c99-b52e-05de148657eb",
       "0fe1d884-dc8d-4bb8-9149-903c320dfff8",
       "565ec797-63b9-476a-9a30-99261acae086",
-      "ed32dde3-6df7-432e-a55f-22b06c013909"
+      "ed32dde3-6df7-432e-a55f-22b06c013909",
+      "6cc0e1c7-27d1-4353-956c-1bd5ce977c6f"
     ]
   }
 }
