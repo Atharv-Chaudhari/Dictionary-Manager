@@ -9071,11 +9071,97 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1797255270856.3545,
+      "word": "Chomping",
+      "definition": "To bite or chew loudly or heavily.",
+      "partOfSpeech": "verb",
+      "difficulty": "medium",
+      "pronunciation": "",
+      "examples": [
+        "The dog chomped on the treat and swallowed it in one gulp."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-14T13:34:30.856Z",
+      "updatedAt": "2026-12-14T13:34:30.856Z",
+      "senses": [
+        {
+          "definition": "To bite or chew loudly or heavily.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "The dog chomped on the treat and swallowed it in one gulp."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "(Perl) To remove the final character from (a text string) if it is a newline (or, less commonly, some other programmer-specified character).",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "The sound or action of one who chomps.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "baseForm": "chomp",
+      "baseDefinition": "The act of chomping (see below)",
+      "relatedResources": [
+        {
+          "type": "film",
+          "title": "Pac-Man (TV series)",
+          "description": "American animated television series from 1982–1983",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Pac-Man_(TV_series)"
+        },
+        {
+          "type": "film",
+          "title": "The Land Before Time V: The Mysterious Island",
+          "description": "1997 animated film directed by Charles Grosvenor",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/The_Land_Before_Time_V%3A_The_Mysterious_Island"
+        },
+        {
+          "type": "media",
+          "title": "Chomp beispiel.png",
+          "description": "Beispiel zum Chomp-Spiel - Example for the game Chomp",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chomp_beispiel.png",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Chomp_beispiel.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "artist": "Manfred Boergens",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-14T13:32:26.562Z",
-    "totalWords": 95,
+    "lastSync": "2026-12-14T13:34:41.508Z",
+    "totalWords": 96,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -9237,7 +9323,8 @@
       "e7441fdc-8af2-4cd4-827a-65167c2b9ae7",
       "d47a7986-a92a-44af-8fbe-cf5d31b07c01",
       "94948b2b-9a78-4b22-9bda-010f71abd810",
-      "d205d6a0-b0ce-48e5-8b94-0376d93e5064"
+      "d205d6a0-b0ce-48e5-8b94-0376d93e5064",
+      "e38eafa1-fbc4-42e5-8b22-82de5aafa846"
     ]
   }
 }
