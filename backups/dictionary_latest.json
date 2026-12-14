@@ -7968,11 +7968,119 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1797253073622.4883,
+      "word": "devour",
+      "definition": "To eat quickly, greedily, hungrily, or ravenously.",
+      "partOfSpeech": "verb",
+      "difficulty": "medium",
+      "pronunciation": "/dɪˈvaʊ(w)ə(ɹ)/",
+      "examples": [
+        "The fire was devouring the building.",
+        "She intended to devour the book.",
+        "After the death of his wife, he was devoured by grief."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-14T12:57:53.622Z",
+      "updatedAt": "2026-12-14T12:57:53.623Z",
+      "senses": [
+        {
+          "definition": "To eat quickly, greedily, hungrily, or ravenously.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To rapidly destroy, engulf, or lay waste.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "The fire was devouring the building."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To take in avidly with the intellect or with one's gaze.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "She intended to devour the book."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To absorb or engross the mind fully, especially in a destructive manner.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "After the death of his wife, he was devoured by grief."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "relatedResources": [
+        {
+          "type": "proverb",
+          "title": "French proverbs",
+          "description": "A sourced collection of traditional sayings; check the page for entries related to this word.",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/French_proverbs"
+        },
+        {
+          "type": "proverb",
+          "title": "German proverbs",
+          "description": "A sourced collection of traditional sayings; check the page for entries related to this word.",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/German_proverbs"
+        },
+        {
+          "type": "film",
+          "title": "Dogora",
+          "description": "1964 film by Ishirō Honda",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Dogora"
+        },
+        {
+          "type": "media",
+          "title": "Devour The Day Blitzmas 2015 (133252833).jpeg",
+          "description": "500px provided description: Devour the Day is an American hard rock band founded by former Egypt Central members Joey \"Chicago\" Walser and Blake Allison in 2012.[ [#show ,#rock ,#concert ,#music ,#live ,#performance ,#stage ,#band ,#musician ,#metal ,#live music ,#concert photography ,#music photogr",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Devour_The_Day_Blitzmas_2015_(133252833).jpeg",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Devour_The_Day_Blitzmas_2015_%28133252833%29.jpeg/960px-Devour_The_Day_Blitzmas_2015_%28133252833%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "Craig Noce",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-14T12:57:27.203Z",
-    "totalWords": 85,
+    "lastSync": "2026-12-14T12:58:03.549Z",
+    "totalWords": 86,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -8124,7 +8232,8 @@
       "565ec797-63b9-476a-9a30-99261acae086",
       "ed32dde3-6df7-432e-a55f-22b06c013909",
       "6cc0e1c7-27d1-4353-956c-1bd5ce977c6f",
-      "d0d36da4-d172-4209-ba81-a19d20d60d0a"
+      "d0d36da4-d172-4209-ba81-a19d20d60d0a",
+      "76037c44-6a6a-4247-a680-f9c444f895ea"
     ]
   }
 }
