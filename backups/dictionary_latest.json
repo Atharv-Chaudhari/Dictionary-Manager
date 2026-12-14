@@ -7371,11 +7371,125 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1797250003700.9517,
+      "word": "meddling",
+      "definition": "To interfere in or with; to concern oneself with unduly.",
+      "partOfSpeech": "verb",
+      "difficulty": "medium",
+      "pronunciation": "",
+      "examples": [],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-14T12:06:43.700Z",
+      "updatedAt": "2026-12-14T12:06:43.700Z",
+      "senses": [
+        {
+          "definition": "To interfere in or with; to concern oneself with unduly.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To interest or engage oneself; to have to do (with), in a good sense.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To mix (something) with some other substance; to commingle, combine, blend.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To have sex.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Unwanted interference",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "That meddles.",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "baseForm": "meddle",
+      "baseDefinition": "To interfere in or with; to concern oneself with unduly.",
+      "relatedResources": [
+        {
+          "type": "film",
+          "title": "Be Cool, Scooby-Doo!",
+          "description": "American animated television series",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Be_Cool%2C_Scooby-Doo!"
+        },
+        {
+          "type": "film",
+          "title": "What's New, Scooby Doo?",
+          "description": "American animated television series",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/What's_New%2C_Scooby_Doo%3F"
+        },
+        {
+          "type": "media",
+          "title": "Busybody (horse).jpg",
+          "description": "British racehorse Busybody, parading before the Epsom Oaks, from Illustrated London News, May 1884.",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Busybody_(horse).jpg",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Busybody_%28horse%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "artist": "Illustrated London News, Staff Artist",
+          "license": "Public domain"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-14T11:45:18.901Z",
-    "totalWords": 78,
+    "lastSync": "2026-12-14T12:06:54.697Z",
+    "totalWords": 79,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -7520,7 +7634,8 @@
       "3c266404-e711-438d-a6ef-002faed9ee25",
       "12f838ac-4018-4e50-98cf-dcc16eeb75b3",
       "8c39555b-0d3e-48c9-a444-c5ecaf6868f7",
-      "c8897ef6-b83e-41ef-b2a2-2c33188c0a6d"
+      "c8897ef6-b83e-41ef-b2a2-2c33188c0a6d",
+      "4838d420-9c6c-456a-9d9d-5bcd1f10b52b"
     ]
   }
 }
