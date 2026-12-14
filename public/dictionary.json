@@ -7546,11 +7546,105 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1797250480363.1504,
+      "word": "scamp",
+      "definition": "A rascal, swindler, or rogue; a ne'er-do-well.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/skamp/",
+      "examples": [
+        "My nephew is a little scamp who likes to leave lighted firecrackers under the lawnchairs of his dozing elders."
+      ],
+      "synonyms": [
+        "rogue",
+        "swindler"
+      ],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-14T12:14:40.363Z",
+      "updatedAt": "2026-12-14T12:14:40.363Z",
+      "senses": [
+        {
+          "definition": "A rascal, swindler, or rogue; a ne'er-do-well.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [
+            "rogue",
+            "swindler"
+          ],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A mischievous person, especially a playful, impish youngster.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "My nephew is a little scamp who likes to leave lighted firecrackers under the lawnchairs of his dozing elders."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To skimp; to do something in a skimpy or slipshod fashion.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A preliminary design sketch.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "relatedResources": [
+        {
+          "type": "film",
+          "title": "Lady and the Tramp II: Scamp's Adventure",
+          "description": "2001 American direct-to-video animated film",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Lady_and_the_Tramp_II%3A_Scamp's_Adventure"
+        },
+        {
+          "type": "media",
+          "title": "Scottish Aviation Scamp 1966 yellow.jpg",
+          "description": "A 1966 Scottish Aviation Scamp. The image of this 1960s battery-electric microcar shows it on display at the National Museum of Flight, East Fortune, Scotland, but since 2012 it is no longer on display there.",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scottish_Aviation_Scamp_1966_yellow.jpg",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Scottish_Aviation_Scamp_1966_yellow.jpg/960px-Scottish_Aviation_Scamp_1966_yellow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "DeFacto",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-14T12:07:56.805Z",
-    "totalWords": 80,
+    "lastSync": "2026-12-14T12:14:52.920Z",
+    "totalWords": 81,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -7697,7 +7791,8 @@
       "8c39555b-0d3e-48c9-a444-c5ecaf6868f7",
       "c8897ef6-b83e-41ef-b2a2-2c33188c0a6d",
       "4838d420-9c6c-456a-9d9d-5bcd1f10b52b",
-      "4c5d56ec-a181-4c99-b52e-05de148657eb"
+      "4c5d56ec-a181-4c99-b52e-05de148657eb",
+      "0fe1d884-dc8d-4bb8-9149-903c320dfff8"
     ]
   }
 }
