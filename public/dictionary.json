@@ -10441,11 +10441,89 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1797329989726.4136,
+      "word": "Craven",
+      "definition": "A coward.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/ˈkɹeɪ.vən/",
+      "examples": [],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-15T10:19:49.726Z",
+      "updatedAt": "2026-12-15T10:19:49.726Z",
+      "senses": [
+        {
+          "definition": "A coward.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To make craven.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Unwilling to fight; lacking even the rudiments of courage; extremely cowardly.",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "relatedResources": [
+        {
+          "type": "film",
+          "title": "Wes Craven's New Nightmare",
+          "description": "1994 American slasher film by Wes Craven",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Wes_Craven's_New_Nightmare"
+        },
+        {
+          "type": "film",
+          "title": "The Raven (1963 film)",
+          "description": "1963 film directed by Roger Corman",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/The_Raven_(1963_film)"
+        },
+        {
+          "type": "media",
+          "title": "Craven Ward 2004.png",
+          "description": "",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Craven_Ward_2004.png",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Craven_Ward_2004.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "license": "CC BY-SA 3.0"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-15T10:19:33.325Z",
-    "totalWords": 108,
+    "lastSync": "2026-12-15T10:19:59.665Z",
+    "totalWords": 109,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -10620,7 +10698,8 @@
       "1d894c9e-b7fb-4221-a4eb-dd4cd2bfa947",
       "769a4e67-666e-46d2-9b43-9e5f3b282f07",
       "37abdf58-99ec-48c2-88cf-2a06715a62fc",
-      "5797f1af-3735-486a-a26c-7ced510ab682"
+      "5797f1af-3735-486a-a26c-7ced510ab682",
+      "496b09d6-6635-48d6-8b12-0d71c1552fd4"
     ]
   }
 }
