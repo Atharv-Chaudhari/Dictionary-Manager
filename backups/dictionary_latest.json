@@ -9525,11 +9525,84 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1797325700280.1177,
+      "word": "droll",
+      "definition": "A funny person; a buffoon, a wag.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/dɹəʊl/",
+      "examples": [],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-15T09:08:20.280Z",
+      "updatedAt": "2026-12-15T09:08:20.280Z",
+      "senses": [
+        {
+          "definition": "A funny person; a buffoon, a wag.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To jest, to joke.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Oddly humorous; whimsical, amusing in a quaint way; waggish.",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "relatedResources": [
+        {
+          "type": "film",
+          "title": "The Abominable Snow Rabbit",
+          "description": "1961 film by Chuck Jones",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/The_Abominable_Snow_Rabbit"
+        },
+        {
+          "type": "media",
+          "title": "James Droll in a 2019 interview for Popdust.png",
+          "description": "James Droll in a 2019 interview for Popdust",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_Droll_in_a_2019_interview_for_Popdust.png",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/James_Droll_in_a_2019_interview_for_Popdust.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "artist": "POPDUST",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-15T09:07:41.226Z",
-    "totalWords": 100,
+    "lastSync": "2026-12-15T09:08:30.790Z",
+    "totalWords": 101,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -9696,7 +9769,8 @@
       "fd89814b-f0ad-4489-9a4b-116b58c8d4e4",
       "68c9cf9c-b4b4-4e30-b81d-b8d9aab9c6d0",
       "3271f4af-13d9-4a7f-b30d-e4b874a856fa",
-      "f4f588e7-2bee-44fc-8e09-3126424da778"
+      "f4f588e7-2bee-44fc-8e09-3126424da778",
+      "1f9a15b9-3886-4a9a-9ae7-a85140476e4f"
     ]
   }
 }
