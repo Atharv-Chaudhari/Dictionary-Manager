@@ -10643,11 +10643,158 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1797334457664.6008,
+      "word": "wailing",
+      "definition": "To cry out, as in sorrow or anguish.",
+      "partOfSpeech": "verb",
+      "difficulty": "medium",
+      "pronunciation": "/ˈweɪlɪŋ/",
+      "examples": [
+        "The wind wailed and the rain streamed down.",
+        "to wail one's death"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-15T11:34:17.664Z",
+      "updatedAt": "2026-12-15T11:34:17.664Z",
+      "senses": [
+        {
+          "definition": "To cry out, as in sorrow or anguish.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To weep, lament persistently or bitterly.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To make a noise like mourning or crying.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "The wind wailed and the rain streamed down."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To lament; to bewail; to grieve over.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "to wail one's death"
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To perform with great liveliness and force.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A loud drawn out scream or howl.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To strike the skin in such a way as to produce a wale or welt.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To give a surface a texture of wales or welts.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To choose, select.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "baseForm": "wail",
+      "baseDefinition": "A prolonged cry, usually high-pitched, especially as of grief or anguish.",
+      "relatedResources": [
+        {
+          "type": "film",
+          "title": "You, Me and Dupree",
+          "description": "2006 film directed by Anthony Russo and Joe Russo",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/You%2C_Me_and_Dupree"
+        },
+        {
+          "type": "media",
+          "title": "J.L. Gerome - The Wailing Wall - Google Art Project.jpg",
+          "description": "",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:J.L._Gerome_-_The_Wailing_Wall_-_Google_Art_Project.jpg",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/J.L._Gerome_-_The_Wailing_Wall_-_Google_Art_Project.jpg/960px-J.L._Gerome_-_The_Wailing_Wall_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "J.L. Gerome (1824 - 1904) (French) Details on Google Art Project",
+          "license": "Public domain"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-15T11:29:05.671Z",
-    "totalWords": 111,
+    "lastSync": "2026-12-15T11:34:29.785Z",
+    "totalWords": 112,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -10825,7 +10972,8 @@
       "5797f1af-3735-486a-a26c-7ced510ab682",
       "496b09d6-6635-48d6-8b12-0d71c1552fd4",
       "e058ef46-d533-4911-9bc9-523a9eb64977",
-      "0356e48d-8b65-44f3-9bbc-60b9c12d836f"
+      "0356e48d-8b65-44f3-9bbc-60b9c12d836f",
+      "9ad1fde2-47d6-4833-9414-7420d8545f22"
     ]
   }
 }
