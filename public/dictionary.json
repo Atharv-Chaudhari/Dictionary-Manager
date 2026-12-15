@@ -10332,11 +10332,120 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1797329964080.2595,
+      "word": "Conniving",
+      "definition": "Often followed by with: to secretly cooperate with another person or persons in order to commit a crime or other wrongdoing; to collude, to conspire.",
+      "partOfSpeech": "verb",
+      "difficulty": "medium",
+      "pronunciation": "/kəˈnaɪvɪŋ/",
+      "examples": [],
+      "synonyms": [
+        "dissimulate",
+        "look the other way",
+        "shut one's eyes",
+        "turn a blind eye",
+        "wink"
+      ],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-15T10:19:24.080Z",
+      "updatedAt": "2026-12-15T10:19:24.080Z",
+      "senses": [
+        {
+          "definition": "Often followed by with: to secretly cooperate with another person or persons in order to commit a crime or other wrongdoing; to collude, to conspire.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Of parts of a plant: to be converging or in close contact; to be connivent.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Often followed by at: to pretend to be ignorant of something in order to escape blame; to ignore or overlook a fault deliberately.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [
+            "dissimulate",
+            "look the other way",
+            "shut one's eyes",
+            "turn a blind eye",
+            "wink"
+          ],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To open and close the eyes rapidly; to wink.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "That connives; conspiratorial.",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "baseForm": "connive",
+      "baseDefinition": "Often followed by with: to secretly cooperate with another person or persons in order to commit a crime or other wrongdoing; to collude, to conspire.",
+      "relatedResources": [
+        {
+          "type": "phrase",
+          "title": "look the other way",
+          "description": "To ignore something wrong; to turn a blind eye to something; to connive at something.",
+          "source": "Wiktionary",
+          "sourceUrl": "https://en.wiktionary.org/wiki/look_the_other_way"
+        },
+        {
+          "type": "media",
+          "title": "Asian Connivence Store.jpg",
+          "description": "A customer examines products in the aisle of an asian connivence store.",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Asian_Connivence_Store.jpg",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Asian_Connivence_Store.jpg/960px-Asian_Connivence_Store.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "Tessa Bury",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-15T10:06:59.257Z",
-    "totalWords": 107,
+    "lastSync": "2026-12-15T10:19:33.325Z",
+    "totalWords": 108,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -10510,7 +10619,8 @@
       "7d3d2609-b652-4877-aac4-a88f08a4f7e2",
       "1d894c9e-b7fb-4221-a4eb-dd4cd2bfa947",
       "769a4e67-666e-46d2-9b43-9e5f3b282f07",
-      "37abdf58-99ec-48c2-88cf-2a06715a62fc"
+      "37abdf58-99ec-48c2-88cf-2a06715a62fc",
+      "5797f1af-3735-486a-a26c-7ced510ab682"
     ]
   }
 }
