@@ -12090,11 +12090,102 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1797426362809.8955,
+      "word": "Bleak",
+      "definition": "Without color; pale; pallid.",
+      "partOfSpeech": "adjective",
+      "difficulty": "medium",
+      "pronunciation": "/bliːk/",
+      "examples": [
+        "A bleak and bare rock.",
+        "A bleak future is in store for you."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-16T13:06:02.809Z",
+      "updatedAt": "2026-12-16T13:06:02.809Z",
+      "senses": [
+        {
+          "definition": "Without color; pale; pallid.",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Desolate and exposed; swept by cold winds.",
+          "partOfSpeech": "adjective",
+          "examples": [
+            "A bleak and bare rock."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Unhappy; cheerless; miserable; emotionally desolate.",
+          "partOfSpeech": "adjective",
+          "examples": [
+            "A bleak future is in store for you."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A small European river fish (Alburnus alburnus), of the family Cyprinidae.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "relatedResources": [
+        {
+          "type": "film",
+          "title": "Bleak House",
+          "description": "1959 British television series",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Bleak_House"
+        },
+        {
+          "type": "media",
+          "title": "AlburnusAlburnus1.JPG",
+          "description": "Alburnus alburnus",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:AlburnusAlburnus1.JPG",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/AlburnusAlburnus1.JPG/960px-AlburnusAlburnus1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "Piet Spaans",
+          "license": "CC BY-SA 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-16T12:56:44.586Z",
-    "totalWords": 127,
+    "lastSync": "2026-12-16T13:06:12.824Z",
+    "totalWords": 128,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -12289,7 +12380,8 @@
       "e25b9dbb-7e8b-4cbe-9bd8-24f64812be37",
       "bec56ff1-80a8-46c9-94fb-e477526d60d6",
       "b08fc90b-63c0-4b45-ae49-db07358d051c",
-      "3a0e7956-f45c-48a0-8f10-ef3ee3202d0c"
+      "3a0e7956-f45c-48a0-8f10-ef3ee3202d0c",
+      "8455bbd6-ab40-4550-95f1-bf2b84e9ce4d"
     ]
   }
 }
