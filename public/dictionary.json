@@ -11507,11 +11507,142 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1797424000747.2295,
+      "word": "Merrier",
+      "definition": "Jolly and full of high spirits.",
+      "partOfSpeech": "adjective",
+      "difficulty": "medium",
+      "pronunciation": "",
+      "examples": [
+        "We had a very merry Christmas.",
+        "Everyone was merry at the party.",
+        "The play moved along at a merry pace.",
+        "a merry jest",
+        "Some of us got a little merry at the office Christmas party."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-16T12:26:40.747Z",
+      "updatedAt": "2026-12-16T12:26:40.750Z",
+      "senses": [
+        {
+          "definition": "Jolly and full of high spirits.",
+          "partOfSpeech": "adjective",
+          "examples": [
+            "We had a very merry Christmas."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Festive and full of fun and laughter.",
+          "partOfSpeech": "adjective",
+          "examples": [
+            "Everyone was merry at the party."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Brisk",
+          "partOfSpeech": "adjective",
+          "examples": [
+            "The play moved along at a merry pace."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Causing laughter, mirth, gladness, or delight.",
+          "partOfSpeech": "adjective",
+          "examples": [
+            "a merry jest"
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Drunk; tipsy",
+          "partOfSpeech": "adjective",
+          "examples": [
+            "Some of us got a little merry at the office Christmas party."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "relatedResources": [
+        {
+          "type": "proverb",
+          "title": "English proverbs (alphabetically by proverb)",
+          "description": "List of English proverbs alphabetically ordered",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/English_proverbs_(alphabetically_by_proverb)"
+        },
+        {
+          "type": "proverb",
+          "title": "English proverbs",
+          "description": "A sourced collection of traditional sayings; check the page for entries related to this word.",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/English_proverbs"
+        },
+        {
+          "type": "film",
+          "title": "Maid Marian and Her Merry Men",
+          "description": "television series",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Maid_Marian_and_Her_Merry_Men"
+        },
+        {
+          "type": "film",
+          "title": "A Very Merry Pooh Year",
+          "description": "2002 film by Jamie Mitchell",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/A_Very_Merry_Pooh_Year"
+        },
+        {
+          "type": "media",
+          "title": "William Dunlap - Ann Brunton (Mrs. Robert Merry).jpg",
+          "description": "A portrait of actress Anne Brunton Merry (1769–1808), long mistaken for much of the 20th century for Mary Katharine Goddard (1738–1816). Young, Christopher J. (Summer 2001). \"\"That Eye Is Now Dim and Closed For Ever\": The Purported Image of Mary K. Goddard\". Maryland Historical Magazine 96 (2): 221-",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:William_Dunlap_-_Ann_Brunton_(Mrs._Robert_Merry).jpg",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a3/William_Dunlap_-_Ann_Brunton_%28Mrs._Robert_Merry%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "artist": "After William Dunlap",
+          "license": "Public domain"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-16T12:05:53.954Z",
-    "totalWords": 121,
+    "lastSync": "2026-12-16T12:27:01.061Z",
+    "totalWords": 122,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -11700,7 +11831,8 @@
       "1999065a-cee1-493f-9774-8fca4c2408a4",
       "2b6fd5a7-cd3e-41e8-98b2-cdb3af5dbd1d",
       "2aa1a009-aa68-4785-8b8a-4f3308e1502a",
-      "3e272126-70cc-4b41-9566-7b916f0fabc9"
+      "3e272126-70cc-4b41-9566-7b916f0fabc9",
+      "92960f2f-bbc4-40db-b9f5-08dbeefbbf6b"
     ]
   }
 }
