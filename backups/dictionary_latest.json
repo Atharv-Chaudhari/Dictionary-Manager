@@ -11273,11 +11273,80 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1797422109183.157,
+      "word": "Ruckus",
+      "definition": "A noisy disturbance and/or commotion.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/ˈɹʌkəs/",
+      "examples": [],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-16T11:55:09.183Z",
+      "updatedAt": "2026-12-16T11:55:09.183Z",
+      "senses": [
+        {
+          "definition": "A noisy disturbance and/or commotion.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A row, fight.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "relatedResources": [
+        {
+          "type": "film",
+          "title": "The Boondocks (season 3)",
+          "description": "season of television series",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/The_Boondocks_(season_3)"
+        },
+        {
+          "type": "film",
+          "title": "The Boondocks (season 2)",
+          "description": "season of television series",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/The_Boondocks_(season_2)"
+        },
+        {
+          "type": "media",
+          "title": "Frontier Ruckus at Bonnaroo.jpg",
+          "description": "Frontier Ruckus performing at the 2010 Bonnaroo Music Festival",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Frontier_Ruckus_at_Bonnaroo.jpg",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/80/Frontier_Ruckus_at_Bonnaroo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "artist": "Allison Murphy",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-16T11:25:43.896Z",
-    "totalWords": 118,
+    "lastSync": "2026-12-16T11:55:20.883Z",
+    "totalWords": 119,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -11462,7 +11531,8 @@
       "79259058-9632-4bac-a4c2-a7162e497b1f",
       "4702161d-0b36-4d49-ba77-12d84b60189b",
       "84fab50e-3095-4937-b6ed-90fd2b184025",
-      "18975e1b-6858-4dbe-b36a-23d268c2156f"
+      "18975e1b-6858-4dbe-b36a-23d268c2156f",
+      "1999065a-cee1-493f-9774-8fca4c2408a4"
     ]
   }
 }
