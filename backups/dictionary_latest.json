@@ -11342,11 +11342,112 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1797422162300.1194,
+      "word": "Eons",
+      "definition": "Eternity.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "",
+      "examples": [
+        "It's been eons since we last saw each other."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-16T11:56:02.300Z",
+      "updatedAt": "2026-12-16T11:56:02.300Z",
+      "senses": [
+        {
+          "definition": "Eternity.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A period of 1,000,000,000 years.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "The longest time period used in geology.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A long period of time.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "It's been eons since we last saw each other."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "(usually spelled aeon or æon) A spirit being emanating from the Godhead.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "baseForm": "eon",
+      "baseDefinition": "Eternity.",
+      "relatedResources": [
+        {
+          "type": "film",
+          "title": "Ben 10: Race Against Time",
+          "description": "2007 television film directed by Alex Winter",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Ben_10%3A_Race_Against_Time"
+        },
+        {
+          "type": "media",
+          "title": "Hyundai Eon Front.jpg",
+          "description": "2012 Hyundai Eon (Philippine model).",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hyundai_Eon_Front.jpg",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Hyundai_Eon_Front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "artist": "Areaseven",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-16T11:55:20.883Z",
-    "totalWords": 119,
+    "lastSync": "2026-12-16T11:56:11.945Z",
+    "totalWords": 120,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -11532,7 +11633,8 @@
       "4702161d-0b36-4d49-ba77-12d84b60189b",
       "84fab50e-3095-4937-b6ed-90fd2b184025",
       "18975e1b-6858-4dbe-b36a-23d268c2156f",
-      "1999065a-cee1-493f-9774-8fca4c2408a4"
+      "1999065a-cee1-493f-9774-8fca4c2408a4",
+      "2b6fd5a7-cd3e-41e8-98b2-cdb3af5dbd1d"
     ]
   }
 }
