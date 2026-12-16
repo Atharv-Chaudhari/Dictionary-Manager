@@ -11459,7 +11459,7 @@
       "source": "Dictionary sources",
       "mastered": false,
       "createdAt": "2026-12-16T12:04:48.815Z",
-      "updatedAt": "2026-12-16T12:04:48.819Z",
+      "updatedAt": "2026-12-16T12:05:33.341Z",
       "senses": [
         {
           "definition": "To deliberately destroy or damage something in order to prevent it from being successful.",
@@ -11510,7 +11510,7 @@
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-16T12:05:35.155Z",
+    "lastSync": "2026-12-16T12:05:53.954Z",
     "totalWords": 121,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
@@ -11699,7 +11699,8 @@
       "18975e1b-6858-4dbe-b36a-23d268c2156f",
       "1999065a-cee1-493f-9774-8fca4c2408a4",
       "2b6fd5a7-cd3e-41e8-98b2-cdb3af5dbd1d",
-      "2aa1a009-aa68-4785-8b8a-4f3308e1502a"
+      "2aa1a009-aa68-4785-8b8a-4f3308e1502a",
+      "3e272126-70cc-4b41-9566-7b916f0fabc9"
     ]
   }
 }
