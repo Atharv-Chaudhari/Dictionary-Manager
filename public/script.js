@@ -1000,6 +1000,21 @@ class DictionaryManager {
         `;
     }
 
+    renderFilmQuotes(word) {
+        const text = typeof word === 'string' ? word.trim() : '';
+        if (!text) return '';
+        return `
+            <section class="film-quotes" data-word="${this.escapeHtml(text)}" aria-label="Film, TV and anime quotes">
+                <div class="related-resources-heading">
+                    <div>
+                        <h3><i class="fas fa-clapperboard" aria-hidden="true"></i> In films, TV &amp; anime</h3>
+                        <p>Every quote excerpt found that uses this word, with the title it comes from.</p>
+                    </div>
+                </div>
+            </section>
+        `;
+    }
+
     renderRelatedResources(resources = [], errors = []) {
         const escape = value => this.escapeHtml(value);
         const sourceHosts = {
@@ -1125,6 +1140,7 @@ class DictionaryManager {
             ${wordData.aiError ? `<p role="alert">AI enrichment unavailable: ${escape(wordData.aiError)}</p>` : ''}
 
             ${this.renderRelatedResources(wordData.relatedResources, wordData.relatedResourceErrors)}
+            ${this.renderFilmQuotes(wordData.word)}
             
             <div style="display: flex; gap: 12px; margin-top: 24px;">
                 <button class="btn btn-success" id="saveAIWord">
@@ -1746,6 +1762,7 @@ class DictionaryManager {
                     ` : ''}
                     
                     ${this.renderRelatedResources(word.relatedResources || [])}
+                    ${this.renderFilmQuotes(word.word)}
                     ${this.renderLearningAids(word.learningAids)}
                     <button class="btn btn-danger" id="deleteViewedWord">
                         <i class="fas fa-trash"></i> Delete word

@@ -1512,6 +1512,17 @@
             margin-top: 12px;
         }
 
+        .film-quotes { margin-top: 24px; }
+        .film-quote-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+        .film-quote-chip { border: 1px solid var(--border, #d0d5dd); background: transparent; color: inherit; border-radius: 999px; padding: 4px 12px; cursor: pointer; font: inherit; font-size: 13px; }
+        .film-quote-chip.active { background: var(--primary, #4f46e5); color: #fff; border-color: transparent; }
+        .film-quote-list { display: grid; gap: 12px; }
+        .film-quote-card { border: 1px solid var(--border, #d0d5dd); border-radius: 12px; padding: 14px; }
+        .film-quote-card blockquote { margin: 8px 0; font-style: italic; line-height: 1.5; }
+        .film-quote-card mark { background: rgba(250, 204, 21, 0.45); color: inherit; padding: 0 2px; border-radius: 3px; font-weight: 600; }
+        .film-quote-status, .film-quote-credit { color: var(--text-2, #667085); font-size: 13px; }
+        .film-quote-actions { display: flex; gap: 8px; margin: 12px 0; }
+        .film-quote-links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; margin-bottom: 8px; }
         .related-resource-card {
             min-width: 0;
             overflow: hidden;
@@ -1918,5 +1929,6 @@
     <!-- JavaScript Files -->
     <script src="config.js"></script>
     <script src="script.js"></script>
+    <script src="film-quotes.js"></script>
 </body>
 </html>
