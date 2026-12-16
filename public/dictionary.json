@@ -11707,11 +11707,106 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1797424434038.3967,
+      "word": "Slapdash",
+      "definition": "To apply, or apply something to, in a hasty, careless, or rough manner; to roughcast.",
+      "partOfSpeech": "verb",
+      "difficulty": "medium",
+      "pronunciation": "/ˈslæpdæʃ/",
+      "examples": [
+        "to slapdash a wall",
+        "Van Eyck signed his portrait of the Arnolfinis slapdash in the center of the painting."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-16T12:33:54.038Z",
+      "updatedAt": "2026-12-16T12:33:54.039Z",
+      "senses": [
+        {
+          "definition": "To apply, or apply something to, in a hasty, careless, or rough manner; to roughcast.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "to slapdash a wall"
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Produced or carried out hastily; haphazard; careless.",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "In a hasty or careless manner.",
+          "partOfSpeech": "adverb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Directly, right there; slap-bang.",
+          "partOfSpeech": "adverb",
+          "examples": [
+            "Van Eyck signed his portrait of the Arnolfinis slapdash in the center of the painting."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "With a slap; all at once; slap.",
+          "partOfSpeech": "adverb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "relatedResources": [
+        {
+          "type": "media",
+          "title": "Slapdash-Jimramov2013e.jpg",
+          "description": "",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Slapdash-Jimramov2013e.jpg",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Slapdash-Jimramov2013e.jpg/960px-Slapdash-Jimramov2013e.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "Ben Skála, Benfoto",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-16T12:27:38.488Z",
-    "totalWords": 123,
+    "lastSync": "2026-12-16T12:34:12.809Z",
+    "totalWords": 124,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -11902,7 +11997,8 @@
       "2aa1a009-aa68-4785-8b8a-4f3308e1502a",
       "3e272126-70cc-4b41-9566-7b916f0fabc9",
       "92960f2f-bbc4-40db-b9f5-08dbeefbbf6b",
-      "ad736042-b558-4786-8218-fb7d23718f6a"
+      "ad736042-b558-4786-8218-fb7d23718f6a",
+      "e25b9dbb-7e8b-4cbe-9bd8-24f64812be37"
     ]
   }
 }
