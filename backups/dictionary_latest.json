@@ -10879,11 +10879,93 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1797409526272.5117,
+      "word": "atrocities",
+      "definition": "An extremely cruel act; a horrid act of injustice.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "",
+      "examples": [
+        "The regime is guilty of mass atrocities including forced displacement and the use of chemical weapons."
+      ],
+      "synonyms": [
+        "atrociousness",
+        "brutality",
+        "heinousness",
+        "abomination"
+      ],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-16T08:25:26.272Z",
+      "updatedAt": "2026-12-16T08:25:26.272Z",
+      "senses": [
+        {
+          "definition": "An extremely cruel act; a horrid act of injustice.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "The regime is guilty of mass atrocities including forced displacement and the use of chemical weapons."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "The quality or state of being atrocious; enormous wickedness; extreme criminality or cruelty.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [
+            "atrociousness",
+            "brutality",
+            "heinousness"
+          ],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "An object considered to be extremely unattractive or undesirable.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [
+            "abomination"
+          ],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "baseForm": "atrocity",
+      "baseDefinition": "An extremely cruel act; a horrid act of injustice.",
+      "relatedResources": [
+        {
+          "type": "media",
+          "title": "Frontpage of Turkish atrocities magazine.JPG",
+          "description": "frontpage of revolutionary magazine",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Frontpage_of_Turkish_atrocities_magazine.JPG",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Frontpage_of_Turkish_atrocities_magazine.JPG/960px-Frontpage_of_Turkish_atrocities_magazine.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "Todor Toshev & Yanko Kovachev",
+          "license": "Public domain"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-15T12:21:22.453Z",
-    "totalWords": 113,
+    "lastSync": "2026-12-16T08:25:36.011Z",
+    "totalWords": 114,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -11063,7 +11145,8 @@
       "e058ef46-d533-4911-9bc9-523a9eb64977",
       "0356e48d-8b65-44f3-9bbc-60b9c12d836f",
       "9ad1fde2-47d6-4833-9414-7420d8545f22",
-      "41a95310-61cf-4b24-bfb1-75833aaf3456"
+      "41a95310-61cf-4b24-bfb1-75833aaf3456",
+      "12d1cd53-f4e0-4b3a-8488-038b0736da1c"
     ]
   }
 }
