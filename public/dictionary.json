@@ -11802,11 +11802,135 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1797424542033.2297,
+      "word": "Hoof",
+      "definition": "The tip of a toe of an ungulate such as a horse, ox or deer, strengthened by a thick keratin covering.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/huːf/",
+      "examples": [
+        "Get your hooves off me!"
+      ],
+      "synonyms": [
+        "boot"
+      ],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-16T12:35:42.033Z",
+      "updatedAt": "2026-12-16T12:35:42.033Z",
+      "senses": [
+        {
+          "definition": "The tip of a toe of an ungulate such as a horse, ox or deer, strengthened by a thick keratin covering.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "The human foot.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "Get your hooves off me!"
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "An ungula.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To trample with hooves.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To walk.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To dance, especially as a professional.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "(football (soccer)) To kick, especially to kick a football a long way downfield with little accuracy.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [
+            "boot"
+          ],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "relatedResources": [
+        {
+          "type": "proverb",
+          "title": "Russian proverbs",
+          "description": "A sourced collection of traditional sayings; check the page for entries related to this word.",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Russian_proverbs"
+        },
+        {
+          "type": "media",
+          "title": "Capreolus capreolus cloven hoof.jpg",
+          "description": "Capreolus capreolus cloven hoof",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Capreolus_capreolus_cloven_hoof.jpg",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/01/Capreolus_capreolus_cloven_hoof.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "artist": "Foto von Joachim Bäcker, loaded by Fantagu",
+          "license": "Public domain"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-16T12:34:12.809Z",
-    "totalWords": 124,
+    "lastSync": "2026-12-16T12:35:54.988Z",
+    "totalWords": 125,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -11998,7 +12122,8 @@
       "3e272126-70cc-4b41-9566-7b916f0fabc9",
       "92960f2f-bbc4-40db-b9f5-08dbeefbbf6b",
       "ad736042-b558-4786-8218-fb7d23718f6a",
-      "e25b9dbb-7e8b-4cbe-9bd8-24f64812be37"
+      "e25b9dbb-7e8b-4cbe-9bd8-24f64812be37",
+      "bec56ff1-80a8-46c9-94fb-e477526d60d6"
     ]
   }
 }
