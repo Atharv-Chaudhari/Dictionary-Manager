@@ -10961,11 +10961,76 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1797409758869.97,
+      "word": "malevolence",
+      "definition": "Hostile attitude or feeling.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/məˈlɛvələns/",
+      "examples": [
+        "He said it with malevolence."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-16T08:29:18.869Z",
+      "updatedAt": "2026-12-16T08:29:18.869Z",
+      "senses": [
+        {
+          "definition": "Hostile attitude or feeling.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "He said it with malevolence."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Behavior exhibiting a hostile attitude.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "relatedResources": [
+        {
+          "type": "phrase",
+          "title": "mean streak",
+          "description": "A defect in character characterized by persistent nastiness, viciousness, or malevolence.",
+          "source": "Wiktionary",
+          "sourceUrl": "https://en.wiktionary.org/wiki/mean_streak"
+        },
+        {
+          "type": "media",
+          "title": "Extermination of Evil Sendan Kendatsuba.jpg",
+          "description": "",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Extermination_of_Evil_Sendan_Kendatsuba.jpg",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Extermination_of_Evil_Sendan_Kendatsuba.jpg/960px-Extermination_of_Evil_Sendan_Kendatsuba.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "Unknown artistUnknown artist",
+          "license": "Public domain"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-16T08:25:36.011Z",
-    "totalWords": 114,
+    "lastSync": "2026-12-16T08:29:37.715Z",
+    "totalWords": 115,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -11146,7 +11211,8 @@
       "0356e48d-8b65-44f3-9bbc-60b9c12d836f",
       "9ad1fde2-47d6-4833-9414-7420d8545f22",
       "41a95310-61cf-4b24-bfb1-75833aaf3456",
-      "12d1cd53-f4e0-4b3a-8488-038b0736da1c"
+      "12d1cd53-f4e0-4b3a-8488-038b0736da1c",
+      "79259058-9632-4bac-a4c2-a7162e497b1f"
     ]
   }
 }
