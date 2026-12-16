@@ -11026,11 +11026,100 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1797410933764.5168,
+      "word": "hoofing",
+      "definition": "To trample with hooves.",
+      "partOfSpeech": "verb",
+      "difficulty": "medium",
+      "pronunciation": "/ˈhʊfɪŋ/",
+      "examples": [],
+      "synonyms": [
+        "boot"
+      ],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-16T08:48:53.764Z",
+      "updatedAt": "2026-12-16T08:48:53.764Z",
+      "senses": [
+        {
+          "definition": "To trample with hooves.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To walk.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To dance, especially as a professional.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "(football (soccer)) To kick, especially to kick a football a long way downfield with little accuracy.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [
+            "boot"
+          ],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "baseForm": "hoof",
+      "baseDefinition": "The tip of a toe of an ungulate such as a horse, ox or deer, strengthened by a thick keratin covering.",
+      "relatedResources": [
+        {
+          "type": "proverb",
+          "title": "Russian proverbs",
+          "description": "A sourced collection of traditional sayings; check the page for entries related to this word.",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Russian_proverbs"
+        },
+        {
+          "type": "media",
+          "title": "Capreolus capreolus cloven hoof.jpg",
+          "description": "Capreolus capreolus cloven hoof",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Capreolus_capreolus_cloven_hoof.jpg",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/01/Capreolus_capreolus_cloven_hoof.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "artist": "Foto von Joachim Bäcker, loaded by Fantagu",
+          "license": "Public domain"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-16T08:29:37.715Z",
-    "totalWords": 115,
+    "lastSync": "2026-12-16T08:49:05.657Z",
+    "totalWords": 116,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -11212,7 +11301,8 @@
       "9ad1fde2-47d6-4833-9414-7420d8545f22",
       "41a95310-61cf-4b24-bfb1-75833aaf3456",
       "12d1cd53-f4e0-4b3a-8488-038b0736da1c",
-      "79259058-9632-4bac-a4c2-a7162e497b1f"
+      "79259058-9632-4bac-a4c2-a7162e497b1f",
+      "4702161d-0b36-4d49-ba77-12d84b60189b"
     ]
   }
 }
