@@ -85,3 +85,10 @@ test('clip links are URL-encoded', () => {
     const links = FilmQuotes.clipSearchLinks('a b&c');
     assert.ok(links.every(link => link.url.startsWith('https://') && !link.url.includes('a b')));
 });
+
+test('cleanTitle strips film/TV qualifiers and extracts the year', () => {
+    assert.deepEqual(FilmQuotes.cleanTitle('Heat (1995 film)'), { query: 'Heat', year: 1995 });
+    assert.deepEqual(FilmQuotes.cleanTitle('The Office (U.S. TV series)'), { query: 'The Office', year: null });
+    assert.deepEqual(FilmQuotes.cleanTitle('Casablanca'), { query: 'Casablanca', year: null });
+    assert.deepEqual(FilmQuotes.cleanTitle('Paris (disambiguation)'), { query: 'Paris (disambiguation)', year: null });
+});

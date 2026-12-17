@@ -7,6 +7,8 @@
  * label (film / TV / anime / game / other) and a link back to the source page for
  * the full context and attribution.
  *
+ * Film and TV hits also get scene images from TMDB (through /api/discover, when TMDB_API_KEY is set).
+ *
  * Clip sites (Yarn, PlayPhrase, YouGlish, Giphy, Tenor) are linked, not scraped:
  * their terms do not allow automated scraping and the clips are copyrighted.
  */
@@ -168,6 +170,142 @@
         };
     }
 
+    // ---- Film stills (TMDB via /api/discover) -------------------------------------
+
+    const STILL_KINDS = new Set(['film', 'tv', 'anime']);
+    const stillCache = new Map();
+    const stillState = { off: false, running: 0, waiting: [] };
+    const STILL_CONCURRENCY = 3;
+
+    /** "Heat (1995 film)" -> { query: "Heat", year: 1995 }; leaves other titles untouched. */
+    function cleanTitle(title) {
+        const text = String(title || '').trim();
+        const match = text.match(/\s*\(([^)]*(?:film|movie|tv|series|season|anime|miniseries|animated|show)[^)]*)\)\s*$/i);
+        if (!match) return { query: text, year: null };
+        const year = match[1].match(/\b(1[89]\d\d|20\d\d)\b/);
+        return { query: text.slice(0, match.index).trim(), year: year ? Number(year[1]) : null };
+    }
+
+    function apiBase() {
+        return String(globalThis.DICTIONARY_API_URL || '/api').replace(/\/$/, '');
+    }
+
+    async function requestStill(query, year, fetchImpl) {
+        const response = await fetchImpl(`${apiBase()}/discover`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ type: 'stills', query, ...(year ? { year } : {}) })
+        });
+        let data = null;
+        try { data = await response.json(); } catch { data = null; }
+        if (!response.ok) throw new Error(data?.error || `HTTP ${response.status}`);
+        if (data?.enabled === false) {
+            stillState.off = true;
+            return null;
+        }
+        return data?.items?.[0] || null;
+    }
+
+    function queueStill(title, fetchImpl) {
+        const { query, year } = cleanTitle(title);
+        const key = `${query.toLocaleLowerCase()}|${year || ''}`;
+        if (stillCache.has(key)) return stillCache.get(key);
+        const promise = new Promise(resolve => {
+            const job = async () => {
+                stillState.running += 1;
+                try {
+                    resolve(stillState.off ? null : await requestStill(query, year, fetchImpl));
+                } catch {
+                    resolve(null);
+                } finally {
+                    stillState.running -= 1;
+                    const next = stillState.waiting.shift();
+                    if (next) next();
+                }
+            };
+            if (stillState.running < STILL_CONCURRENCY) job();
+            else stillState.waiting.push(job);
+        });
+        stillCache.set(key, promise);
+        return promise;
+    }
+
+    function safeImage(value, host) {
+        try {
+            const url = new URL(value);
+            return url.protocol === 'https:' && url.hostname === host ? url.href : '';
+        } catch {
+            return '';
+        }
+    }
+
+    function renderStill(doc, slot, still) {
+        const scenes = (Array.isArray(still.scenes) ? still.scenes : []).map(url => safeImage(url, 'image.tmdb.org')).filter(Boolean);
+        const poster = safeImage(still.poster, 'image.tmdb.org');
+        const images = scenes.length ? scenes : (poster ? [poster] : []);
+        if (!images.length) return false;
+        const main = el(doc, 'img', 'film-still-main');
+        main.src = images[0];
+        main.alt = `Scene from ${still.title || 'the film'}`;
+        main.loading = 'lazy';
+        slot.append(main);
+        if (poster && scenes.length) {
+            const small = el(doc, 'img', 'film-still-poster');
+            small.src = poster;
+            small.alt = `${still.title || 'Film'} poster`;
+            small.loading = 'lazy';
+            slot.append(small);
+        }
+        if (images.length > 1) {
+            const strip = el(doc, 'div', 'film-still-strip');
+            images.slice(0, 6).forEach(url => {
+                const thumb = el(doc, 'button', 'film-still-thumb');
+                thumb.type = 'button';
+                thumb.setAttribute('aria-label', 'Show this scene');
+                const img = el(doc, 'img');
+                img.src = url;
+                img.alt = '';
+                img.loading = 'lazy';
+                thumb.append(img);
+                thumb.addEventListener('click', () => { main.src = url; });
+                strip.append(thumb);
+            });
+            slot.append(strip);
+        }
+        const pageUrl = safeImage(still.pageUrl, 'www.themoviedb.org');
+        const label = `${still.title || ''}${still.year ? ` (${still.year})` : ''}`.trim();
+        if (label) {
+            const caption = el(doc, 'span', 'film-still-caption', label);
+            if (pageUrl) {
+                caption.textContent = '';
+                const link = el(doc, 'a', '', label);
+                link.href = pageUrl;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                caption.append(link);
+            }
+            slot.append(caption);
+        }
+        slot.classList.add('has-image');
+        return true;
+    }
+
+    function watchStill(doc, slot, target, item, fetchImpl, onResult) {
+        const load = () => queueStill(item.title, fetchImpl).then(still => onResult(still && renderStill(doc, slot, still)));
+        const View = doc.defaultView;
+        if (View && View.IntersectionObserver) {
+            const observer = new View.IntersectionObserver(entries => {
+                if (entries.some(entry => entry.isIntersecting)) {
+                    observer.disconnect();
+                    load();
+                }
+            }, { rootMargin: '300px' });
+            observer.observe(target);
+        } else {
+            load();
+        }
+    }
+
     function clipSearchLinks(word) {
         const q = encodeURIComponent(word);
         return [
@@ -215,7 +353,10 @@
         }
         const credit = el(doc, 'small', 'film-quote-credit',
             'Excerpts from Wikiquote, licensed CC BY-SA 4.0. Open a title for the full quote and contributors.');
-        section.append(chips, status, list, actions, links, credit);
+        const stillNote = el(doc, 'small', 'film-quote-credit',
+            'Film images from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.');
+        stillNote.hidden = true;
+        section.append(chips, status, list, actions, links, credit, stillNote);
 
         function visible() {
             return state.filter === 'all' ? state.items : state.items.filter(item => item.kind === state.filter);
@@ -225,6 +366,15 @@
             list.replaceChildren();
             for (const item of visible()) {
                 const card = el(doc, 'article', 'film-quote-card');
+                if (STILL_KINDS.has(item.kind)) {
+                    const slot = el(doc, 'div', 'film-still');
+                    card.append(slot);
+                    watchStill(doc, slot, card, item, fetchImpl, shown => {
+                        if (shown) stillNote.hidden = false;
+                        else if (stillState.off) stillNote.textContent = 'Film images turn on when TMDB_API_KEY is set on the server.';
+                        stillNote.hidden = !shown && !stillState.off;
+                    });
+                }
                 card.append(el(doc, 'span', 'related-resource-type', kindLabel(item.kind)));
                 const quote = el(doc, 'blockquote');
                 for (const segment of item.segments) {
@@ -296,5 +446,5 @@
         new MutationObserver(scan).observe(doc.body || doc.documentElement, { childList: true, subtree: true });
     }
 
-    return { parseSnippet, classifyCategories, searchUrl, fetchQuotePage, clipSearchLinks, hydrate, autoHydrate };
+    return { parseSnippet, classifyCategories, searchUrl, fetchQuotePage, clipSearchLinks, cleanTitle, hydrate, autoHydrate };
 }));

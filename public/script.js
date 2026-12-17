@@ -485,6 +485,7 @@ class DictionaryManager {
         const resultDiv = document.getElementById('aiResult');
         resultDiv.innerHTML = '<div style="text-align: center; padding: 20px;"><i class="fas fa-spinner fa-spin"></i> Analyzing...</div>';
         resultDiv.classList.add('active');
+        this.revealResult(resultDiv);
         
         try {
             const wordData = await this.analyzeWithDictionaryAPI(word) || {
@@ -554,6 +555,16 @@ class DictionaryManager {
         ]);
         const senses = this.mergeSenseRecords([...dictionaryData.senses, ...wiktionarySenses]).slice(0, 15);
         if (!senses.length) return null;
+
+        const related = globalThis.WordExtras
+            ? await globalThis.WordExtras.fetchSynonymsAndAntonyms(word)
+            : { synonyms: [], antonyms: [] };
+        if (related.synonyms.length || related.antonyms.length) {
+            const primary = senses[0];
+            primary.synonyms = this.uniqueValues([...(primary.synonyms || []), ...related.synonyms]).slice(0, 20);
+            primary.antonyms = this.uniqueValues([...(primary.antonyms || []), ...related.antonyms]).slice(0, 20);
+            primary.sources = this.uniqueValues([...(primary.sources || []), 'Datamuse']).slice(0, 8);
+        }
 
         const result = {
             word,
@@ -1000,6 +1011,14 @@ class DictionaryManager {
         `;
     }
 
+    revealResult(element) {
+        const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        requestAnimationFrame(() => {
+            element.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+            element.focus({ preventScroll: true });
+        });
+    }
+
     renderFilmQuotes(word) {
         const text = typeof word === 'string' ? word.trim() : '';
         if (!text) return '';
@@ -1009,6 +1028,21 @@ class DictionaryManager {
                     <div>
                         <h3><i class="fas fa-clapperboard" aria-hidden="true"></i> In films, TV &amp; anime</h3>
                         <p>Every quote excerpt found that uses this word, with the title it comes from.</p>
+                    </div>
+                </div>
+            </section>
+        `;
+    }
+
+    renderWordExtras(word) {
+        const text = typeof word === 'string' ? word.trim() : '';
+        if (!text) return '';
+        return `
+            <section class="word-extras" data-word="${this.escapeHtml(text)}" aria-label="More about this word">
+                <div class="related-resources-heading">
+                    <div>
+                        <h3><i class="fas fa-layer-group" aria-hidden="true"></i> Go deeper</h3>
+                        <p>Related words, real sentences, etymology, and open-licence videos, SVGs and GIFs.</p>
                     </div>
                 </div>
             </section>
@@ -1141,6 +1175,7 @@ class DictionaryManager {
 
             ${this.renderRelatedResources(wordData.relatedResources, wordData.relatedResourceErrors)}
             ${this.renderFilmQuotes(wordData.word)}
+            ${this.renderWordExtras(wordData.word)}
             
             <div style="display: flex; gap: 12px; margin-top: 24px;">
                 <button class="btn btn-success" id="saveAIWord">
@@ -1763,6 +1798,7 @@ class DictionaryManager {
                     
                     ${this.renderRelatedResources(word.relatedResources || [])}
                     ${this.renderFilmQuotes(word.word)}
+                    ${this.renderWordExtras(word.word)}
                     ${this.renderLearningAids(word.learningAids)}
                     <button class="btn btn-danger" id="deleteViewedWord">
                         <i class="fas fa-trash"></i> Delete word

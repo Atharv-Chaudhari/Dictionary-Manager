@@ -1,9 +1,11 @@
 import syncHandler from '../api/sync.js';
 import enrichHandler from '../api/enrich.js';
+import discoverHandler from '../api/discover.js';
 
 const routes = new Map([
     ['/api/sync', { handler: syncHandler, maxBodyBytes: 100000 }],
-    ['/api/enrich', { handler: enrichHandler, maxBodyBytes: 12000 }]
+    ['/api/enrich', { handler: enrichHandler, maxBodyBytes: 12000 }],
+    ['/api/discover', { handler: discoverHandler, maxBodyBytes: 2000 }]
 ]);
 
 function errorResponse(message, status) {
