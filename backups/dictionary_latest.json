@@ -12181,11 +12181,119 @@
       "sources": [
         "Free Dictionary"
       ]
+    },
+    {
+      "id": 1797483297559.126,
+      "word": "Paved",
+      "definition": "To cover something with paving slabs.",
+      "partOfSpeech": "verb",
+      "difficulty": "medium",
+      "pronunciation": "/peɪvd/",
+      "examples": [
+        "The road to Hell is paved with good intentions."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-17T04:54:57.559Z",
+      "updatedAt": "2026-12-17T04:54:57.562Z",
+      "senses": [
+        {
+          "definition": "To cover something with paving slabs.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To cover with stone, concrete, blacktop or other solid covering, especially to aid travel.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To pave the way for; to make easy and smooth.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Covered in pavement; having a hard surface, as of concrete or asphalt.",
+          "partOfSpeech": "adjective",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Laid out or made, as intentions, desires, plans, etc.",
+          "partOfSpeech": "adjective",
+          "examples": [
+            "The road to Hell is paved with good intentions."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "baseForm": "pav",
+      "baseDefinition": "An ornate tent.",
+      "relatedResources": [
+        {
+          "type": "proverb",
+          "title": "English proverbs (alphabetically by proverb)",
+          "description": "List of English proverbs alphabetically ordered",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/English_proverbs_(alphabetically_by_proverb)"
+        },
+        {
+          "type": "proverb",
+          "title": "English proverbs",
+          "description": "A sourced collection of traditional sayings; check the page for entries related to this word.",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/English_proverbs"
+        },
+        {
+          "type": "media",
+          "title": "Pavement made of cobblestone of quartz porphyr.jpg",
+          "description": "Cobblestone of quartz porphyr",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pavement_made_of_cobblestone_of_quartz_porphyr.jpg",
+          "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Pavement_made_of_cobblestone_of_quartz_porphyr.jpg/960px-Pavement_made_of_cobblestone_of_quartz_porphyr.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "artist": "User:Nino Barbieri",
+          "license": "CC BY 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+        }
+      ],
+      "sources": [
+        "Free Dictionary"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-16T13:06:12.824Z",
-    "totalWords": 128,
+    "lastSync": "2026-12-17T04:56:19.849Z",
+    "totalWords": 129,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -12381,7 +12489,8 @@
       "bec56ff1-80a8-46c9-94fb-e477526d60d6",
       "b08fc90b-63c0-4b45-ae49-db07358d051c",
       "3a0e7956-f45c-48a0-8f10-ef3ee3202d0c",
-      "8455bbd6-ab40-4550-95f1-bf2b84e9ce4d"
+      "8455bbd6-ab40-4550-95f1-bf2b84e9ce4d",
+      "632e0bb7-c7f3-47c4-a03e-9d7f44519984"
     ]
   }
 }
