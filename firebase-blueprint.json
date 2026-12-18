@@ -1,0 +1,225 @@
+{
+  "entities": {
+    "WordEntry": {
+      "title": "WordEntry",
+      "description": "A user's saved vocabulary word with definitions, senses, learning aids, and cultural references.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the word owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "word": {
+          "type": "string",
+          "description": "The headword or short phrase.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "definition": {
+          "type": "string",
+          "description": "Primary definition text.",
+          "minLength": 1,
+          "maxLength": 5000
+        },
+        "partOfSpeech": {
+          "type": "string",
+          "description": "Grammatical category (e.g. noun, verb, adjective).",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "difficulty": {
+          "type": "string",
+          "description": "Learner difficulty rating.",
+          "enum": ["easy", "medium", "hard"]
+        },
+        "mastered": {
+          "type": "boolean",
+          "description": "Whether the learner has mastered this word."
+        },
+        "pronunciation": {
+          "type": "string",
+          "description": "IPA phonetic transcription.",
+          "maxLength": 200
+        },
+        "examples": {
+          "type": "array",
+          "description": "Usage example sentences (max 12)."
+        },
+        "synonyms": {
+          "type": "array",
+          "description": "Related synonyms (max 20)."
+        },
+        "antonyms": {
+          "type": "array",
+          "description": "Related antonyms (max 20)."
+        },
+        "source": {
+          "type": "string",
+          "description": "Primary dictionary source label.",
+          "maxLength": 100
+        },
+        "sources": {
+          "type": "array",
+          "description": "Contributing dictionary sources (max 8)."
+        },
+        "senses": {
+          "type": "array",
+          "description": "Structured sense records (max 10)."
+        },
+        "baseForm": {
+          "type": "string",
+          "description": "Base dictionary lemma if inflected.",
+          "maxLength": 200
+        },
+        "baseDefinition": {
+          "type": "string",
+          "description": "Definition of the base lemma.",
+          "maxLength": 5000
+        },
+        "relatedResources": {
+          "type": "array",
+          "description": "Pinned films, proverbs, phrases, and media references (max 8)."
+        },
+        "learningAids": {
+          "type": "object",
+          "description": "AI-generated memoryHook and adLine."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "word",
+        "definition",
+        "partOfSpeech",
+        "difficulty",
+        "mastered",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ArchivedWordEntry": {
+      "title": "ArchivedWordEntry",
+      "description": "A deleted dictionary word retained for undo/restore.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "word": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000
+        },
+        "partOfSpeech": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["easy", "medium", "hard"]
+        },
+        "mastered": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "archivedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "word",
+        "definition",
+        "partOfSpeech",
+        "difficulty",
+        "mastered",
+        "createdAt",
+        "updatedAt",
+        "archivedAt"
+      ]
+    },
+    "UserShelfMeta": {
+      "title": "UserShelfMeta",
+      "description": "Metadata sentinel tracking whether starter words were imported for a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "starterSeeded": {
+          "type": "boolean"
+        },
+        "seededCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "starterSeeded",
+        "seededCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/words/{wordId}": {
+      "schema": {
+        "$ref": "#/entities/WordEntry"
+      },
+      "description": "User's personal synced dictionary entries."
+    },
+    "/users/{userId}/archivedWords/{wordId}": {
+      "schema": {
+        "$ref": "#/entities/ArchivedWordEntry"
+      },
+      "description": "User's archived deleted dictionary entries."
+    },
+    "/users/{userId}/meta/{metaId}": {
+      "schema": {
+        "$ref": "#/entities/UserShelfMeta"
+      },
+      "description": "User's shelf initialization metadata sentinel."
+    }
+  }
+}

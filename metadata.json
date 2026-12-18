@@ -1,0 +1,6 @@
+{
+  "name": "Word Shelf — Dictionary Manager",
+  "description": "A personal dictionary manager with live multi-source web scraping, film and literature quotes, media discovery, and AI word insights.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

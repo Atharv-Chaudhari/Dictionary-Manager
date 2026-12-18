@@ -1,0 +1,191 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny global catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidStringList(data, field, maxItems) {
+      return !(field in data) || (
+        data[field] is list &&
+        data[field].size() <= maxItems &&
+        (data[field].size() == 0 || data[field][0] is string)
+      );
+    }
+
+    function isValidMapList(data, field, maxItems) {
+      return !(field in data) || (
+        data[field] is list &&
+        data[field].size() <= maxItems &&
+        (data[field].size() == 0 || data[field][0] is map)
+      );
+    }
+
+    function isValidLearningAids(data) {
+      return !('learningAids' in data) || (
+        data.learningAids is map &&
+        data.learningAids.keys().hasOnly(['memoryHook', 'adLine']) &&
+        isValidOptionalString(data.learningAids, 'memoryHook', 600) &&
+        isValidOptionalString(data.learningAids, 'adLine', 240)
+      );
+    }
+
+    function isValidWordCore(data, userId) {
+      return data.ownerId is string &&
+        data.ownerId == userId &&
+        isValidId(data.ownerId) &&
+        data.word is string &&
+        data.word.size() >= 1 &&
+        data.word.size() <= 200 &&
+        data.definition is string &&
+        data.definition.size() >= 1 &&
+        data.definition.size() <= 5000 &&
+        data.partOfSpeech is string &&
+        data.partOfSpeech.size() >= 1 &&
+        data.partOfSpeech.size() <= 80 &&
+        data.difficulty in ['easy', 'medium', 'hard'] &&
+        data.mastered is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        isValidOptionalString(data, 'pronunciation', 200) &&
+        isValidOptionalString(data, 'source', 100) &&
+        isValidOptionalString(data, 'baseForm', 200) &&
+        isValidOptionalString(data, 'baseDefinition', 5000) &&
+        isValidStringList(data, 'examples', 12) &&
+        isValidStringList(data, 'synonyms', 20) &&
+        isValidStringList(data, 'antonyms', 20) &&
+        isValidStringList(data, 'sources', 8) &&
+        isValidMapList(data, 'senses', 10) &&
+        isValidMapList(data, 'relatedResources', 8) &&
+        isValidLearningAids(data);
+    }
+
+    function isValidWordCreate(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'word', 'definition', 'partOfSpeech',
+          'difficulty', 'mastered', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'word', 'definition', 'partOfSpeech',
+          'difficulty', 'mastered', 'createdAt', 'updatedAt',
+          'pronunciation', 'examples', 'synonyms', 'antonyms',
+          'source', 'sources', 'senses', 'baseForm', 'baseDefinition',
+          'relatedResources', 'learningAids'
+        ]) &&
+        isValidWordCore(data, userId) &&
+        data.createdAt == request.time &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidWordUpdate(data, userId) {
+      return isValidWordCore(data, userId) &&
+        data.ownerId == existing().ownerId &&
+        data.createdAt == existing().createdAt &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidArchivedCreate(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'word', 'definition', 'partOfSpeech',
+          'difficulty', 'mastered', 'createdAt', 'updatedAt', 'archivedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'word', 'definition', 'partOfSpeech',
+          'difficulty', 'mastered', 'createdAt', 'updatedAt', 'archivedAt',
+          'pronunciation', 'examples', 'synonyms', 'antonyms',
+          'source', 'sources', 'senses', 'baseForm', 'baseDefinition',
+          'relatedResources', 'learningAids'
+        ]) &&
+        isValidWordCore(data, userId) &&
+        data.archivedAt == request.time;
+    }
+
+    function isValidShelfMeta(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'starterSeeded', 'seededCount', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'starterSeeded', 'seededCount', 'createdAt', 'updatedAt'
+        ]) &&
+        data.ownerId is string &&
+        data.ownerId == userId &&
+        isValidId(data.ownerId) &&
+        data.starterSeeded is bool &&
+        data.seededCount is number &&
+        data.seededCount >= 0 &&
+        data.seededCount <= 500 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    match /users/{userId}/words/{wordId} {
+      allow get: if isOwner(userId) && isValidId(wordId);
+      allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwner(userId) && isValidId(wordId) && isValidWordCreate(incoming(), userId);
+      allow update: if isOwner(userId) && isValidId(wordId) && isValidWordUpdate(incoming(), userId) && (
+        incoming().diff(existing()).affectedKeys().hasOnly(['mastered', 'updatedAt']) ||
+        incoming().diff(existing()).affectedKeys().hasOnly(['difficulty', 'updatedAt']) ||
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'word', 'definition', 'partOfSpeech', 'difficulty', 'pronunciation',
+          'examples', 'synonyms', 'antonyms', 'source', 'sources', 'senses',
+          'baseForm', 'baseDefinition', 'relatedResources', 'learningAids',
+          'mastered', 'updatedAt'
+        ])
+      );
+      allow delete: if isOwner(userId) && isValidId(wordId);
+    }
+
+    match /users/{userId}/archivedWords/{wordId} {
+      allow get: if isOwner(userId) && isValidId(wordId);
+      allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwner(userId) && isValidId(wordId) && isValidArchivedCreate(incoming(), userId);
+      allow update: if false;
+      allow delete: if isOwner(userId) && isValidId(wordId);
+    }
+
+    match /users/{userId}/meta/{metaId} {
+      allow get: if isOwner(userId) && isValidId(metaId);
+      allow list: if false;
+      allow create: if isOwner(userId) && isValidId(metaId) &&
+        isValidShelfMeta(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isOwner(userId) && isValidId(metaId) &&
+        isValidShelfMeta(incoming(), userId) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['starterSeeded', 'seededCount', 'updatedAt']);
+      allow delete: if false;
+    }
+  }
+}
