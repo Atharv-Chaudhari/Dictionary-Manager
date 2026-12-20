@@ -12417,11 +12417,238 @@
         "Free Dictionary",
         "Datamuse"
       ]
+    },
+    {
+      "id": 1797772155736.186,
+      "word": "hedge",
+      "definition": "A thicket of bushes or other shrubbery, especially one planted as a fence between two portions of land, or to separate the parts of a garden.",
+      "partOfSpeech": "noun",
+      "difficulty": "medium",
+      "pronunciation": "/hɛdʒ/",
+      "examples": [
+        "He trims the hedge once a week.",
+        "A hedge is an investment position intended to offset potential losses/gains that may be incurred by a companion investment. In simple language, a hedge is used to reduce any substantial losses/gains suffered by an individual or an organization.",
+        "to hedge a field or garden",
+        "He carefully hedged his statements with weasel words."
+      ],
+      "synonyms": [
+        "circumvent",
+        "dodge",
+        "duck",
+        "elude",
+        "evade",
+        "fudge",
+        "hedgerow",
+        "hedging",
+        "parry",
+        "put off",
+        "sidestep",
+        "skirt"
+      ],
+      "antonyms": [],
+      "source": "Dictionary sources",
+      "mastered": false,
+      "createdAt": "2026-12-20T13:09:15.737Z",
+      "updatedAt": "2026-12-20T13:09:15.737Z",
+      "senses": [
+        {
+          "definition": "A thicket of bushes or other shrubbery, especially one planted as a fence between two portions of land, or to separate the parts of a garden.",
+          "partOfSpeech": "noun",
+          "examples": [
+            "He trims the hedge once a week."
+          ],
+          "synonyms": [
+            "circumvent",
+            "dodge",
+            "duck",
+            "elude",
+            "evade",
+            "fudge",
+            "hedgerow",
+            "hedging",
+            "parry",
+            "put off",
+            "sidestep",
+            "skirt"
+          ],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary",
+            "Datamuse"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A barrier (often consisting of a line of persons or objects) to protect someone or something from harm.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A mound of earth, stone- or turf-faced, often topped with bushes, used as a fence between any two portions of land.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "A non-committal or intentionally ambiguous statement.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "Contract or arrangement reducing one's exposure to risk (for example the risk of price movements or interest rate movements).",
+          "partOfSpeech": "noun",
+          "examples": [
+            "A hedge is an investment position intended to offset potential losses/gains that may be incurred by a companion investment. In simple language, a hedge is used to reduce any substantial losses/gains suffered by an individual or an organization."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "(noun adjunct) Used attributively, with figurative indication of a person's upbringing, or professional activities, taking place by the side of the road; third-rate.",
+          "partOfSpeech": "noun",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To enclose with a hedge or hedges.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "to hedge a field or garden"
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To obstruct or surround.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To offset the risk associated with.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To avoid verbal commitment.",
+          "partOfSpeech": "verb",
+          "examples": [
+            "He carefully hedged his statements with weasel words."
+          ],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To construct or repair a hedge.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        },
+        {
+          "definition": "To reduce one's exposure to risk.",
+          "partOfSpeech": "verb",
+          "examples": [],
+          "synonyms": [],
+          "antonyms": [],
+          "sources": [
+            "Free Dictionary"
+          ],
+          "sourceUrl": "https://dictionaryapi.dev/"
+        }
+      ],
+      "relatedResources": [
+        {
+          "type": "proverb",
+          "title": "English proverbs (alphabetically by proverb)",
+          "description": "List of English proverbs alphabetically ordered",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/English_proverbs_(alphabetically_by_proverb)"
+        },
+        {
+          "type": "proverb",
+          "title": "English proverbs",
+          "description": "A sourced collection of traditional sayings; check the page for entries related to this word.",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/English_proverbs"
+        },
+        {
+          "type": "film",
+          "title": "Over the Hedge (film)",
+          "description": "American animated film",
+          "source": "Wikiquote",
+          "sourceUrl": "https://en.wikiquote.org/wiki/Over_the_Hedge_(film)"
+        },
+        {
+          "type": "media",
+          "title": "Hedges near Lower Bowcombe - geograph.org.uk - 233386.jpg",
+          "description": "Hedges near Lower Bowcombe. The view across the valley from the A3121 2 kilometres southwest of Ugborough.",
+          "source": "Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hedges_near_Lower_Bowcombe_-_geograph.org.uk_-_233386.jpg",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/92/Hedges_near_Lower_Bowcombe_-_geograph.org.uk_-_233386.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "artist": "Derek Harper",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ],
+      "sources": [
+        "Free Dictionary",
+        "Datamuse"
+      ]
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-17T14:12:26.147Z",
-    "totalWords": 130,
+    "lastSync": "2026-12-20T13:09:34.582Z",
+    "totalWords": 131,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
     "syncId": "48353967154",
@@ -12619,7 +12846,8 @@
       "3a0e7956-f45c-48a0-8f10-ef3ee3202d0c",
       "8455bbd6-ab40-4550-95f1-bf2b84e9ce4d",
       "632e0bb7-c7f3-47c4-a03e-9d7f44519984",
-      "2044242e-12c2-4fa1-b804-151bf64b7f84"
+      "2044242e-12c2-4fa1-b804-151bf64b7f84",
+      "da22fe16-ed87-48ee-a601-5da2ef420c78"
     ]
   }
 }
