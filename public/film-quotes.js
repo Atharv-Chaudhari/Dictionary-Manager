@@ -120,8 +120,54 @@
         }
     }
 
-    async function fetchCategoryKinds(titles, fetchImpl) {
-        const kinds = new Map();
+    function extractYear(title, categoryTitles) {
+        const fromTitle = cleanTitle(title).year;
+        if (fromTitle) return fromTitle;
+        const plainTitleYear = String(title || '').match(/\((1[89]\d\d|20\d\d)\)/);
+        if (plainTitleYear) return Number(plainTitleYear[1]);
+        const titles = (Array.isArray(categoryTitles) ? categoryTitles : [])
+            .map(item => String(item).replace(/^Category:/i, ''));
+        let bestExact = null;
+        let bestDecade = null;
+        for (const cat of titles) {
+            if (!/\b(films?|movies?|television|tv|series|anime|animated|video games?|shows?)\b/i.test(cat)) continue;
+            const exact = cat.match(/\b(1[89]\d\d|20\d\d)\b(?!s)/i);
+            if (exact) {
+                const value = Number(exact[1]);
+                if (!bestExact || value > bestExact) bestExact = value;
+                continue;
+            }
+            const decade = cat.match(/\b(1[89]\d|20\d)0s\b/i);
+            if (decade) {
+                const value = Number(`${decade[1]}0`);
+                if (!bestDecade || value > bestDecade) bestDecade = value;
+            }
+        }
+        return bestExact || bestDecade || null;
+    }
+
+    function yearBucket(year) {
+        if (!Number.isInteger(year)) return 'unknown';
+        if (year >= 2020) return '2020s';
+        if (year >= 2010) return '2010s';
+        if (year >= 2000) return '2000s';
+        return 'classic';
+    }
+
+    function sortByRecency(items) {
+        return [...items]
+            .map((item, index) => ({ item, index }))
+            .sort((a, b) => {
+                const ay = Number.isInteger(a.item.year) ? a.item.year : -1;
+                const by = Number.isInteger(b.item.year) ? b.item.year : -1;
+                if (by !== ay) return by - ay;
+                return a.index - b.index;
+            })
+            .map(entry => entry.item);
+    }
+
+    async function fetchCategoryInfo(titles, fetchImpl) {
+        const info = new Map();
         for (let start = 0; start < titles.length; start += CATEGORY_BATCH) {
             const batch = titles.slice(start, start + CATEGORY_BATCH);
             const categories = new Map(batch.map(title => [title, []]));
@@ -135,9 +181,14 @@
                 if (!data.continue) break;
                 continuation = data.continue;
             }
-            for (const [title, list] of categories) kinds.set(title, classifyCategories(list));
+            for (const [title, list] of categories) {
+                info.set(title, {
+                    kind: classifyCategories(list),
+                    year: extractYear(title, list)
+                });
+            }
         }
-        return kinds;
+        return info;
     }
 
     /**
@@ -150,18 +201,22 @@
         if (!term) return { items: [], nextOffset: null, total: 0 };
         const data = await getJson(searchUrl(term, offset), fetchImpl);
         const hits = (data.query?.search || []).filter(hit => typeof hit.title === 'string');
-        let kinds = new Map();
+        let info = new Map();
         try {
-            kinds = await fetchCategoryKinds(hits.map(hit => hit.title), fetchImpl);
+            info = await fetchCategoryInfo(hits.map(hit => hit.title), fetchImpl);
         } catch (error) {
             if (typeof console !== 'undefined') console.warn('Wikiquote category lookup failed:', error);
         }
-        const items = hits.map(hit => ({
-            title: hit.title,
-            kind: kinds.get(hit.title) || 'other',
-            segments: parseSnippet(hit.snippet),
-            sourceUrl: `https://en.wikiquote.org/wiki/${encodeURIComponent(hit.title.replace(/\s+/g, '_'))}`
-        })).filter(item => item.segments.some(segment => segment.match));
+        const items = hits.map(hit => {
+            const meta = info.get(hit.title) || { kind: 'other', year: extractYear(hit.title, []) };
+            return {
+                title: hit.title,
+                kind: meta.kind,
+                year: meta.year,
+                segments: parseSnippet(hit.snippet),
+                sourceUrl: `https://en.wikiquote.org/wiki/${encodeURIComponent(hit.title.replace(/\s+/g, '_'))}`
+            };
+        }).filter(item => item.segments.some(segment => segment.match));
         const next = data.continue?.sroffset;
         return {
             items,
@@ -256,24 +311,9 @@
             small.loading = 'lazy';
             slot.append(small);
         }
-        if (images.length > 1) {
-            const strip = el(doc, 'div', 'film-still-strip');
-            images.slice(0, 6).forEach(url => {
-                const thumb = el(doc, 'button', 'film-still-thumb');
-                thumb.type = 'button';
-                thumb.setAttribute('aria-label', 'Show this scene');
-                const img = el(doc, 'img');
-                img.src = url;
-                img.alt = '';
-                img.loading = 'lazy';
-                thumb.append(img);
-                thumb.addEventListener('click', () => { main.src = url; });
-                strip.append(thumb);
-            });
-            slot.append(strip);
-        }
         const pageUrl = safeImage(still.pageUrl, 'www.themoviedb.org');
         const label = `${still.title || ''}${still.year ? ` (${still.year})` : ''}`.trim();
+        const bar = el(doc, 'div', 'film-still-bar');
         if (label) {
             const caption = el(doc, 'span', 'film-still-caption', label);
             if (pageUrl) {
@@ -284,8 +324,29 @@
                 link.rel = 'noopener noreferrer';
                 caption.append(link);
             }
-            slot.append(caption);
+            bar.append(caption);
         }
+        if (images.length > 1) {
+            const strip = el(doc, 'div', 'film-still-strip');
+            images.slice(0, 4).forEach((url, index) => {
+                const thumb = el(doc, 'button', `film-still-thumb${index === 0 ? ' active' : ''}`);
+                thumb.type = 'button';
+                thumb.setAttribute('aria-label', `Show scene ${index + 1}`);
+                const img = el(doc, 'img');
+                img.src = url;
+                img.alt = '';
+                img.loading = 'lazy';
+                thumb.append(img);
+                thumb.addEventListener('click', () => {
+                    main.src = url;
+                    strip.querySelectorAll('.film-still-thumb').forEach(btn => btn.classList.remove('active'));
+                    thumb.classList.add('active');
+                });
+                strip.append(thumb);
+            });
+            bar.append(strip);
+        }
+        if (bar.childNodes.length) slot.append(bar);
         slot.classList.add('has-image');
         return true;
     }
@@ -326,24 +387,39 @@
         return node;
     }
 
+    const INITIAL_VISIBLE = 6;
+    const VISIBLE_STEP = 6;
+
     function hydrate(section, fetchImpl = globalThis.fetch) {
         if (section.dataset.ready) return;
         section.dataset.ready = '1';
         const doc = section.ownerDocument;
         const word = section.dataset.word || '';
-        const state = { items: [], nextOffset: 0, total: 0, filter: 'all', loading: false };
+        const state = {
+            items: [],
+            nextOffset: 0,
+            total: 0,
+            filter: 'all',
+            era: 'all',
+            sort: 'recent',
+            visibleLimit: INITIAL_VISIBLE,
+            loading: false
+        };
 
+        const controls = el(doc, 'div', 'film-quote-controls');
         const chips = el(doc, 'div', 'film-quote-filters');
+        const eraChips = el(doc, 'div', 'film-quote-filters');
+        controls.append(chips, eraChips);
         const list = el(doc, 'div', 'film-quote-list');
         const status = el(doc, 'p', 'film-quote-status', 'Searching film, TV and anime quotes…');
         status.setAttribute('role', 'status');
         const actions = el(doc, 'div', 'film-quote-actions');
-        const more = el(doc, 'button', 'btn btn-outline', 'Load more');
-        const all = el(doc, 'button', 'btn btn-outline', 'Load all');
-        more.type = all.type = 'button';
-        actions.append(more, all);
+        const showMore = el(doc, 'button', 'btn btn-outline btn-sm', 'Show more');
+        const fetchMore = el(doc, 'button', 'btn btn-outline btn-sm', 'Fetch newer / more');
+        showMore.type = fetchMore.type = 'button';
+        actions.append(showMore, fetchMore);
         const links = el(doc, 'div', 'film-quote-links');
-        links.append(el(doc, 'span', '', 'Watch or hear it in clips: '));
+        links.append(el(doc, 'span', '', 'Watch or hear in clips: '));
         for (const link of clipSearchLinks(word)) {
             const anchor = el(doc, 'a', '', link.label);
             anchor.href = link.url;
@@ -352,19 +428,26 @@
             links.append(anchor);
         }
         const credit = el(doc, 'small', 'film-quote-credit',
-            'Excerpts from Wikiquote, licensed CC BY-SA 4.0. Open a title for the full quote and contributors.');
+            'Excerpts from Wikiquote (CC BY-SA 4.0), sorted newest first when release years are available.');
         const stillNote = el(doc, 'small', 'film-quote-credit',
             'Film images from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.');
         stillNote.hidden = true;
-        section.append(chips, status, list, actions, links, credit, stillNote);
+        section.append(controls, status, list, actions, links, credit, stillNote);
 
-        function visible() {
-            return state.filter === 'all' ? state.items : state.items.filter(item => item.kind === state.filter);
+        function filtered() {
+            const base = state.items.filter(item => {
+                if (state.filter !== 'all' && item.kind !== state.filter) return false;
+                if (state.era !== 'all' && yearBucket(item.year) !== state.era) return false;
+                return true;
+            });
+            return state.sort === 'recent' ? sortByRecency(base) : base;
         }
 
         function render() {
+            const matches = filtered();
+            const shownItems = matches.slice(0, state.visibleLimit);
             list.replaceChildren();
-            for (const item of visible()) {
+            for (const item of shownItems) {
                 const card = el(doc, 'article', 'film-quote-card');
                 if (STILL_KINDS.has(item.kind)) {
                     const slot = el(doc, 'div', 'film-still');
@@ -375,7 +458,12 @@
                         stillNote.hidden = !shown && !stillState.off;
                     });
                 }
-                card.append(el(doc, 'span', 'related-resource-type', kindLabel(item.kind)));
+                const body = el(doc, 'div', 'film-quote-card-body');
+                const meta = el(doc, 'div', 'film-quote-meta');
+                meta.append(el(doc, 'span', 'related-resource-type', kindLabel(item.kind)));
+                if (Number.isInteger(item.year)) {
+                    meta.append(el(doc, 'span', 'ai-tag year', String(item.year)));
+                }
                 const quote = el(doc, 'blockquote');
                 for (const segment of item.segments) {
                     quote.append(segment.match ? el(doc, 'mark', '', segment.text) : doc.createTextNode(segment.text));
@@ -384,9 +472,11 @@
                 anchor.href = item.sourceUrl;
                 anchor.target = '_blank';
                 anchor.rel = 'noopener noreferrer';
-                card.append(quote, anchor);
+                body.append(meta, quote, anchor);
+                card.append(body);
                 list.append(card);
             }
+
             const counts = new Map();
             for (const item of state.items) counts.set(item.kind, (counts.get(item.kind) || 0) + 1);
             chips.replaceChildren();
@@ -395,17 +485,64 @@
                 for (const [key, label, count] of entries) {
                     const chip = el(doc, 'button', `film-quote-chip${state.filter === key ? ' active' : ''}`, `${label} (${count})`);
                     chip.type = 'button';
-                    chip.addEventListener('click', () => { state.filter = key; render(); });
+                    chip.addEventListener('click', () => {
+                        state.filter = key;
+                        state.visibleLimit = INITIAL_VISIBLE;
+                        render();
+                    });
                     chips.append(chip);
                 }
             }
+
+            const eraCounts = new Map();
+            for (const item of state.items) {
+                const bucket = yearBucket(item.year);
+                if (bucket !== 'unknown') eraCounts.set(bucket, (eraCounts.get(bucket) || 0) + 1);
+            }
+            eraChips.replaceChildren();
+            if (state.items.length > 1) {
+                const sortBtn = el(doc, 'button', `film-quote-chip${state.sort === 'recent' ? ' active' : ''}`,
+                    state.sort === 'recent' ? 'Sorted: Newest first' : 'Sorted: Best match');
+                sortBtn.type = 'button';
+                sortBtn.addEventListener('click', () => {
+                    state.sort = state.sort === 'recent' ? 'relevance' : 'recent';
+                    state.visibleLimit = INITIAL_VISIBLE;
+                    render();
+                });
+                eraChips.append(sortBtn);
+            }
+            if (eraCounts.size > 0) {
+                const eraLabels = [['all', 'All eras'], ['2020s', '2020s'], ['2010s', '2010s'], ['2000s', '2000s'], ['classic', 'Pre-2000']];
+                for (const [key, label] of eraLabels) {
+                    const count = key === 'all' ? state.items.length : (eraCounts.get(key) || 0);
+                    if (key !== 'all' && count === 0) continue;
+                    const chip = el(doc, 'button', `film-quote-chip${state.era === key ? ' active' : ''}`,
+                        key === 'all' ? label : `${label} (${count})`);
+                    chip.type = 'button';
+                    chip.addEventListener('click', () => {
+                        state.era = key;
+                        state.visibleLimit = INITIAL_VISIBLE;
+                        render();
+                    });
+                    eraChips.append(chip);
+                }
+            }
+
+            const hiddenCount = Math.max(0, matches.length - shownItems.length);
             const exhausted = state.nextOffset === null;
-            more.hidden = all.hidden = exhausted;
-            more.disabled = all.disabled = state.loading;
+            showMore.hidden = hiddenCount === 0;
+            showMore.textContent = `Show ${Math.min(VISIBLE_STEP, hiddenCount)} more (${hiddenCount} ready)`;
+            fetchMore.hidden = exhausted || hiddenCount > 0;
+            fetchMore.disabled = showMore.disabled = state.loading;
+
             if (!state.loading) {
-                status.textContent = state.items.length
-                    ? `${state.items.length} quote excerpt${state.items.length === 1 ? '' : 's'} found${exhausted ? '' : ' so far'}.`
-                    : (exhausted ? 'No film, TV or anime quotes containing this word were found on Wikiquote.' : status.textContent);
+                if (!matches.length) {
+                    status.textContent = exhausted
+                        ? 'No matching quotes found on Wikiquote for this filter.'
+                        : 'No quotes match this filter yet — try another era or fetch more.';
+                } else {
+                    status.textContent = `Showing ${shownItems.length} of ${matches.length} matched quote${matches.length === 1 ? '' : 's'}${exhausted ? '' : ' (more available on Wikiquote)'}.`;
+                }
             }
         }
 
@@ -416,16 +553,13 @@
             state.total = page.total;
         }
 
-        async function run(untilDone) {
+        async function run() {
             if (state.loading || state.nextOffset === null) return;
             state.loading = true;
-            status.textContent = 'Loading more quotes…';
+            status.textContent = 'Loading quotes…';
             render();
             try {
-                do {
-                    await loadPage();
-                    render();
-                } while (untilDone && state.nextOffset !== null);
+                await loadPage();
             } catch (error) {
                 status.textContent = `Could not reach Wikiquote (${error.message}). Try again.`;
             } finally {
@@ -434,10 +568,13 @@
             }
         }
 
-        more.addEventListener('click', () => run(false));
-        all.addEventListener('click', () => run(true));
-        more.hidden = all.hidden = true;
-        run(false);
+        showMore.addEventListener('click', () => {
+            state.visibleLimit += VISIBLE_STEP;
+            render();
+        });
+        fetchMore.addEventListener('click', () => run());
+        showMore.hidden = fetchMore.hidden = true;
+        run();
     }
 
     function autoHydrate(doc) {
@@ -446,5 +583,5 @@
         new MutationObserver(scan).observe(doc.body || doc.documentElement, { childList: true, subtree: true });
     }
 
-    return { parseSnippet, classifyCategories, searchUrl, fetchQuotePage, clipSearchLinks, cleanTitle, hydrate, autoHydrate };
+    return { parseSnippet, classifyCategories, searchUrl, fetchQuotePage, clipSearchLinks, cleanTitle, extractYear, yearBucket, sortByRecency, hydrate, autoHydrate };
 }));

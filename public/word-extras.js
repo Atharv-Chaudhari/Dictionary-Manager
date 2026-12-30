@@ -323,34 +323,48 @@
         node.textContent = text;
     }
 
-    /** Wires a paged list with Load more / Load all and renders items with renderItem(item) -> Node. */
-    function pagedList(doc, body, fetchPage, renderItem, noun, firstCursor = 0) {
+    /** Wires a paged list with clean client-side windowing so grids never drag vertically. */
+    function pagedList(doc, body, fetchPage, renderItem, noun, firstCursor = 0, pageStep = 8) {
         const list = el(doc, 'div', 'word-extra-list');
         const actions = el(doc, 'div', 'film-quote-actions');
-        const more = el(doc, 'button', 'btn btn-outline', 'Load more');
-        const all = el(doc, 'button', 'btn btn-outline', 'Load all');
-        more.type = all.type = 'button';
-        more.hidden = all.hidden = true;
-        actions.append(more, all);
+        const more = el(doc, 'button', 'btn btn-outline btn-sm', 'Show more');
+        more.type = 'button';
+        more.hidden = true;
+        actions.append(more);
         body.append(list, actions);
-        const state = { cursor: firstCursor, count: 0, loading: false };
+        const state = { cursor: firstCursor, buffered: [], shown: 0, loading: false };
 
-        async function run(untilDone) {
+        function flush(count) {
+            const next = state.buffered.slice(state.shown, state.shown + count);
+            for (const item of next) list.append(renderItem(item));
+            state.shown += next.length;
+        }
+
+        function updateUi() {
+            const remainingBuffered = state.buffered.length - state.shown;
+            more.hidden = remainingBuffered === 0 && state.cursor === null;
+            if (remainingBuffered > 0) {
+                more.textContent = `Show ${Math.min(pageStep, remainingBuffered)} more`;
+            } else if (state.cursor !== null) {
+                more.textContent = `Load more ${noun}`;
+            }
+            const label = state.buffered.length === 1 && !noun.includes('&') ? noun.replace(/s$/, '') : noun;
+            status(doc, body, state.buffered.length
+                ? `Showing ${state.shown} of ${state.buffered.length} ${label}${state.cursor === null ? '' : ' (more available)'}.`
+                : (state.cursor === null ? `No ${noun} found.` : `No ${noun} on this page yet — try Load more.`));
+        }
+
+        async function loadNext() {
             if (state.loading || state.cursor === null) return;
             state.loading = true;
-            more.disabled = all.disabled = true;
+            more.disabled = true;
             status(doc, body, `Loading ${noun}…`);
             try {
-                do {
-                    const page = await fetchPage(state.cursor);
-                    for (const item of page.items) list.append(renderItem(item));
-                    state.count += page.items.length;
-                    state.cursor = page.next;
-                } while (untilDone && state.cursor !== null);
-                const label = state.count === 1 && !noun.includes('&') ? noun.replace(/s$/, '') : noun;
-                status(doc, body, state.count
-                    ? `${state.count} ${label} found${state.cursor === null ? '' : ' so far'}.`
-                    : (state.cursor === null ? `No ${noun} found.` : `No ${noun} on this page yet — try Load more.`));
+                const page = await fetchPage(state.cursor);
+                state.buffered.push(...page.items);
+                state.cursor = page.next;
+                flush(pageStep);
+                updateUi();
             } catch (error) {
                 if (error.disabled) {
                     state.cursor = null;
@@ -360,20 +374,27 @@
                 }
             } finally {
                 state.loading = false;
-                more.disabled = all.disabled = false;
-                more.hidden = all.hidden = state.cursor === null;
+                more.disabled = false;
+                if (state.cursor === null && state.shown >= state.buffered.length) more.hidden = true;
             }
         }
-        more.addEventListener('click', () => run(false));
-        all.addEventListener('click', () => run(true));
-        run(false);
+
+        more.addEventListener('click', () => {
+            if (state.buffered.length > state.shown) {
+                flush(pageStep);
+                updateUi();
+            } else {
+                loadNext();
+            }
+        });
+        loadNext();
     }
 
     function chipGroup(doc, group) {
         const wrap = el(doc, 'div', 'word-extra-group');
         wrap.append(el(doc, 'h4', '', `${group.label} (${group.words.length})`));
         const chips = el(doc, 'div', 'word-extra-chips');
-        const INITIAL = 30;
+        const INITIAL = 16;
         const build = limit => {
             chips.replaceChildren(...group.words.slice(0, limit).map(w => el(doc, 'span', 'word-extra-chip', w)));
             if (group.words.length > limit) {
@@ -389,20 +410,21 @@
     }
 
     function mediaNode(doc, item) {
-        const card = el(doc, 'figure', 'word-extra-media');
+        const card = el(doc, 'figure', `word-extra-media${item.kind === 'svg' ? ' is-svg' : ''}`);
+        const frame = el(doc, 'div', 'media-frame');
         if (item.kind === 'video') {
             const video = el(doc, 'video');
             video.controls = true;
             video.preload = 'none';
             video.src = item.url;
             if (item.thumbUrl) video.poster = item.thumbUrl;
-            card.append(video);
+            frame.append(video);
         } else {
             const img = el(doc, 'img');
             img.src = item.kind === 'svg' ? item.url : (item.mime === 'image/gif' ? item.url : (item.thumbUrl || item.url));
             img.alt = item.title;
             img.loading = 'lazy';
-            card.append(img);
+            frame.append(img);
         }
         const caption = el(doc, 'figcaption');
         const link = el(doc, 'a', '', item.title);
@@ -410,7 +432,7 @@
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         caption.append(link, doc.createTextNode(` · ${item.artist ? `${item.artist} · ` : ''}${item.license}`));
-        card.append(caption);
+        card.append(frame, caption);
         return card;
     }
 
@@ -586,14 +608,15 @@
         section.append(
             lazySection(doc, 'Movie, TV & anime clips (YouTube)', 'fa-clapperboard', body => {
                 const presets = [
-                    { label: 'Movie scenes', q: `${quoted} movie scene` },
-                    { label: 'TV scenes', q: `${quoted} tv show scene` },
-                    { label: 'Anime scenes', q: `${quoted} anime scene` },
-                    { label: 'Speeches & talks', q: `${quoted} speech` }
+                    { label: 'Movie scenes', q: `${quoted} movie scene`, sort: 'recent' },
+                    { label: 'TV scenes', q: `${quoted} tv show scene`, sort: 'recent' },
+                    { label: 'Anime scenes', q: `${quoted} anime scene`, sort: 'recent' },
+                    { label: 'Speeches & talks', q: `${quoted} speech`, sort: 'recent' },
+                    { label: 'Classic films', q: `${quoted} movie scene`, sort: '' }
                 ];
                 chipped(doc, body, presets, (holder, preset) =>
-                    pagedList(doc, holder, cursor => discover('videos', preset.q, cursor, fetchImpl), item => clipNode(doc, item), 'clips', ''));
-                body.append(el(doc, 'small', 'film-quote-credit', 'Clips play inside YouTube\u2019s own embedded player; nothing is copied or re-hosted.'));
+                    pagedList(doc, holder, cursor => discover('videos', preset.q, cursor, fetchImpl, preset.sort ? { sort: preset.sort } : {}), item => clipNode(doc, item), 'clips', '', 6));
+                body.append(el(doc, 'small', 'film-quote-credit', 'Recent presets focus on clips from the last 5 years. Clips play inside YouTube\u2019s own embedded player.'));
             }),
             lazySection(doc, 'Animated GIFs (GIPHY)', 'fa-face-grin-tears', body => {
                 pagedList(doc, body, cursor => discover('gifs', word, cursor, fetchImpl), item => gifNode(doc, item), 'GIFs', '');

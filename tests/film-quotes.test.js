@@ -92,3 +92,23 @@ test('cleanTitle strips film/TV qualifiers and extracts the year', () => {
     assert.deepEqual(FilmQuotes.cleanTitle('Casablanca'), { query: 'Casablanca', year: null });
     assert.deepEqual(FilmQuotes.cleanTitle('Paris (disambiguation)'), { query: 'Paris (disambiguation)', year: null });
 });
+
+test('extractYear and sortByRecency prioritize newer movies and TV titles', () => {
+    assert.equal(FilmQuotes.extractYear('Dune: Part Two (2024 film)', []), 2024);
+    assert.equal(FilmQuotes.extractYear('Some Show', ['Category:2022 television series']), 2022);
+    assert.equal(FilmQuotes.extractYear('Recent Series', ['Category:2020s American television series']), 2020);
+    assert.equal(FilmQuotes.extractYear('Old Novel', ['Category:1950 novels']), null);
+    assert.equal(FilmQuotes.yearBucket(2025), '2020s');
+    assert.equal(FilmQuotes.yearBucket(2016), '2010s');
+    assert.equal(FilmQuotes.yearBucket(2004), '2000s');
+    assert.equal(FilmQuotes.yearBucket(1994), 'classic');
+    assert.equal(FilmQuotes.yearBucket(null), 'unknown');
+
+    const sorted = FilmQuotes.sortByRecency([
+        { title: 'Old Film', year: 1958 },
+        { title: 'Unknown', year: null },
+        { title: 'New Film', year: 2025 },
+        { title: 'Mid Film', year: 2018 }
+    ]);
+    assert.deepEqual(sorted.map(item => item.title), ['New Film', 'Mid Film', 'Old Film', 'Unknown']);
+});

@@ -152,3 +152,37 @@ test('identical requests are served from the cache', async () => {
         } finally { global.fetch = original; }
     });
 });
+
+test('videos: sort recent sets publishedAfter filter and keeps relevance ordering', async () => {
+    await withEnv({ YOUTUBE_API_KEY: 'k' }, async () => {
+        const original = global.fetch;
+        let seen = '';
+        global.fetch = async url => {
+            seen = String(url);
+            return json({ items: [] });
+        };
+        try {
+            const res = await call({ type: 'videos', query: '"eloquent" movie scene', sort: 'recent' });
+            assert.equal(res.statusCode, 200);
+            assert.match(seen, /publishedAfter=/);
+            assert.match(seen, /order=relevance/);
+        } finally { global.fetch = original; }
+    });
+});
+
+test('stills: prefers exact newer match when no year is supplied', async () => {
+    await withEnv({ TMDB_API_KEY: 'plainkey' }, async () => {
+        const original = global.fetch;
+        global.fetch = async url => String(url).includes('/search/multi')
+            ? json({ results: [
+                { media_type: 'movie', id: 1, title: 'Dune', release_date: '1984-12-14', poster_path: '/old.jpg', popularity: 30 },
+                { media_type: 'movie', id: 2, title: 'Dune', release_date: '2021-10-22', poster_path: '/new.jpg', popularity: 95 }
+            ] })
+            : json({ backdrops: [{ file_path: '/s.jpg' }] });
+        try {
+            const res = await call({ type: 'stills', query: 'Dune' });
+            assert.equal(res.body.items[0].year, 2021);
+            assert.equal(res.body.items[0].pageUrl, 'https://www.themoviedb.org/movie/2');
+        } finally { global.fetch = original; }
+    });
+});

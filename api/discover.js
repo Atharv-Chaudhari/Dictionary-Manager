@@ -114,11 +114,17 @@ const providers = {
         return { items, next: count > 0 && offset + count < total ? String(offset + count) : null };
     },
 
-    async videos({ query, cursor, key }) {
+    async videos({ query, cursor, sort, key }) {
         const params = new URLSearchParams({
             part: 'snippet', type: 'video', videoEmbeddable: 'true', safeSearch: 'moderate',
             maxResults: '12', q: query, key
         });
+        if (sort === 'recent') {
+            const cutoff = new Date();
+            cutoff.setUTCFullYear(cutoff.getUTCFullYear() - 5);
+            params.set('publishedAfter', cutoff.toISOString());
+            params.set('order', 'relevance');
+        }
         if (typeof cursor === 'string' && /^[\w-]{1,100}$/.test(cursor)) params.set('pageToken', cursor);
         const data = await fetchJson(`https://www.googleapis.com/youtube/v3/search?${params}`);
         const items = (Array.isArray(data.items) ? data.items : [])
@@ -127,6 +133,7 @@ const providers = {
                 id: item.id.videoId,
                 title: plain(item.snippet?.title, 200),
                 channel: plain(item.snippet?.channelTitle, 120),
+                publishedAt: typeof item.snippet?.publishedAt === 'string' ? item.snippet.publishedAt.slice(0, 10) : '',
                 thumb: safeUrl(item.snippet?.thumbnails?.medium?.url || item.snippet?.thumbnails?.default?.url, ['ytimg.com']),
                 watchUrl: `https://www.youtube.com/watch?v=${item.id.videoId}`
             }));
@@ -144,7 +151,18 @@ const providers = {
         const candidates = (Array.isArray(search.results) ? search.results : [])
             .filter(result => (result.media_type === 'movie' || result.media_type === 'tv') && (result.poster_path || result.backdrop_path));
         const yearOf = result => Number(String(result.release_date || result.first_air_date || '').slice(0, 4));
-        const match = (year && candidates.find(result => yearOf(result) === year)) || candidates[0];
+        const normalizedQuery = query.trim().toLocaleLowerCase();
+        let match = year ? candidates.find(result => yearOf(result) === year) : null;
+        if (!match && candidates.length) {
+            match = [...candidates].sort((a, b) => {
+                const aExact = String(a.title || a.name || '').trim().toLocaleLowerCase() === normalizedQuery ? 1 : 0;
+                const bExact = String(b.title || b.name || '').trim().toLocaleLowerCase() === normalizedQuery ? 1 : 0;
+                if (bExact !== aExact) return bExact - aExact;
+                const yearDiff = (yearOf(b) || 0) - (yearOf(a) || 0);
+                if (yearDiff !== 0) return yearDiff;
+                return (Number(b.popularity) || 0) - (Number(a.popularity) || 0);
+            })[0];
+        }
         if (!match) return { items: [], next: null };
 
         let backdrops = [];
@@ -192,7 +210,7 @@ const providers = {
     },
 
     async images({ query, key }) {
-        const params = new URLSearchParams({ q: query, count: '40', safesearch: 'strict' });
+        const params = new URLSearchParams({ q: query, count: '20', safesearch: 'strict' });
         const data = await fetchJson(`https://api.search.brave.com/res/v1/images/search?${params}`, {
             headers: { Accept: 'application/json', 'X-Subscription-Token': key }
         });
@@ -239,6 +257,7 @@ module.exports = async function handler(req, res) {
     const type = request.type;
     const query = typeof request.query === 'string' ? request.query.trim() : '';
     const year = Number.isInteger(request.year) && request.year > 1800 && request.year < 2200 ? request.year : null;
+    const sort = request.sort === 'recent' ? 'recent' : '';
     const cursor = request.cursor === undefined || request.cursor === null ? null : String(request.cursor).slice(0, 100);
     if (!Object.hasOwn(providers, type) || !query || query.length > 150) {
         return jsonResponse(res, { error: 'Invalid type or query.' }, 400);
@@ -252,14 +271,14 @@ module.exports = async function handler(req, res) {
         }, 200);
     }
 
-    const cacheKey = `${type}\u0000${query.toLocaleLowerCase()}\u0000${year || ''}\u0000${cursor || ''}`;
+    const cacheKey = `${type}\u0000${query.toLocaleLowerCase()}\u0000${year || ''}\u0000${sort}\u0000${cursor || ''}`;
     const hit = cache.get(cacheKey);
     if (hit && hit.expires > Date.now()) {
         return jsonResponse(res, { enabled: true, ...hit.value }, 200);
     }
 
     try {
-        const result = await providers[type]({ query, year, cursor, key });
+        const result = await providers[type]({ query, year, sort, cursor, key });
         remember(cacheKey, result);
         return jsonResponse(res, { enabled: true, ...result }, 200);
     } catch (error) {

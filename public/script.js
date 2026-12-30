@@ -4,6 +4,7 @@ class DictionaryManager {
         this.words = [];
         this.currentSort = 'alphabetical';
         this.currentPartOfSpeech = 'all';
+        this.currentStatus = 'all';
         this.pageSize = 24;
         this.visibleWordCount = this.pageSize;
         this.autoSync = true;
@@ -72,6 +73,20 @@ class DictionaryManager {
             this.visibleWordCount = this.pageSize;
             this.renderWordList();
         });
+        document.getElementById('statusFilter').addEventListener('change', (event) => {
+            this.currentStatus = event.target.value;
+            this.visibleWordCount = this.pageSize;
+            this.renderWordList();
+        });
+        document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+            document.getElementById('searchInput').value = '';
+            this.currentPartOfSpeech = 'all';
+            this.currentStatus = 'all';
+            document.getElementById('partOfSpeechFilter').value = 'all';
+            document.getElementById('statusFilter').value = 'all';
+            this.visibleWordCount = this.pageSize;
+            this.renderWordList();
+        });
         document.getElementById('sortWords').addEventListener('change', (event) => {
             this.currentSort = event.target.value;
             this.visibleWordCount = this.pageSize;
@@ -89,10 +104,18 @@ class DictionaryManager {
             });
         });
         
-        // Close modal on backdrop click
+        // Close modal on backdrop click or Escape key
         document.getElementById('wordModal').addEventListener('click', (e) => {
             if (e.target.id === 'wordModal') {
                 e.target.classList.remove('active');
+            }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const modal = document.getElementById('wordModal');
+                if (modal && modal.classList.contains('active')) {
+                    modal.classList.remove('active');
+                }
             }
         });
     }
@@ -527,24 +550,29 @@ class DictionaryManager {
             console.error('Analysis failed:', error);
             resultDiv.replaceChildren();
             const message = document.createElement('p');
+            message.className = 'ai-note is-error';
             message.textContent = error.message;
             resultDiv.appendChild(message);
 
+            const actions = document.createElement('div');
+            actions.className = 'ai-fallback-actions';
+
             const addButton = document.createElement('button');
             addButton.className = 'btn btn-primary';
-            addButton.style.marginTop = '15px';
-            addButton.innerHTML = '<i class="fas fa-plus"></i> Add Manually';
+            addButton.type = 'button';
+            addButton.innerHTML = '<i class="fas fa-plus" aria-hidden="true"></i> Add Manually';
             addButton.addEventListener('click', () => this.showAddWordModal(word));
-            resultDiv.appendChild(addButton);
+            actions.appendChild(addButton);
 
             const searchLink = document.createElement('a');
             searchLink.className = 'btn btn-outline';
-            searchLink.style.marginTop = '15px';
             searchLink.href = `https://www.google.com/search?q=${encodeURIComponent(`define ${word}`)}`;
             searchLink.target = '_blank';
             searchLink.rel = 'noopener noreferrer';
             searchLink.textContent = 'Search Google';
-            resultDiv.appendChild(searchLink);
+            actions.appendChild(searchLink);
+
+            resultDiv.appendChild(actions);
         }
     }
     
@@ -994,18 +1022,20 @@ class DictionaryManager {
         return `
             <section class="learning-aids" aria-label="Original AI learning aids">
                 <h3><i class="fas fa-lightbulb" aria-hidden="true"></i> Make it memorable</h3>
-                ${learningAids.memoryHook ? `
-                    <div class="learning-aid">
-                        <span class="related-resource-type">Original memory scene</span>
-                        <p>${escape(learningAids.memoryHook)}</p>
-                    </div>
-                ` : ''}
-                ${learningAids.adLine ? `
-                    <div class="learning-aid">
-                        <span class="related-resource-type">Original ad line</span>
-                        <p>${escape(learningAids.adLine)}</p>
-                    </div>
-                ` : ''}
+                <div class="learning-aid-grid">
+                    ${learningAids.memoryHook ? `
+                        <div class="learning-aid">
+                            <span class="related-resource-type">Original memory scene</span>
+                            <p>${escape(learningAids.memoryHook)}</p>
+                        </div>
+                    ` : ''}
+                    ${learningAids.adLine ? `
+                        <div class="learning-aid">
+                            <span class="related-resource-type">Original ad line</span>
+                            <p>${escape(learningAids.adLine)}</p>
+                        </div>
+                    ` : ''}
+                </div>
                 <small>AI-created examples, not dialogue or copy from a real film or advertisement.</small>
             </section>
         `;
@@ -1132,37 +1162,40 @@ class DictionaryManager {
                 <div>
                     <div class="ai-word-title">${escape(wordData.word)}</div>
                     <div class="ai-word-meta">
-                        <span class="ai-tag">${escape(wordData.partOfSpeech)}</span>
-                        ${senses.length ? `<span class="ai-tag">${senses.length} meanings</span>` : ''}
+                        <span class="ai-tag pos">${escape(wordData.partOfSpeech)}</span>
+                        ${senses.length ? `<span class="ai-tag">${senses.length} ${senses.length === 1 ? 'meaning' : 'meanings'}</span>` : ''}
+                        ${wordData.pronunciation ? `<span class="ai-pronunciation">${escape(wordData.pronunciation)}</span>` : ''}
                     </div>
                 </div>
-                <button class="btn btn-sm" onclick="document.getElementById('aiResult').classList.remove('active')">
-                    <i class="fas fa-times"></i>
-                </button>
+                <button class="modal-close" type="button" id="closeAIResult" aria-label="Close lookup result">&times;</button>
             </div>
             
-            ${wordData.pronunciation ? `<p><strong>Pronunciation:</strong> ${escape(wordData.pronunciation)}</p>` : ''}
-            
             ${baseForm && baseForm.toLocaleLowerCase() !== wordData.word.toLocaleLowerCase() ? `
-            <div class="ai-definition">
+            <div class="ai-definition" style="margin-bottom: 12px;">
                 <strong>${ai ? 'Base form' : 'Possible base form'}: ${escape(baseForm)}</strong>
                 ${baseDefinition ? `<p>${escape(baseDefinition)}</p>` : ''}
             </div>` : ''}
 
-            ${senses.length ? '<h4>Dictionary definitions</h4>' : '<p>No dictionary entry was found; this explanation is AI-generated.</p>'}
-            ${senses.map((sense, index) => `
-                <div class="ai-definition">
-                    <strong>${escape(sense.partOfSpeech || 'Meaning')} · ${index + 1}</strong>
-                    <p>${escape(sense.definition)}</p>
-                    ${sense.examples?.length ? `<ul>${sense.examples.map(example => `<li>${escape(example)}</li>`).join('')}</ul>` : ''}
-                    <small>Source: ${escape((sense.sources || []).join(', ') || 'Dictionary')}</small>
-                    ${sense.sourceUrl ? `<a href="${escape(sense.sourceUrl)}" target="_blank" rel="noopener noreferrer">Open source</a>` : ''}
+            <h4 class="ai-section-label">${senses.length ? 'Dictionary definitions' : 'AI explanation'}</h4>
+            ${senses.length ? `
+                <div class="ai-senses-grid">
+                    ${senses.map((sense, index) => `
+                        <div class="ai-definition">
+                            <strong>${escape(sense.partOfSpeech || 'Meaning')} · ${index + 1}</strong>
+                            <p>${escape(sense.definition)}</p>
+                            ${sense.examples?.length ? `<ul>${sense.examples.slice(0, 3).map(example => `<li>${escape(example)}</li>`).join('')}</ul>` : ''}
+                            <small>
+                                ${escape((sense.sources || []).join(', ') || 'Dictionary')}
+                                ${sense.sourceUrl ? ` · <a href="${escape(sense.sourceUrl)}" target="_blank" rel="noopener noreferrer">Source</a>` : ''}
+                            </small>
+                        </div>
+                    `).join('')}
                 </div>
-            `).join('')}
+            ` : '<p class="ai-note">No dictionary entry was found; this explanation is AI-generated.</p>'}
 
             ${ai ? `
-            <div class="ai-examples">
-                <h4><i class="fas fa-robot"></i> Gemini explanation</h4>
+            <div class="ai-gemini-box">
+                <h4><i class="fas fa-robot" aria-hidden="true"></i> Gemini explanation</h4>
                 <p>${escape(ai.explanation)}</p>
                 ${ai.examples?.length ? `<ul>${ai.examples.map(example => `<li>${escape(example)}</li>`).join('')}</ul>` : ''}
                 <small>AI-generated; verify details against the dictionary sources.</small>
@@ -1170,24 +1203,27 @@ class DictionaryManager {
 
             ${this.renderLearningAids(ai || wordData.learningAids)}
 
-            ${wordData.aiMessage ? `<p>${escape(wordData.aiMessage)}</p>` : ''}
-            ${wordData.aiError ? `<p role="alert">AI enrichment unavailable: ${escape(wordData.aiError)}</p>` : ''}
+            ${wordData.aiMessage ? `<p class="ai-note">${escape(wordData.aiMessage)}</p>` : ''}
+            ${wordData.aiError ? `<p class="ai-note is-error" role="alert">AI enrichment unavailable: ${escape(wordData.aiError)}</p>` : ''}
 
             ${this.renderRelatedResources(wordData.relatedResources, wordData.relatedResourceErrors)}
             ${this.renderFilmQuotes(wordData.word)}
             ${this.renderWordExtras(wordData.word)}
             
-            <div style="display: flex; gap: 12px; margin-top: 24px;">
-                <button class="btn btn-success" id="saveAIWord">
-                    <i class="fas fa-save"></i> Save to Dictionary
+            <div class="ai-result-footer">
+                <button class="btn btn-success" id="saveAIWord" type="button">
+                    <i class="fas fa-save" aria-hidden="true"></i> Save to Dictionary
                 </button>
-                <button class="btn btn-outline" id="editAIWord">
-                    <i class="fas fa-edit"></i> Edit First
+                <button class="btn btn-outline" id="editAIWord" type="button">
+                    <i class="fas fa-edit" aria-hidden="true"></i> Edit First
                 </button>
             </div>
         `;
         
         resultDiv.innerHTML = html;
+        document.getElementById('closeAIResult').addEventListener('click', () => {
+            resultDiv.classList.remove('active');
+        });
         document.getElementById('editAIWord').addEventListener('click', () => {
             this.showAddWordModal(wordData.word, wordData);
         });
@@ -1250,41 +1286,29 @@ class DictionaryManager {
         document.getElementById('wordModalHeadingText').textContent = isEditing ? 'Edit word' : 'Add a word';
         
         modalBody.innerHTML = `
-            <form id="wordForm" style="display: grid; gap: 24px;">
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
-                    <div>
-                        <div style="margin-bottom: 20px;">
-                            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-2);">
-                                <i class="fas fa-font"></i> Word *
-                            </label>
-                            <input type="text" id="formWord" value="${escape(word)}" maxlength="200" required
-                                   style="width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-2); color: var(--text-1);">
+            <form id="wordForm" class="word-form">
+                <div class="form-grid">
+                    <div class="form-col">
+                        <div class="form-field">
+                            <label for="formWord"><i class="fas fa-font" aria-hidden="true"></i> Word *</label>
+                            <input type="text" class="form-control" id="formWord" value="${escape(word)}" maxlength="200" required>
                         </div>
                         
-                        <div style="margin-bottom: 20px;">
-                            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-2);">
-                                <i class="fas fa-book"></i> Definition *
-                            </label>
-                            <textarea id="formDefinition" rows="4" maxlength="10000" required
-                                      style="width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-2); color: var(--text-1);">${escape(editableSense?.definition || data?.definition || '')}</textarea>
+                        <div class="form-field">
+                            <label for="formDefinition"><i class="fas fa-book" aria-hidden="true"></i> Definition *</label>
+                            <textarea class="form-control" id="formDefinition" rows="4" maxlength="10000" required>${escape(editableSense?.definition || data?.definition || '')}</textarea>
                         </div>
                         
-                        <div style="margin-bottom: 20px;">
-                            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-2);">
-                                <i class="fas fa-comment"></i> Examples (one per line)
-                            </label>
-                            <textarea id="formExamples" rows="3"
-                                      style="width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-2); color: var(--text-1);">${escape((editableSense?.examples || data?.examples || []).join('\n'))}</textarea>
+                        <div class="form-field">
+                            <label for="formExamples"><i class="fas fa-comment" aria-hidden="true"></i> Examples (one per line)</label>
+                            <textarea class="form-control" id="formExamples" rows="3">${escape((editableSense?.examples || data?.examples || []).join('\n'))}</textarea>
                         </div>
                     </div>
                     
-                    <div>
-                        <div style="margin-bottom: 20px;">
-                            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-2);">
-                                <i class="fas fa-layer-group"></i> Part of Speech
-                            </label>
-                            <select id="formPartOfSpeech" 
-                                    style="width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-2); color: var(--text-1);">
+                    <div class="form-col">
+                        <div class="form-field">
+                            <label for="formPartOfSpeech"><i class="fas fa-tag" aria-hidden="true"></i> Part of Speech</label>
+                            <select class="form-control" id="formPartOfSpeech">
                                 ${customPartOfSpeech}
                                 <option value="noun" ${(editableSense?.partOfSpeech?.toLocaleLowerCase() === 'noun' || !editableSense) ? 'selected' : ''}>Noun</option>
                                 <option value="verb" ${editableSense?.partOfSpeech?.toLocaleLowerCase() === 'verb' ? 'selected' : ''}>Verb</option>
@@ -1293,43 +1317,35 @@ class DictionaryManager {
                             </select>
                         </div>
                         
-                        <div style="margin-bottom: 20px;">
-                            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-2);">
-                                <i class="fas fa-sync-alt"></i> Synonyms (comma separated)
-                            </label>
-                            <input type="text" id="formSynonyms" value="${escape((editableSense?.synonyms || data?.synonyms || []).join(', '))}"
-                                   style="width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-2); color: var(--text-1);">
+                        <div class="form-field">
+                            <label for="formSynonyms"><i class="fas fa-sync-alt" aria-hidden="true"></i> Synonyms (comma separated)</label>
+                            <input type="text" class="form-control" id="formSynonyms" value="${escape((editableSense?.synonyms || data?.synonyms || []).join(', '))}">
                         </div>
                         
-                        <div style="margin-bottom: 20px;">
-                            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-2);">
-                                <i class="fas fa-random"></i> Antonyms (comma separated)
-                            </label>
-                            <input type="text" id="formAntonyms" value="${escape((editableSense?.antonyms || data?.antonyms || []).join(', '))}"
-                                   style="width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-2); color: var(--text-1);">
+                        <div class="form-field">
+                            <label for="formAntonyms"><i class="fas fa-random" aria-hidden="true"></i> Antonyms (comma separated)</label>
+                            <input type="text" class="form-control" id="formAntonyms" value="${escape((editableSense?.antonyms || data?.antonyms || []).join(', '))}">
                         </div>
                         
-                        <div style="margin-bottom: 20px;">
-                            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-2);">
-                                <i class="fas fa-volume-up"></i> Pronunciation
-                            </label>
-                            <input type="text" id="formPronunciation" value="${escape(data?.pronunciation || '')}" maxlength="200"
-                                   style="width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-2); color: var(--text-1);">
+                        <div class="form-field">
+                            <label for="formPronunciation"><i class="fas fa-volume-up" aria-hidden="true"></i> Pronunciation</label>
+                            <input type="text" class="form-control" id="formPronunciation" value="${escape(data?.pronunciation || '')}" maxlength="200" placeholder="/ˈsɛr.ən.dɪp.ɪ.ti/">
                         </div>
                     </div>
                 </div>
                 
-                <div style="display: flex; gap: 12px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border);">
-                    <button type="button" class="btn" style="flex: 1;" onclick="document.getElementById('wordModal').classList.remove('active')">
-                        Cancel
-                    </button>
-                    <button type="submit" class="btn btn-primary" style="flex: 1;">
-                        <i class="fas fa-save"></i> ${isEditing ? 'Update Word' : 'Save Word'}
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" id="cancelWordForm">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save" aria-hidden="true"></i> ${isEditing ? 'Update Word' : 'Save Word'}
                     </button>
                 </div>
             </form>
         `;
         
+        document.getElementById('cancelWordForm').addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
         const form = document.getElementById('wordForm');
         form.onsubmit = (e) => {
             e.preventDefault();
@@ -1673,13 +1689,29 @@ class DictionaryManager {
         }
     }
     
+    async toggleMastered(wordId) {
+        const word = this.words.find(w => String(w.id) === String(wordId));
+        if (!word) return false;
+        const nextState = word.mastered !== true;
+        return this.saveRemoteOperation(
+            {
+                operation: 'mastered',
+                wordId: word.id,
+                wordText: word.word,
+                mastered: nextState,
+                updatedAt: new Date().toISOString()
+            },
+            `"${word.word}" marked as ${nextState ? 'mastered' : 'learning'}`
+        );
+    }
+
     async deleteWord(wordId) {
-        const word = this.words.find(w => w.id === wordId);
+        const word = this.words.find(w => String(w.id) === String(wordId));
         if (!word) return;
         
         if (confirm(`Delete "${word.word}" from your dictionary?`)) {
             const saved = await this.saveRemoteOperation(
-                { operation: 'delete', wordId, wordText: word.word },
+                { operation: 'delete', wordId: word.id, wordText: word.word },
                 `Delete of "${word.word}" sent to GitHub Actions`
             );
             if (saved) document.getElementById('wordModal').classList.remove('active');
@@ -1687,128 +1719,156 @@ class DictionaryManager {
     }
     
     viewWord(wordId) {
-        const word = this.words.find(w => w.id === wordId);
+        const word = this.words.find(w => String(w.id) === String(wordId));
         if (!word) return;
         const escape = (value) => this.escapeHtml(value);
         const senses = this.getWordSenses(word);
+        const isMastered = word.mastered === true;
         this.currentWordId = word.id;
         document.getElementById('wordModalHeadingText').textContent = 'Word Details';
         const modal = document.getElementById('wordModal');
         const modalBody = document.getElementById('wordModalBody');
         
         modalBody.innerHTML = `
-            <div class="word-detail">
-                <div class="word-main">
-                    <h1 class="word-title-large">${escape(word.word)}</h1>
-                    
-                    <div class="word-meta-grid">
-                        <div class="meta-item">
-                            <div class="meta-icon">
-                                <i class="fas fa-layer-group"></i>
-                            </div>
-                            <div class="meta-content">
-                                <h4>Part of Speech</h4>
-                                <p>${escape(word.partOfSpeech)}</p>
-                            </div>
-                        </div>
-                        
-                        <div class="meta-item">
-                            <div class="meta-icon">
-                                <i class="fas fa-layer-group"></i>
-                            </div>
-                            <div class="meta-content">
-                                <h4>Meanings</h4>
-                                <p>${senses.length}</p>
-                            </div>
-                        </div>
-                        
-                        <div class="meta-item">
-                            <div class="meta-icon">
-                                <i class="fas fa-calendar"></i>
-                            </div>
-                            <div class="meta-content">
-                                <h4>Added</h4>
-                                <p>${escape(new Date(word.createdAt).toLocaleDateString())}</p>
-                            </div>
-                        </div>
+            <div class="word-detail-layout">
+                <div class="word-detail-top">
+                    <div class="word-detail-heading">
+                        <h1 class="word-title-large">${escape(word.word)}</h1>
+                        ${word.pronunciation ? `<span class="word-detail-pron">${escape(word.pronunciation)}</span>` : ''}
                     </div>
-                    
-                    <div class="definition-box">
-                        <h3>Meanings, examples &amp; word relations</h3>
-                        ${senses.map((sense, index) => `
-                            <div class="definition-content" style="margin-bottom: 16px;">
-                                <strong>${escape(sense.partOfSpeech || 'Meaning')} · ${index + 1}</strong>
-                                <p>${escape(sense.definition)}</p>
-                                <small>${escape((sense.sources || []).join(', ') || 'Dictionary')}</small>
-                                ${sense.sourceUrl ? `<a href="${escape(sense.sourceUrl)}" target="_blank" rel="noopener noreferrer">Open source</a>` : ''}
-                                ${sense.examples && sense.examples.length ? `
-                                    <div class="sense-detail-group">
-                                        <h4>Examples</h4>
-                                        <ul>${sense.examples.map(example => `<li>${escape(example)}</li>`).join('')}</ul>
-                                    </div>
-                                ` : ''}
-                                ${sense.synonyms && sense.synonyms.length || sense.antonyms && sense.antonyms.length ? `
-                                    <div class="sense-relations">
-                                        ${sense.synonyms && sense.synonyms.length ? `
-                                            <div><h4>Synonyms</h4><div class="tags-container">
-                                                ${sense.synonyms.map(value => `<span class="ai-tag synonym">${escape(value)}</span>`).join('')}
-                                            </div></div>
-                                        ` : ''}
-                                        ${sense.antonyms && sense.antonyms.length ? `
-                                            <div><h4>Antonyms</h4><div class="tags-container">
-                                                ${sense.antonyms.map(value => `<span class="ai-tag antonym">${escape(value)}</span>`).join('')}
-                                            </div></div>
-                                        ` : ''}
-                                    </div>
-                                ` : ''}
-                            </div>
-                        `).join('')}
-                        ${word.baseForm && word.baseForm.toLocaleLowerCase() !== word.word.toLocaleLowerCase() ? `
-                            <div class="ai-definition">
-                                <strong>Possible base form: ${escape(word.baseForm)}</strong>
-                                ${word.baseDefinition ? `<p>${escape(word.baseDefinition)}</p>` : ''}
-                            </div>
-                        ` : ''}
+                    <div class="word-meta-pills">
+                        <span class="meta-pill"><i class="fas fa-tag" aria-hidden="true"></i> ${escape(word.partOfSpeech || 'word')}</span>
+                        <span class="meta-pill"><i class="fas fa-layer-group" aria-hidden="true"></i> ${senses.length} ${senses.length === 1 ? 'meaning' : 'meanings'}</span>
+                        <span class="meta-pill"><i class="fas fa-calendar" aria-hidden="true"></i> Added ${escape(new Date(word.createdAt).toLocaleDateString())}</span>
+                        <span class="meta-pill ${isMastered ? 'is-mastered' : ''}"><i class="fas ${isMastered ? 'fa-check-circle' : 'fa-seedling'}" aria-hidden="true"></i> ${isMastered ? 'Mastered' : 'Learning'}</span>
+                    </div>
+                    <div class="word-action-bar">
+                        <button class="btn btn-outline btn-sm" id="speakViewedWord" type="button">
+                            <i class="fas fa-volume-up" aria-hidden="true"></i> Pronounce
+                        </button>
+                        <button class="btn btn-outline btn-sm" id="speakViewedDetails" type="button">
+                            <i class="fas fa-headphones" aria-hidden="true"></i> Read aloud
+                        </button>
+                        <button class="btn btn-outline btn-sm ${isMastered ? 'is-active' : ''}" id="toggleMasteredViewedWord" type="button" aria-pressed="${isMastered}">
+                            <i class="fas ${isMastered ? 'fa-check-circle' : 'fa-circle-check'}" aria-hidden="true"></i> ${isMastered ? 'Mastered' : 'Mark mastered'}
+                        </button>
+                        <button class="btn btn-outline btn-sm" id="editViewedWord" type="button">
+                            <i class="fas fa-edit" aria-hidden="true"></i> Edit
+                        </button>
+                        <button class="btn btn-outline btn-sm" id="refreshViewedReferences" type="button">
+                            <i class="fas fa-sync-alt" aria-hidden="true"></i> Refresh refs
+                        </button>
+                        <button class="btn btn-danger-outline btn-sm" id="deleteViewedWord" type="button">
+                            <i class="fas fa-trash" aria-hidden="true"></i> Delete
+                        </button>
                     </div>
                 </div>
-                
-                <div class="word-sidebar">
-                    <div class="word-utility-actions">
-                        <button class="btn btn-outline" id="speakViewedWord" type="button">
-                            <i class="fas fa-volume-up" aria-hidden="true"></i> Pronounce word
-                        </button>
-                        <button class="btn btn-outline" id="speakViewedDetails" type="button">
-                            <i class="fas fa-headphones" aria-hidden="true"></i> Read details aloud
-                        </button>
-                        <button class="btn btn-outline" id="editViewedWord" type="button">
-                            <i class="fas fa-edit" aria-hidden="true"></i> Edit word
-                        </button>
-                        <button class="btn btn-outline" id="refreshViewedReferences" type="button">
-                            <i class="fas fa-sync-alt" aria-hidden="true"></i> Refresh references
-                        </button>
-                    </div>
-                    ${word.pronunciation ? `
-                    <div>
-                        <h3 style="font-size: 16px; margin-bottom: 12px; color: var(--text-2);">
-                            <i class="fas fa-volume-up"></i> Pronunciation
-                        </h3>
-                        <p style="font-size: 18px; font-family: monospace;">${escape(word.pronunciation)}</p>
-                    </div>
-                    ` : ''}
-                    
-                    ${this.renderRelatedResources(word.relatedResources || [])}
-                    ${this.renderFilmQuotes(word.word)}
-                    ${this.renderWordExtras(word.word)}
-                    ${this.renderLearningAids(word.learningAids)}
-                    <button class="btn btn-danger" id="deleteViewedWord">
-                        <i class="fas fa-trash"></i> Delete word
+
+                <div class="detail-tabs" role="tablist" aria-label="Word detail sections">
+                    <button class="detail-tab active" role="tab" type="button" aria-selected="true" data-tab="overview">
+                        <i class="fas fa-book-open" aria-hidden="true"></i> Overview
+                    </button>
+                    <button class="detail-tab" role="tab" type="button" aria-selected="false" data-tab="quotes">
+                        <i class="fas fa-clapperboard" aria-hidden="true"></i> Film &amp; TV quotes
+                    </button>
+                    <button class="detail-tab" role="tab" type="button" aria-selected="false" data-tab="deeper">
+                        <i class="fas fa-layer-group" aria-hidden="true"></i> Go deeper
                     </button>
                 </div>
+
+                <div class="detail-panel" role="tabpanel" data-panel="overview">
+                    <div class="definition-box">
+                        <h3><i class="fas fa-list-ul" aria-hidden="true"></i> Meanings, examples &amp; relations</h3>
+                        <div class="definition-list">
+                            ${senses.map((sense, index) => `
+                                <div class="definition-content">
+                                    <div class="sense-head">
+                                        <strong>${escape(sense.partOfSpeech || 'Meaning')} · ${index + 1}</strong>
+                                        <span class="sense-source">
+                                            ${escape((sense.sources || []).join(', ') || 'Dictionary')}
+                                            ${sense.sourceUrl ? `<a href="${escape(sense.sourceUrl)}" target="_blank" rel="noopener noreferrer">Source</a>` : ''}
+                                        </span>
+                                    </div>
+                                    <p>${escape(sense.definition)}</p>
+                                    ${sense.examples && sense.examples.length ? `
+                                        <div class="sense-detail-group">
+                                            <h4>Examples</h4>
+                                            <ul>${sense.examples.map(example => `<li>${escape(example)}</li>`).join('')}</ul>
+                                        </div>
+                                    ` : ''}
+                                    ${(sense.synonyms && sense.synonyms.length) || (sense.antonyms && sense.antonyms.length) ? `
+                                        <div class="sense-relations">
+                                            ${sense.synonyms && sense.synonyms.length ? `
+                                                <div><h4>Synonyms</h4><div class="tags-container">
+                                                    ${sense.synonyms.map(value => `<span class="ai-tag synonym">${escape(value)}</span>`).join('')}
+                                                </div></div>
+                                            ` : ''}
+                                            ${sense.antonyms && sense.antonyms.length ? `
+                                                <div><h4>Antonyms</h4><div class="tags-container">
+                                                    ${sense.antonyms.map(value => `<span class="ai-tag antonym">${escape(value)}</span>`).join('')}
+                                                </div></div>
+                                            ` : ''}
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            `).join('')}
+                            ${word.baseForm && word.baseForm.toLocaleLowerCase() !== word.word.toLocaleLowerCase() ? `
+                                <div class="ai-definition">
+                                    <strong>Possible base form: ${escape(word.baseForm)}</strong>
+                                    ${word.baseDefinition ? `<p>${escape(word.baseDefinition)}</p>` : ''}
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                    ${this.renderLearningAids(word.learningAids)}
+                    ${this.renderRelatedResources(word.relatedResources || [])}
+                </div>
+
+                <div class="detail-panel" role="tabpanel" data-panel="quotes" hidden></div>
+                <div class="detail-panel" role="tabpanel" data-panel="deeper" hidden></div>
             </div>
         `;
+
+        const tabs = modalBody.querySelectorAll('.detail-tab');
+        const panels = modalBody.querySelectorAll('.detail-panel');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const target = tab.dataset.tab;
+                tabs.forEach(btn => {
+                    const active = btn.dataset.tab === target;
+                    btn.classList.toggle('active', active);
+                    btn.setAttribute('aria-selected', String(active));
+                });
+                panels.forEach(panel => {
+                    const isTarget = panel.dataset.panel === target;
+                    panel.hidden = !isTarget;
+                    if (isTarget && !panel.dataset.loaded) {
+                        if (target === 'quotes') {
+                            panel.innerHTML = this.renderFilmQuotes(word.word);
+                            panel.dataset.loaded = '1';
+                        } else if (target === 'deeper') {
+                            panel.innerHTML = this.renderWordExtras(word.word);
+                            panel.dataset.loaded = '1';
+                        }
+                    }
+                });
+            });
+        });
         
         document.getElementById('speakViewedWord').addEventListener('click', () => this.speakWord(word.id));
         document.getElementById('speakViewedDetails').addEventListener('click', () => this.speakDetails(word.id));
+        document.getElementById('toggleMasteredViewedWord').addEventListener('click', async event => {
+            const button = event.currentTarget;
+            button.disabled = true;
+            try {
+                const saved = await this.toggleMastered(word.id);
+                if (saved && modal.classList.contains('active') && String(this.currentWordId) === String(word.id)) {
+                    this.viewWord(word.id);
+                }
+            } finally {
+                if (button.isConnected) button.disabled = false;
+            }
+        });
         document.getElementById('editViewedWord').addEventListener('click', () => this.showAddWordModal(word.word, word));
         document.getElementById('refreshViewedReferences').addEventListener('click', async event => {
             const button = event.currentTarget;
@@ -1872,7 +1932,10 @@ class DictionaryManager {
             const matchesSearch = !searchLower || searchableText.includes(searchLower);
             const matchesPartOfSpeech = this.currentPartOfSpeech === 'all' ||
                 senses.some(sense => (sense.partOfSpeech || word.partOfSpeech).toLocaleLowerCase() === this.currentPartOfSpeech);
-            return matchesSearch && matchesPartOfSpeech;
+            const matchesStatus = this.currentStatus === 'all'
+                || (this.currentStatus === 'mastered' && word.mastered === true)
+                || (this.currentStatus === 'learning' && word.mastered !== true);
+            return matchesSearch && matchesPartOfSpeech && matchesStatus;
         });
 
         if (this.currentSort === 'newest') {
@@ -1901,9 +1964,10 @@ class DictionaryManager {
             document.getElementById('emptyStateMessage').textContent =
                 noWords
                     ? 'Look up a word or add one manually to start building your shared vocabulary.'
-                    : 'Try a different search or clear the selected word-type filter.';
+                    : 'Try a different search or clear the selected filters.';
             document.getElementById('startAI').hidden = !noWords;
             document.getElementById('addFirstWord').hidden = !noWords;
+            document.getElementById('clearFiltersBtn').hidden = noWords;
             return;
         }
         
@@ -1914,31 +1978,32 @@ class DictionaryManager {
             const relations = senses.flatMap((sense, index) => [
                 ...(sense.synonyms || []).slice(0, 2).map(value => ({ value, type: 'synonym', index })),
                 ...(sense.antonyms || []).slice(0, 1).map(value => ({ value, type: 'antonym', index }))
-            ]).slice(0, 5);
+            ]).slice(0, 4);
             const example = senses.flatMap(sense => sense.examples || []).find(Boolean);
+            const isMastered = word.mastered === true;
             return `
-            <div class="word-card" data-word-id="${this.escapeHtml(word.id)}">
+            <div class="word-card ${isMastered ? 'is-mastered' : ''}" data-word-id="${this.escapeHtml(word.id)}">
                 <div class="word-header">
-                    <div>
+                    <div class="word-header-copy">
                         <h3 class="word-title">${this.escapeHtml(word.word)}</h3>
                         ${word.pronunciation ? `<span class="word-pronunciation">${this.escapeHtml(word.pronunciation)}</span>` : ''}
                     </div>
-                    ${senses.length > 1 ? `<span class="meaning-count">${senses.length} meanings</span>` : ''}
+                    <div class="word-badges">
+                        <span class="ai-tag pos">${this.escapeHtml(senses[0]?.partOfSpeech || word.partOfSpeech || 'word')}</span>
+                        ${senses.length > 1 ? `<span class="meaning-count">${senses.length} meanings</span>` : ''}
+                        ${isMastered ? `<span class="mastered-badge"><i class="fas fa-check" aria-hidden="true"></i></span>` : ''}
+                    </div>
                 </div>
-                <span class="card-sense-label">${this.escapeHtml(senses[0]?.partOfSpeech || word.partOfSpeech || 'Meaning')}</span>
                 <p class="word-definition">${this.escapeHtml(word.definition)}</p>
-                <div class="card-relations">
-                    ${relations.map(relation => `<span class="relation-chip ${relation.type}" title="Meaning ${relation.index + 1}">${this.escapeHtml(relation.value)}</span>`).join('')}
-                </div>
-                ${example ? `<p class="word-example-preview">“${this.escapeHtml(example)}”</p>` : ''}
+                ${relations.length ? `
+                    <div class="card-relations">
+                        ${relations.map(relation => `<span class="relation-chip ${relation.type}" title="Meaning ${relation.index + 1}">${this.escapeHtml(relation.value)}</span>`).join('')}
+                    </div>
+                ` : ''}
+                ${example ? `<p class="word-example-preview">&ldquo;${this.escapeHtml(example)}&rdquo;</p>` : ''}
                 <div class="word-footer">
-                    <div class="word-meta">
-                        <span class="word-tag">${this.escapeHtml(word.partOfSpeech || 'word')}</span>
-                        <span class="word-tag">${this.escapeHtml(new Date(word.createdAt).toLocaleDateString())}</span>
-                    </div>
-                    <div class="word-actions">
-                        <span class="word-open-hint">View details <i class="fas fa-arrow-right"></i></span>
-                    </div>
+                    <span class="word-date">${this.escapeHtml(new Date(word.createdAt).toLocaleDateString())}</span>
+                    <span class="word-open-hint">Details <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                 </div>
             </div>
         `}).join('');
@@ -1969,6 +2034,10 @@ class DictionaryManager {
             (sense.antonyms || []).forEach(value => relations.add(`antonym:${value.toLocaleLowerCase()}`));
         }));
         document.getElementById('totalRelations').textContent = relations.size;
+        const masteredCountEl = document.getElementById('totalMastered');
+        if (masteredCountEl) {
+            masteredCountEl.textContent = this.words.filter(word => word.mastered === true).length;
+        }
 
         const select = document.getElementById('partOfSpeechFilter');
         document.getElementById('refreshAllReferencesBtn').disabled =
@@ -2012,17 +2081,39 @@ class DictionaryManager {
     
     // ===== THEME =====
     setupTheme() {
-        document.body.classList.remove('dark-theme');
+        let saved = null;
+        try {
+            saved = localStorage.getItem('word-shelf-theme');
+        } catch {
+            saved = null;
+        }
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const useDark = saved === 'dark' || (!saved && prefersDark);
+        this.applyTheme(useDark);
+    }
+
+    applyTheme(isDark) {
+        document.body.classList.toggle('dark-theme', isDark);
+        const button = document.getElementById('themeToggle');
+        if (button) {
+            button.setAttribute('aria-pressed', String(isDark));
+            const icon = button.querySelector('i');
+            if (icon) icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+            const label = button.querySelector('span');
+            if (label) label.textContent = isDark ? 'Light' : 'Dark';
+        }
+        const metaTheme = document.getElementById('metaThemeColor');
+        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0f1918' : '#f4f6f2');
     }
     
     toggleTheme() {
-        const isDark = document.body.classList.toggle('dark-theme');
-        
-        const icon = document.querySelector('#themeToggle i');
-        if (icon) {
-            icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+        const isDark = !document.body.classList.contains('dark-theme');
+        this.applyTheme(isDark);
+        try {
+            localStorage.setItem('word-shelf-theme', isDark ? 'dark' : 'light');
+        } catch {
+            // ignore storage failures
         }
-        
         this.showToast(`Switched to ${isDark ? 'dark' : 'light'} theme`, 'info');
     }
     
