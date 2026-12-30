@@ -4980,7 +4980,7 @@
       "source": "Dictionary sources",
       "mastered": false,
       "createdAt": "2026-12-10T14:43:43.014Z",
-      "updatedAt": "2026-12-13T13:12:22.882Z",
+      "updatedAt": "2026-12-30T05:57:26.297Z",
       "senses": [
         {
           "definition": "To surpass in skill or achievement.",
@@ -13021,7 +13021,7 @@
     }
   ],
   "metadata": {
-    "lastSync": "2026-12-29T12:28:00.039Z",
+    "lastSync": "2026-12-30T05:57:41.415Z",
     "totalWords": 134,
     "version": "3.0",
     "source": "GitHub Actions Durable Queue",
@@ -13224,7 +13224,8 @@
       "da22fe16-ed87-48ee-a601-5da2ef420c78",
       "2a38f149-ada3-45b4-92d7-1d76013ab1c8",
       "18e0224b-83da-4aab-b364-580a1fd66959",
-      "954161fe-6123-4f15-9d5b-8e4f406e70c0"
+      "954161fe-6123-4f15-9d5b-8e4f406e70c0",
+      "30564b4e-c913-4f8c-ab9f-6eaec0382678"
     ]
   }
 }
