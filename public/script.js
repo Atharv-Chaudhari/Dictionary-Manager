@@ -5,6 +5,8 @@ class DictionaryManager {
         this.currentSort = 'alphabetical';
         this.currentPartOfSpeech = 'all';
         this.currentStatus = 'all';
+        this.currentLetter = 'all';
+        this.lastFilteredIds = [];
         this.pageSize = 24;
         this.visibleWordCount = this.pageSize;
         this.autoSync = true;
@@ -49,6 +51,17 @@ class DictionaryManager {
         document.getElementById('aiWordInput').addEventListener('keypress', (e) => {
             if (e.key === 'Enter') this.analyzeWord();
         });
+        document.querySelectorAll('[data-try-word]').forEach(chip => {
+            chip.addEventListener('click', () => {
+                const input = document.getElementById('aiWordInput');
+                if (!input) return;
+                input.value = chip.dataset.tryWord;
+                this.analyzeWord();
+            });
+        });
+        document.getElementById('shuffleSpotlightBtn')?.addEventListener('click', () => {
+            this.renderSpotlight(true);
+        });
         
         // Manual add buttons
         document.getElementById('manualAddBtn').addEventListener('click', () => this.showAddWordModal());
@@ -82,9 +95,11 @@ class DictionaryManager {
             document.getElementById('searchInput').value = '';
             this.currentPartOfSpeech = 'all';
             this.currentStatus = 'all';
+            this.currentLetter = 'all';
             document.getElementById('partOfSpeechFilter').value = 'all';
             document.getElementById('statusFilter').value = 'all';
             this.visibleWordCount = this.pageSize;
+            this.renderAlphaRibbon();
             this.renderWordList();
         });
         document.getElementById('sortWords').addEventListener('change', (event) => {
@@ -1284,6 +1299,10 @@ class DictionaryManager {
             ? `<option value="${escape(editableSense.partOfSpeech)}" selected>${escape(editableSense.partOfSpeech)}</option>`
             : '';
         document.getElementById('wordModalHeadingText').textContent = isEditing ? 'Edit word' : 'Add a word';
+        const prevNav = document.getElementById('prevWordModalBtn');
+        const nextNav = document.getElementById('nextWordModalBtn');
+        if (prevNav) prevNav.hidden = true;
+        if (nextNav) nextNav.hidden = true;
         
         modalBody.innerHTML = `
             <form id="wordForm" class="word-form">
@@ -1752,6 +1771,9 @@ class DictionaryManager {
                         <button class="btn btn-outline btn-sm ${isMastered ? 'is-active' : ''}" id="toggleMasteredViewedWord" type="button" aria-pressed="${isMastered}">
                             <i class="fas ${isMastered ? 'fa-check-circle' : 'fa-circle-check'}" aria-hidden="true"></i> ${isMastered ? 'Mastered' : 'Mark mastered'}
                         </button>
+                        <button class="btn btn-outline btn-sm" id="copyViewedWord" type="button">
+                            <i class="fas fa-copy" aria-hidden="true"></i> Copy
+                        </button>
                         <button class="btn btn-outline btn-sm" id="editViewedWord" type="button">
                             <i class="fas fa-edit" aria-hidden="true"></i> Edit
                         </button>
@@ -1800,12 +1822,12 @@ class DictionaryManager {
                                         <div class="sense-relations">
                                             ${sense.synonyms && sense.synonyms.length ? `
                                                 <div><h4>Synonyms</h4><div class="tags-container">
-                                                    ${sense.synonyms.map(value => `<span class="ai-tag synonym">${escape(value)}</span>`).join('')}
+                                                    ${sense.synonyms.map(value => `<button type="button" class="ai-tag ai-tag-btn synonym" data-related-word="${escape(value)}">${escape(value)}</button>`).join('')}
                                                 </div></div>
                                             ` : ''}
                                             ${sense.antonyms && sense.antonyms.length ? `
                                                 <div><h4>Antonyms</h4><div class="tags-container">
-                                                    ${sense.antonyms.map(value => `<span class="ai-tag antonym">${escape(value)}</span>`).join('')}
+                                                    ${sense.antonyms.map(value => `<button type="button" class="ai-tag ai-tag-btn antonym" data-related-word="${escape(value)}">${escape(value)}</button>`).join('')}
                                                 </div></div>
                                             ` : ''}
                                         </div>
@@ -1869,7 +1891,43 @@ class DictionaryManager {
                 if (button.isConnected) button.disabled = false;
             }
         });
+        document.getElementById('copyViewedWord').addEventListener('click', () => this.copyWordDetails(word));
         document.getElementById('editViewedWord').addEventListener('click', () => this.showAddWordModal(word.word, word));
+
+        // Prev / Next word navigation inside modal header
+        const order = this.lastFilteredIds.length ? this.lastFilteredIds : this.words.map(w => w.id);
+        const currentIndex = order.findIndex(id => String(id) === String(word.id));
+        const prevNav = document.getElementById('prevWordModalBtn');
+        const nextNav = document.getElementById('nextWordModalBtn');
+        if (prevNav && nextNav) {
+            const hasList = order.length > 1 && currentIndex >= 0;
+            prevNav.hidden = !hasList;
+            nextNav.hidden = !hasList;
+            prevNav.disabled = !hasList || currentIndex === 0;
+            nextNav.disabled = !hasList || currentIndex >= order.length - 1;
+            prevNav.onclick = () => {
+                if (currentIndex > 0) this.viewWord(order[currentIndex - 1]);
+            };
+            nextNav.onclick = () => {
+                if (currentIndex < order.length - 1) this.viewWord(order[currentIndex + 1]);
+            };
+        }
+
+        // Clickable synonym/antonym chips: jump if saved, else look up online
+        modalBody.querySelectorAll('[data-related-word]').forEach(chip => {
+            chip.addEventListener('click', () => {
+                const term = chip.dataset.relatedWord.trim();
+                const existing = this.words.find(w => w.word.trim().toLocaleLowerCase() === term.toLocaleLowerCase());
+                if (existing) {
+                    this.viewWord(existing.id);
+                } else {
+                    modal.classList.remove('active');
+                    const input = document.getElementById('aiWordInput');
+                    if (input) input.value = term;
+                    this.analyzeWord();
+                }
+            });
+        });
         document.getElementById('refreshViewedReferences').addEventListener('click', async event => {
             const button = event.currentTarget;
             const originalMarkup = button.innerHTML;
@@ -1935,7 +1993,9 @@ class DictionaryManager {
             const matchesStatus = this.currentStatus === 'all'
                 || (this.currentStatus === 'mastered' && word.mastered === true)
                 || (this.currentStatus === 'learning' && word.mastered !== true);
-            return matchesSearch && matchesPartOfSpeech && matchesStatus;
+            const firstLetter = word.word.trim().charAt(0).toUpperCase();
+            const matchesLetter = this.currentLetter === 'all' || firstLetter === this.currentLetter;
+            return matchesSearch && matchesPartOfSpeech && matchesStatus && matchesLetter;
         });
 
         if (this.currentSort === 'newest') {
@@ -1948,6 +2008,7 @@ class DictionaryManager {
         }
 
         const visibleWords = filteredWords.slice(0, this.visibleWordCount);
+        this.lastFilteredIds = filteredWords.map(w => w.id);
         document.getElementById('resultCount').textContent =
             `${filteredWords.length} ${filteredWords.length === 1 ? 'word' : 'words'}`;
         const loadMoreWrap = document.getElementById('loadMoreWrap');
@@ -1981,8 +2042,9 @@ class DictionaryManager {
             ]).slice(0, 4);
             const example = senses.flatMap(sense => sense.examples || []).find(Boolean);
             const isMastered = word.mastered === true;
+            const posKey = String(senses[0]?.partOfSpeech || word.partOfSpeech || 'word').trim().toLocaleLowerCase();
             return `
-            <div class="word-card ${isMastered ? 'is-mastered' : ''}" data-word-id="${this.escapeHtml(word.id)}">
+            <div class="word-card ${isMastered ? 'is-mastered' : ''}" data-word-id="${this.escapeHtml(word.id)}" data-pos="${this.escapeHtml(posKey)}">
                 <div class="word-header">
                     <div class="word-header-copy">
                         <h3 class="word-title">${this.escapeHtml(word.word)}</h3>
@@ -2003,10 +2065,35 @@ class DictionaryManager {
                 ${example ? `<p class="word-example-preview">&ldquo;${this.escapeHtml(example)}&rdquo;</p>` : ''}
                 <div class="word-footer">
                     <span class="word-date">${this.escapeHtml(new Date(word.createdAt).toLocaleDateString())}</span>
-                    <span class="word-open-hint">Details <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    <div class="word-quick-actions">
+                        <button type="button" class="btn-icon card-speak-btn" data-word-id="${this.escapeHtml(word.id)}" title="Pronounce ${this.escapeHtml(word.word)}" aria-label="Pronounce ${this.escapeHtml(word.word)}">
+                            <i class="fas fa-volume-up" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="btn-icon card-master-btn${isMastered ? ' is-active' : ''}" data-word-id="${this.escapeHtml(word.id)}" title="${isMastered ? 'Mark as learning' : 'Mark as mastered'}" aria-label="${isMastered ? 'Mark as learning' : 'Mark as mastered'}" aria-pressed="${isMastered}">
+                            <i class="fas ${isMastered ? 'fa-check' : 'fa-circle-check'}" aria-hidden="true"></i>
+                        </button>
+                        <span class="word-open-hint">Open <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    </div>
                 </div>
             </div>
         `}).join('');
+        grid.querySelectorAll('.card-speak-btn').forEach(btn => {
+            btn.addEventListener('click', event => {
+                event.stopPropagation();
+                this.speakWord(btn.dataset.wordId);
+            });
+        });
+        grid.querySelectorAll('.card-master-btn').forEach(btn => {
+            btn.addEventListener('click', async event => {
+                event.stopPropagation();
+                btn.disabled = true;
+                try {
+                    await this.toggleMastered(btn.dataset.wordId);
+                } finally {
+                    if (btn.isConnected) btn.disabled = false;
+                }
+            });
+        });
         grid.querySelectorAll('.word-card').forEach(card => {
             const word = this.words.find(item => String(item.id) === card.dataset.wordId);
             if (!word) return;
@@ -2035,9 +2122,17 @@ class DictionaryManager {
         }));
         document.getElementById('totalRelations').textContent = relations.size;
         const masteredCountEl = document.getElementById('totalMastered');
+        const masteredCount = this.words.filter(word => word.mastered === true).length;
         if (masteredCountEl) {
-            masteredCountEl.textContent = this.words.filter(word => word.mastered === true).length;
+            masteredCountEl.textContent = masteredCount;
         }
+        const pct = this.words.length ? Math.round((masteredCount / this.words.length) * 100) : 0;
+        const pctEl = document.getElementById('masteryPct');
+        const fillEl = document.getElementById('masteryFill');
+        if (pctEl) pctEl.textContent = `${pct}%`;
+        if (fillEl) fillEl.style.width = `${pct}%`;
+        this.renderAlphaRibbon();
+        this.renderSpotlight(false);
 
         const select = document.getElementById('partOfSpeechFilter');
         document.getElementById('refreshAllReferencesBtn').disabled =
@@ -2079,8 +2174,128 @@ class DictionaryManager {
         this.showToast('Dictionary exported successfully!', 'success');
     }
     
+    // ===== COPY WORD CARD =====
+    async copyWordDetails(word) {
+        const senses = this.getWordSenses(word);
+        const lines = [
+            `${word.word}${word.pronunciation ? ` (${word.pronunciation})` : ''} — ${word.partOfSpeech || ''}`.trim()
+        ];
+        senses.slice(0, 3).forEach((sense, idx) => {
+            lines.push(`${idx + 1}. [${sense.partOfSpeech || 'meaning'}] ${sense.definition}`);
+            if (sense.examples?.[0]) lines.push(`   "${sense.examples[0]}"`);
+        });
+        const text = lines.join('\n');
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(text);
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+            }
+            this.showToast(`Copied "${word.word}" to clipboard`, 'success');
+        } catch {
+            this.showToast('Could not copy to clipboard', 'error');
+        }
+    }
+
+    // ===== A–Z ALPHABET RIBBON =====
+    renderAlphaRibbon() {
+        const ribbon = document.getElementById('alphaRibbon');
+        if (!ribbon) return;
+        const counts = new Map();
+        for (const word of this.words) {
+            const letter = word.word.trim().charAt(0).toUpperCase();
+            if (/^[A-Z]$/.test(letter)) {
+                counts.set(letter, (counts.get(letter) || 0) + 1);
+            }
+        }
+        if (this.currentLetter !== 'all' && !counts.has(this.currentLetter)) {
+            this.currentLetter = 'all';
+        }
+        const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+        ribbon.innerHTML = [
+            `<button type="button" class="alpha-btn alpha-all${this.currentLetter === 'all' ? ' active' : ''}" data-letter="all">All</button>`,
+            ...letters.map(letter => {
+                const count = counts.get(letter) || 0;
+                return `<button type="button" class="alpha-btn${this.currentLetter === letter ? ' active' : ''}" data-letter="${letter}" ${count === 0 ? 'disabled' : ''} title="${count} ${count === 1 ? 'word' : 'words'}">${letter}</button>`;
+            })
+        ].join('');
+        ribbon.querySelectorAll('[data-letter]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                this.currentLetter = btn.dataset.letter;
+                this.visibleWordCount = this.pageSize;
+                this.renderAlphaRibbon();
+                this.renderWordList();
+            });
+        });
+    }
+
+    // ===== WORD SPOTLIGHT =====
+    renderSpotlight(forceShuffle = false) {
+        const body = document.getElementById('spotlightBody');
+        const footer = document.getElementById('spotlightFooter');
+        if (!body || !footer) return;
+        if (!this.words.length) {
+            body.innerHTML = '<p class="spotlight-def">Add your first word to unlock your daily Word Spotlight.</p>';
+            footer.innerHTML = '<span class="word-date">From your collection</span>';
+            return;
+        }
+
+        let current = !forceShuffle && this.spotlightWordId !== undefined
+            ? this.words.find(w => String(w.id) === String(this.spotlightWordId))
+            : null;
+        if (!current) {
+            if (forceShuffle && this.words.length > 1) {
+                const pool = this.words.filter(w => String(w.id) !== String(this.spotlightWordId));
+                current = pool[Math.floor(Math.random() * pool.length)];
+            } else {
+                const dayIndex = Math.floor(Date.now() / (24 * 60 * 60 * 1000)) % this.words.length;
+                const withExamples = this.words.filter(w => this.getWordSenses(w).some(s => s.examples.length));
+                const list = withExamples.length ? withExamples : this.words;
+                current = list[dayIndex % list.length];
+            }
+            this.spotlightWordId = current.id;
+        }
+
+        const senses = this.getWordSenses(current);
+        const example = senses.flatMap(s => s.examples || []).find(Boolean);
+        const escape = value => this.escapeHtml(value);
+
+        body.innerHTML = `
+            <div class="spotlight-title-row">
+                <h3 class="spotlight-word">${escape(current.word)}</h3>
+                <span class="ai-tag pos">${escape(senses[0]?.partOfSpeech || current.partOfSpeech || 'word')}</span>
+            </div>
+            ${current.pronunciation ? `<span class="spotlight-pron">${escape(current.pronunciation)}</span>` : ''}
+            <p class="spotlight-def">${escape(current.definition)}</p>
+            ${example ? `<p class="spotlight-example">&ldquo;${escape(example)}&rdquo;</p>` : ''}
+        `;
+
+        footer.innerHTML = `
+            <button type="button" class="btn-icon" id="spotlightSpeakBtn" title="Pronounce ${escape(current.word)}" aria-label="Pronounce ${escape(current.word)}">
+                <i class="fas fa-volume-up" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" id="spotlightOpenBtn">
+                Open word <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </button>
+        `;
+        document.getElementById('spotlightSpeakBtn')?.addEventListener('click', () => this.speakWord(current.id));
+        document.getElementById('spotlightOpenBtn')?.addEventListener('click', () => this.viewWord(current.id));
+    }
+
     // ===== THEME =====
     setupTheme() {
+        if (window.WordStudio) {
+            const state = window.WordStudio.getState();
+            this.applyTheme(state.mode === 'dark');
+            return;
+        }
         let saved = null;
         try {
             saved = localStorage.getItem('word-shelf-theme');
@@ -2094,6 +2309,7 @@ class DictionaryManager {
 
     applyTheme(isDark) {
         document.body.classList.toggle('dark-theme', isDark);
+        document.documentElement.dataset.mode = isDark ? 'dark' : 'light';
         const button = document.getElementById('themeToggle');
         if (button) {
             button.setAttribute('aria-pressed', String(isDark));
@@ -2103,10 +2319,18 @@ class DictionaryManager {
             if (label) label.textContent = isDark ? 'Light' : 'Dark';
         }
         const metaTheme = document.getElementById('metaThemeColor');
-        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0f1918' : '#f4f6f2');
+        if (metaTheme && !window.WordStudio) {
+            metaTheme.setAttribute('content', isDark ? '#0e1815' : '#f5f3ec');
+        }
     }
     
     toggleTheme() {
+        if (window.WordStudio) {
+            window.WordStudio.toggleMode();
+            const isDark = window.WordStudio.getState().mode === 'dark';
+            this.showToast(`Switched to ${isDark ? 'dark' : 'light'} mode`, 'info');
+            return;
+        }
         const isDark = !document.body.classList.contains('dark-theme');
         this.applyTheme(isDark);
         try {
@@ -2114,7 +2338,7 @@ class DictionaryManager {
         } catch {
             // ignore storage failures
         }
-        this.showToast(`Switched to ${isDark ? 'dark' : 'light'} theme`, 'info');
+        this.showToast(`Switched to ${isDark ? 'dark' : 'light'} mode`, 'info');
     }
     
     // ===== GITHUB SYNC CALLBACKS =====

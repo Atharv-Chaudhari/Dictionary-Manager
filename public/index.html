@@ -1,17 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="botanical" data-mode="light" data-layout="grid" data-card="elevated" data-font="serif" data-density="balanced" data-fx="full">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f4f6f2" id="metaThemeColor">
-    <title>Word Shelf — Shared Dictionary</title>
+    <meta name="theme-color" content="#f5f3ec" id="metaThemeColor">
+    <title>Word Shelf Studio — Multi-Theme Dictionary</title>
 
     <!-- Fonts & Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Serif+Display:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <!-- Reading Progress Ribbon -->
+    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+
+    <!-- Ambient Decorative Backdrop -->
+    <div class="ambient-canvas" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
     <div class="app-container">
         <!-- Header -->
         <header class="header">
@@ -20,8 +32,8 @@
                     <i class="fas fa-book-open"></i>
                 </div>
                 <div class="logo-text">
-                    <h1>Word Shelf</h1>
-                    <p>Your growing, shared vocabulary</p>
+                    <h1>Word Shelf <span class="brand-chip">Studio</span></h1>
+                    <p>Your curated, multi-theme vocabulary library</p>
                 </div>
             </div>
 
@@ -30,6 +42,19 @@
                     <i class="fas fa-circle" aria-hidden="true"></i>
                     Loading dictionary
                 </div>
+                <button class="cmd-trigger" id="paletteOpenBtn" type="button" aria-label="Open command palette">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                    <span>Jump</span>
+                    <kbd>Ctrl K</kbd>
+                </button>
+                <button class="btn btn-outline" id="studyOpenBtn" type="button" title="Practice flashcards">
+                    <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                    <span>Study</span>
+                </button>
+                <button class="btn btn-studio" id="studioToggleBtn" type="button" aria-expanded="false" aria-controls="studioDrawer">
+                    <i class="fas fa-palette" aria-hidden="true"></i>
+                    <span>Studio</span>
+                </button>
                 <button class="btn btn-outline" id="themeToggle" type="button" aria-label="Toggle color theme" aria-pressed="false">
                     <i class="fas fa-moon" aria-hidden="true"></i>
                     <span>Dark</span>
@@ -41,53 +66,59 @@
             </div>
         </header>
 
-        <!-- Compact Overview + Integrated Word Lookup -->
-        <section class="workspace-top" aria-label="Overview and word lookup">
+        <!-- Decorated Hero Showcase + Word Spotlight -->
+        <section class="studio-showcase" aria-label="Featured studio showcase">
             <div class="hero-card">
-                <div class="hero-title-row">
-                    <div>
-                        <p class="eyebrow">A living lexicon</p>
-                        <h2>Words worth keeping.</h2>
-                        <p class="hero-subtitle">Meanings, examples, and connections in one searchable place.</p>
-                    </div>
-                    <div class="hero-utils">
-                        <button class="btn btn-outline btn-sm" id="refreshAllReferencesBtn" type="button" aria-live="polite" disabled title="Refresh sourced references for all words">
-                            <i class="fas fa-sync-alt" aria-hidden="true"></i>
-                            Refresh all
-                        </button>
-                        <button class="btn btn-outline btn-sm" id="exportBtn" type="button" title="Export dictionary as JSON">
-                            <i class="fas fa-download" aria-hidden="true"></i>
-                            Export
-                        </button>
-                    </div>
+                <div class="hero-corner-ornament">
+                    <button class="btn btn-outline btn-sm" id="heroSurpriseBtn" type="button" title="Try a random Studio theme">
+                        <i class="fas fa-dice" aria-hidden="true"></i> Surprise theme
+                    </button>
                 </div>
-
-                <div class="stats-strip" aria-label="Dictionary summary">
-                    <div class="stat-pill">
-                        <i class="fas fa-book" aria-hidden="true"></i>
-                        <div><strong id="totalWords">0</strong><span>Words</span></div>
-                    </div>
-                    <div class="stat-pill">
-                        <i class="fas fa-layer-group" aria-hidden="true"></i>
-                        <div><strong id="totalMeanings">0</strong><span>Meanings</span></div>
-                    </div>
-                    <div class="stat-pill">
-                        <i class="fas fa-share-alt" aria-hidden="true"></i>
-                        <div><strong id="totalRelations">0</strong><span>Relations</span></div>
-                    </div>
-                    <div class="stat-pill">
-                        <i class="fas fa-check-circle" aria-hidden="true"></i>
-                        <div><strong id="totalMastered">0</strong><span>Mastered</span></div>
-                    </div>
+                <div class="hero-copy">
+                    <p class="eyebrow">A living lexicon</p>
+                    <h2>Words <em>worth</em> keeping.</h2>
+                    <p class="hero-subtitle">Meanings, film quotes, etymologies, and audio — arranged in your choice of six crafted themes and four shelf layouts.</p>
+                </div>
+                <div class="hero-actions-row">
+                    <button class="btn btn-primary btn-sm" id="heroStudioBtn" type="button">
+                        <i class="fas fa-swatchbook" aria-hidden="true"></i> Customize theme &amp; layout
+                    </button>
+                    <button class="btn btn-outline btn-sm" id="heroStudyBtn" type="button">
+                        <i class="fas fa-graduation-cap" aria-hidden="true"></i> Flashcards
+                    </button>
+                    <button class="btn btn-outline btn-sm" id="refreshAllReferencesBtn" type="button" aria-live="polite" disabled title="Refresh sourced references for all words">
+                        <i class="fas fa-sync-alt" aria-hidden="true"></i> Refresh all
+                    </button>
+                    <button class="btn btn-outline btn-sm" id="exportBtn" type="button" title="Export dictionary as JSON">
+                        <i class="fas fa-download" aria-hidden="true"></i> Export
+                    </button>
                 </div>
             </div>
 
-            <div class="lookup-card">
+            <!-- Word Spotlight (random word from the library) -->
+            <aside class="spotlight-card" id="spotlightCard" aria-label="Word spotlight">
+                <div class="spotlight-head">
+                    <span class="spotlight-label"><i class="fas fa-star" aria-hidden="true"></i> Word spotlight</span>
+                    <button class="btn-icon" id="shuffleSpotlightBtn" type="button" title="Show another word" aria-label="Show another word">
+                        <i class="fas fa-shuffle" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="spotlight-body" id="spotlightBody">
+                    <p class="spotlight-def">Loading a word from your shelf&hellip;</p>
+                </div>
+                <div class="spotlight-footer" id="spotlightFooter">
+                    <span class="word-date">From your collection</span>
+                </div>
+            </aside>
+        </section>
+
+        <!-- Word Lookup + Studio Stats -->
+        <section class="lookup-stats-row" aria-label="Word lookup and library stats">
+            <div class="lookup-bar-card">
                 <div class="lookup-head">
                     <h3><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Look up a word</h3>
                     <button class="btn btn-outline btn-sm" id="manualAddBtn" type="button">
-                        <i class="fas fa-pen" aria-hidden="true"></i>
-                        Manual entry
+                        <i class="fas fa-pen" aria-hidden="true"></i> Manual entry
                     </button>
                 </div>
 
@@ -95,25 +126,57 @@
                     <div class="lookup-input-wrap">
                         <i class="fas fa-search" aria-hidden="true"></i>
                         <input type="text" class="ai-input" id="aiWordInput"
-                               placeholder="Try &ldquo;feuding&rdquo; or &ldquo;serendipity&rdquo;&hellip;"
+                               placeholder="Search dictionaries, film quotes &amp; etymology&hellip;"
                                aria-label="Word to look up">
                     </div>
                     <button class="btn btn-primary" id="aiAnalyzeBtn" type="button">
-                        <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
-                        Explore
+                        <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Explore
                     </button>
                 </div>
 
-                <p class="key-note">
-                    Definitions come from open dictionaries. Optional AI explanations turn on when <code>GEMINI_API_KEY</code> is set.
-                </p>
+                <div class="lookup-suggestions">
+                    <span>Try:</span>
+                    <button type="button" class="try-chip" data-try-word="serendipity">serendipity</button>
+                    <button type="button" class="try-chip" data-try-word="ephemeral">ephemeral</button>
+                    <button type="button" class="try-chip" data-try-word="luminous">luminous</button>
+                    <button type="button" class="try-chip" data-try-word="eloquent">eloquent</button>
+                    <span class="key-note">Optional AI via <code>GEMINI_API_KEY</code></span>
+                </div>
+            </div>
+
+            <div class="stats-grid-card" aria-label="Dictionary summary">
+                <div class="stat-pill">
+                    <span class="stat-icon"><i class="fas fa-book" aria-hidden="true"></i></span>
+                    <div><strong id="totalWords">0</strong><span>Words</span></div>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-icon"><i class="fas fa-layer-group" aria-hidden="true"></i></span>
+                    <div><strong id="totalMeanings">0</strong><span>Meanings</span></div>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-icon"><i class="fas fa-share-alt" aria-hidden="true"></i></span>
+                    <div><strong id="totalRelations">0</strong><span>Relations</span></div>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-icon"><i class="fas fa-check-circle" aria-hidden="true"></i></span>
+                    <div><strong id="totalMastered">0</strong><span>Mastered</span></div>
+                </div>
+                <div class="mastery-meter" aria-label="Mastery progress">
+                    <div class="mastery-meter-head">
+                        <span>Mastery progress</span>
+                        <strong id="masteryPct">0%</strong>
+                    </div>
+                    <div class="mini-progress-track">
+                        <div class="mini-progress-fill" id="masteryFill" style="width: 0%"></div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- Lookup Result (sits directly beneath the lookup bar) -->
+        <!-- Lookup Result -->
         <div class="ai-result" id="aiResult" tabindex="-1" aria-live="polite"></div>
 
-        <!-- Search, Filter & Sort Toolbar -->
+        <!-- Library Toolbar + Arrangement Switcher -->
         <section class="library-toolbar" aria-label="Search and organize words">
             <label class="toolbar-search">
                 <span class="sr-only">Search dictionary</span>
@@ -144,12 +207,29 @@
                     <option value="meanings">Most meanings</option>
                 </select>
             </label>
+            <div class="layout-switcher" role="group" aria-label="Shelf arrangement">
+                <button type="button" class="layout-btn active" data-layout-btn="grid" title="Grid cards" aria-label="Grid layout" aria-pressed="true">
+                    <i class="fas fa-grip" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="layout-btn" data-layout-btn="editorial" title="Editorial magazine" aria-label="Editorial layout" aria-pressed="false">
+                    <i class="fas fa-newspaper" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="layout-btn" data-layout-btn="shelf" title="Library shelf" aria-label="Shelf layout" aria-pressed="false">
+                    <i class="fas fa-book-bookmark" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="layout-btn" data-layout-btn="compact" title="Compact list" aria-label="Compact list layout" aria-pressed="false">
+                    <i class="fas fa-list" aria-hidden="true"></i>
+                </button>
+            </div>
             <span class="results-count" id="resultCount" aria-live="polite"></span>
         </section>
 
+        <!-- A–Z Alphabet Jump Ribbon -->
+        <nav class="alpha-ribbon" id="alphaRibbon" aria-label="Filter by starting letter"></nav>
+
         <!-- Words Grid -->
         <main>
-            <div class="words-grid" id="wordsGrid" aria-live="polite"></div>
+            <div class="words-grid" id="wordsGrid" data-layout="grid" aria-live="polite"></div>
 
             <div class="load-more-wrap" id="loadMoreWrap">
                 <button class="btn btn-outline" id="loadMoreBtn" type="button">Show more words</button>
@@ -174,23 +254,78 @@
         </main>
     </div>
 
+    <!-- Slide-Over Theme & Layout Studio Drawer -->
+    <div class="studio-backdrop" id="studioBackdrop"></div>
+    <aside class="studio-drawer" id="studioDrawer" role="dialog" aria-label="Theme and Layout Studio" aria-hidden="true">
+        <div class="studio-header">
+            <div>
+                <h2><i class="fas fa-palette" aria-hidden="true"></i> Theme Studio</h2>
+                <p>Live themes, fonts, card frames &amp; arrangements</p>
+            </div>
+            <button class="modal-close" type="button" id="studioCloseBtn" aria-label="Close Theme Studio">&times;</button>
+        </div>
+        <div class="studio-body" id="studioDrawerBody"></div>
+    </aside>
+
     <!-- Word Detail / Add / Edit Modal -->
     <div class="modal" id="wordModal" role="dialog" aria-modal="true" aria-labelledby="wordModalHeadingText">
         <div class="modal-content">
             <div class="modal-header">
                 <h2><i class="fas fa-book" aria-hidden="true"></i> <span id="wordModalHeadingText">Word Details</span></h2>
-                <button class="modal-close" type="button" aria-label="Close modal">&times;</button>
+                <div class="modal-header-nav">
+                    <button class="btn-icon" type="button" id="prevWordModalBtn" title="Previous word (←)" aria-label="Previous word" hidden>
+                        <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <button class="btn-icon" type="button" id="nextWordModalBtn" title="Next word (→)" aria-label="Next word" hidden>
+                        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                    <button class="modal-close" type="button" aria-label="Close modal">&times;</button>
+                </div>
             </div>
             <div class="modal-body" id="wordModalBody"></div>
         </div>
     </div>
+
+    <!-- Flashcard Study Studio Modal -->
+    <div class="modal" id="studyModal" role="dialog" aria-modal="true" aria-labelledby="studyModalHeading">
+        <div class="modal-content study-modal-content">
+            <div class="modal-header">
+                <h2 id="studyModalHeading"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Flashcard Study Studio</h2>
+                <button class="modal-close" type="button" id="studyCloseBtn" aria-label="Close Study Studio">&times;</button>
+            </div>
+            <div class="modal-body" id="studyModalBody"></div>
+        </div>
+    </div>
+
+    <!-- Command Palette Modal (Ctrl+K) -->
+    <div class="modal palette-modal" id="paletteModal" role="dialog" aria-modal="true" aria-label="Command palette">
+        <div class="palette-box">
+            <div class="palette-input-wrap">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input type="text" id="paletteInput" placeholder="Jump to a word, switch themes, look up online&hellip;" aria-label="Search commands and words" autocomplete="off">
+                <kbd>Esc</kbd>
+            </div>
+            <div class="palette-results" id="paletteResults" role="listbox"></div>
+            <div class="palette-foot">
+                <span><kbd>&uarr;</kbd> <kbd>&darr;</kbd> navigate &middot; <kbd>Enter</kbd> select</span>
+                <span><kbd>/</kbd> focuses shelf search</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTopBtn" type="button" title="Back to top" aria-label="Back to top">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
 
     <!-- Toast Container -->
     <div class="toast-container" id="toastContainer"></div>
 
     <!-- JavaScript Files -->
     <script src="config.js"></script>
+    <script src="studio.js"></script>
     <script src="script.js"></script>
+    <script src="features.js"></script>
     <script src="film-quotes.js"></script>
     <script src="word-extras.js"></script>
     <script src="fx.js"></script>
